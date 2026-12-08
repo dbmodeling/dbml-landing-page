@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
-import { ChevronDown, Download, Terminal, Code2 } from "lucide-react";
+import { ChevronDown, Download, Terminal, Code2, ExternalLink } from "lucide-react";
 import { useOperatingSystem } from "@/hooks/useOperatingSystem";
+import { useLatestRelease } from "@/hooks/useLatestRelease";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,8 +10,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+const VSCODE_MARKETPLACE_URL =
+  "https://marketplace.visualstudio.com/items?itemName=dbmodeling.dbmodeling-vscode";
+
 export function DownloadCTA() {
   const { currentOS, allOS } = useOperatingSystem();
+  const { version } = useLatestRelease();
+  const cleanVersion = version.replace(/^v/, "");
+  const vsixDownloadUrl = `https://github.com/dbmodeling/dbml/releases/download/${version}/dbmodeling-vscode-${cleanVersion}.vsix`;
 
   return (
     <div className="inline-flex items-center rounded-full border border-border bg-card hover:border-foreground/30 transition-colors h-9">
@@ -103,19 +109,39 @@ export function DownloadCTA() {
             </a>
           </DropdownMenuItem>
           <DropdownMenuItem asChild className="cursor-pointer">
-            <Link
-              to="/docs/en/comecar/instalacao-vscode"
+            <a
+              href={VSCODE_MARKETPLACE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center justify-between px-2.5 py-2 rounded-sm hover:bg-secondary text-foreground transition-colors"
             >
               <div className="flex items-center gap-2">
                 <Code2 className="w-3.5 h-3.5 text-muted-foreground" />
                 <div className="flex flex-col">
-                  <span className="font-sans font-medium text-xs">VS Code Extension</span>
-                  <span className="text-[10px] text-muted-foreground">dbmodeling-vscode</span>
+                  <span className="font-sans font-medium text-xs">VS Code Marketplace</span>
+                  <span className="text-[10px] text-muted-foreground">dbmodeling.dbmodeling-vscode</span>
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono text-signal font-medium">
+                <span>Install</span>
+                <ExternalLink className="w-3 h-3" />
+              </span>
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild className="cursor-pointer">
+            <a
+              href={vsixDownloadUrl}
+              className="flex items-center justify-between px-2.5 py-2 rounded-sm hover:bg-secondary text-foreground transition-colors"
+            >
+              <div className="flex items-center gap-2">
+                <Download className="w-3.5 h-3.5 text-muted-foreground" />
+                <div className="flex flex-col">
+                  <span className="font-sans font-medium text-xs">VS Code Extension (VSIX)</span>
+                  <span className="text-[10px] text-muted-foreground">GitHub Release · VS Code 1.106+</span>
                 </div>
               </div>
               <span className="text-[11px] font-mono text-signal font-medium">.vsix</span>
-            </Link>
+            </a>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

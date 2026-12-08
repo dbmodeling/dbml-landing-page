@@ -108,7 +108,7 @@ export function AppShowcase() {
           <span>
             Live captures from the unified{" "}
             <code className="font-mono text-foreground">db-modeling</code>{" "}
-            workbench (Web CLI, VS Code &amp; Desktop GPUI).
+            workbench (Desktop GPUI &amp; Web CLI) &mdash; same Rust core as the native VS Code extension.
           </span>
           <span className="font-mono text-xs hidden sm:inline">
             Click any capture to inspect full-screen

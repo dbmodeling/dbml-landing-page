@@ -21,7 +21,7 @@ export function ProblemSplit() {
             <code className="font-mono text-foreground">.dbml</code> files that
             stay 100% compatible with{" "}
             <code className="font-mono text-foreground">dbdiagram.io</code> &mdash;
-            and the exact same visual workbench across desktop, CLI, and VS Code.
+            powered by the same Rust core across desktop, CLI, and a native VS Code extension.
             With traditional diagrammers, the first question on every commit is:
           </p>
 
@@ -65,7 +65,7 @@ export function ProblemSplit() {
                   03
                 </span>
                 <span className="text-foreground">
-                  Switch between browser, desktop, and VS Code with mismatched UIs
+                  Switch between browser, desktop, and VS Code with incompatible tools
                 </span>
               </li>
 

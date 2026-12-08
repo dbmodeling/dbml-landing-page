@@ -12,7 +12,7 @@ const REPO_NAME = "dbml";
 
 export function useLatestRelease(): ReleaseData {
   const [data, setData] = useState<ReleaseData>({
-    version: "v0.4.3",
+    version: "v0.5.0",
     publishedAt: null,
     hasPublishedReleases: false,
     isLoading: true,

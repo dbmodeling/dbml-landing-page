@@ -11,13 +11,13 @@ const ARCHITECTURE_TREE_NARROW = `Rust core crates
    │ native       │ wasm
    ▼              ▼
  crates/app    dbml-wasm
- (GPUI)           │
-                  ▼
-             canvas-web
-              │       │
-              ▼       ▼
-         crates/cli  vscode-
-         HTTP + WS   extension`;
+ (GPUI)         │     │
+                ▼     ▼
+          canvas-web  vscode-
+              │       extension
+              ▼       (Native SVG)
+          crates/cli
+          HTTP + WS`;
 
 const ARCHITECTURE_TREE =`┌──────────────────────────────────────────────┐
 │               Rust Core Crates               │
@@ -29,20 +29,20 @@ const ARCHITECTURE_TREE =`┌─────────────────
         ▼                              ▼
 ┌───────────────────┐        ┌───────────────────┐
 │    crates/app     │        │ crates/dbml-wasm  │
-│ Desktop App (GPUI)│        └─────────┬─────────┘
-└───────────────────┘                  │
-                                       ▼
-                             ┌───────────────────┐
-                             │packages/canvas-web│
-                             │Shared Workbench UI│
-                             └────┬─────────┬────┘
-                                  │         │
+│ Desktop App (GPUI)│        └────┬─────────┬────┘
+└───────────────────┘             │         │
                         ┌─────────┘         └─────────┐
                         ▼                             ▼
               ┌───────────────────┐         ┌───────────────────┐
-              │    crates/cli     │         │ vscode-extension  │
-              │ HTTP + WS Server  │         │Custom Editor VSIX │
-              └───────────────────┘         └───────────────────┘`;
+              │packages/canvas-web│         │ vscode-extension  │
+              │   Web Workbench   │         │Native SVG + Views │
+              └─────────┬─────────┘         └───────────────────┘
+                        │
+                        ▼
+              ┌───────────────────┐
+              │    crates/cli     │
+              │ HTTP + WS Server  │
+              └───────────────────┘`;
 
 export function GpuiArchitecture() {
   const { version } = useLatestRelease();
@@ -52,13 +52,13 @@ export function GpuiArchitecture() {
       {/* Centered Mixed-Weight Editorial Header ("The same thing, for real" parallel) */}
       <div className="px-6 py-12 sm:py-16 border-b border-border text-center">
         <h2 className="text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.12] font-light text-muted-foreground max-w-2xl mx-auto">
-          The same workbench,{" "}
+          The same core,{" "}
           <strong className="font-bold text-foreground">for real</strong>
         </h2>
         <p className="mt-3 text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
           Three execution targets, one unified Rust + WebAssembly
           architecture. Every target runs the exact same parser, layout
-          engine, and CST patcher.
+          engine, and CST patcher &mdash; with a native editor UI in VS Code.
         </p>
       </div>
 
@@ -131,21 +131,30 @@ export function GpuiArchitecture() {
           <div className="p-6 sm:p-8 space-y-2.5">
             <CellHeader
               label={<>03 &middot; VS Code Extension (vscode-extension/)</>}
-              meta="dbmodeling.editor"
+              meta="VS Code 1.106+ · Marketplace"
             />
             <h3 className="text-base font-bold text-foreground tracking-tight">
-              Custom Editor VSIX &amp; Activity Bar sidebar inside VS Code
+              Native SVG diagram, Activity Bar views &amp; Properties panel in VS Code
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Registers a native VS Code Custom Editor for{" "}
-              <code className="font-mono text-foreground">*.dbml</code> files and
-              an Activity Bar schema explorer powered by{" "}
-              <code className="font-mono text-foreground">crates/dbml-wasm</code>{" "}
-              and <code className="font-mono text-foreground">@dbmodeling/canvas-web</code>.
+              Published on the{" "}
+              <a
+                href="https://marketplace.visualstudio.com/items?itemName=dbmodeling.dbmodeling-vscode"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground underline underline-offset-4 hover:text-signal transition-colors"
+              >
+                VS Code Marketplace
+              </a>{" "}
+              and as a <code className="font-mono text-foreground">.vsix</code> on every GitHub Release.
+              Powered directly by{" "}
+              <code className="font-mono text-foreground">crates/dbml-wasm</code>, it renders a dedicated
+              theme-aware SVG diagram alongside native Schema, Relationships, Problems, and Connections
+              views plus a Properties panel in the Secondary Side Bar.
             </p>
             <CommandBlock
-              command="cd vscode-extension && npm run compile && npx @vscode/vsce package"
-              copyLabel="Copy: package the VS Code extension"
+              command="code --install-extension dbmodeling.dbmodeling-vscode"
+              copyLabel="Copy: install the VS Code extension"
             />
           </div>
         </div>
@@ -162,14 +171,14 @@ export function GpuiArchitecture() {
 
             <pre
               role="img"
-              aria-label="Rust core crates compile natively to the desktop app and to WebAssembly, which powers the shared canvas, the web CLI, and the VS Code extension."
+              aria-label="Rust core crates compile natively to the desktop app and to WebAssembly, which powers the Web CLI workbench and the native VS Code extension."
               className="p-4 rounded border border-border bg-card font-mono text-xs leading-[1.45] text-foreground overflow-x-auto hidden sm:block"
             >
               <code>{ARCHITECTURE_TREE}</code>
             </pre>
             <pre
               role="img"
-              aria-label="Rust core crates compile natively to the desktop app and to WebAssembly, which powers the shared canvas, the web CLI, and the VS Code extension."
+              aria-label="Rust core crates compile natively to the desktop app and to WebAssembly, which powers the Web CLI workbench and the native VS Code extension."
               className="p-4 rounded border border-border bg-card font-mono text-xs leading-[1.45] text-foreground overflow-x-auto sm:hidden"
             >
               <code>{ARCHITECTURE_TREE_NARROW}</code>

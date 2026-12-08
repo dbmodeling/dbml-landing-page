@@ -1,6 +1,11 @@
 {
-  "versao": "0.4.3",
+  "versao": "0.5.0",
   "comandos": [
+    {
+      "id": "dbmodeling.openWorkbench",
+      "titulo": "Abrir DB Modeling",
+      "categoria": "DB Modeling"
+    },
     {
       "id": "dbmodeling.newFile",
       "titulo": "Novo esquema DBML",
@@ -12,31 +17,138 @@
       "categoria": "DB Modeling"
     },
     {
-      "id": "dbmodeling.openWorkbench",
-      "titulo": "Abrir DB Modeling",
+      "id": "dbmodeling.openTextBeside",
+      "titulo": "Abrir DBML ao lado",
       "categoria": "DB Modeling"
     },
     {
-      "id": "dbmodeling.refresh",
-      "titulo": "Atualizar lista",
+      "id": "dbmodeling.setZoom",
+      "titulo": "Definir zoom do diagrama...",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.goToTable",
+      "titulo": "Ir para tabela...",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.showShortcuts",
+      "titulo": "Atalhos de teclado",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.openProperties",
+      "titulo": "Abrir Propriedades",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.selectTool",
+      "titulo": "Ferramenta Selecionar",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.handTool",
+      "titulo": "Ferramenta Mão",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.newTable",
+      "titulo": "Nova tabela",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.newEnum",
+      "titulo": "Novo enum",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.groupSelection",
+      "titulo": "Agrupar seleção",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.deleteSelection",
+      "titulo": "Excluir seleção",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.relayout",
+      "titulo": "Auto-layout",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.focusMode",
+      "titulo": "Modo foco",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.zoomOut",
+      "titulo": "Diminuir zoom",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.zoomIn",
+      "titulo": "Aumentar zoom",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.zoomFit",
+      "titulo": "Ajustar à tela",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.zoomToSelection",
+      "titulo": "Zoom na seleção",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.filterSchema",
+      "titulo": "Filtrar",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.importSql",
+      "titulo": "Importar SQL DDL...",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.connectDatabase",
+      "titulo": "Conectar ao banco...",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.export",
+      "titulo": "Exportar...",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.exportImage",
+      "titulo": "Exportar imagem...",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.exportDbml",
+      "titulo": "Exportar DBML...",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.exportCode",
+      "titulo": "Exportar código...",
       "categoria": "DB Modeling"
     }
   ],
   "configuracoes": [
     {
-      "chave": "dbmodeling.cliPath",
-      "tipo": "string",
-      "padrao": "dbml",
-      "escopo": "machine",
-      "descricao": "Caminho da CLI `dbml` usada por \"Conectar ao banco\" (importação somente leitura do esquema). Só vale nas configurações do usuário; um workspace não pode defini-lo. Um caminho diferente de `dbml` pede confirmação antes do primeiro uso."
-    },
-    {
       "chave": "dbmodeling.defaultEditor",
       "tipo": "string",
-      "padrao": "text",
+      "padrao": "both",
       "escopo": "application",
       "descricao": "Editor padrão para arquivos .dbml.",
       "valores": [
+        {
+          "valor": "both",
+          "descricao": "Abre .dbml como duas abas: o texto e, ao lado dele no mesmo grupo, o diagrama (diffs e conflitos do Source Control continuam só em texto)."
+        },
         {
           "valor": "text",
           "descricao": "Abre .dbml no editor de texto (diffs e conflitos do Source Control continuam em texto). Use o botão da barra de título para abrir o canvas."
@@ -46,6 +158,13 @@
           "descricao": "Abre .dbml no canvas visual por padrão (grava workbench.editorAssociations nas configurações do usuário)."
         }
       ]
+    },
+    {
+      "chave": "dbmodeling.cliPath",
+      "tipo": "string",
+      "padrao": "dbml",
+      "escopo": "machine",
+      "descricao": "Caminho da CLI `dbml` usada por \"Conectar ao banco\" (importação somente leitura do esquema). Só vale nas configurações do usuário; um workspace não pode defini-lo. Um caminho diferente de `dbml` pede confirmação antes do primeiro uso."
     }
   ],
   "editores": [
