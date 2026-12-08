@@ -66,8 +66,8 @@ const CRATES: CrateInfo[] = [
   },
   {
     name: "canvas-web & vscode-extension",
-    desc: "Shared web workbench (@dbmodeling/canvas-web) and VS Code Custom Editor VSIX (dbmodeling.editor).",
-    role: "Web & VSIX",
+    desc: "Web CLI workbench (@dbmodeling/canvas-web) and native VS Code extension (SVG webview + Properties), both powered by dbml-wasm.",
+    role: "Web & VS Code",
     testCmd: "./scripts/sync-build.sh",
   },
 ];

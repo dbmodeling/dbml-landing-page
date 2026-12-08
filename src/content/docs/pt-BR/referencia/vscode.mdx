@@ -1,17 +1,32 @@
 ---
 titulo: Extensão VS Code
-descricao: Comandos, configurações e editores da extensão DB Modeling para VS Code, e como ela se comporta em workspaces não confiáveis.
+descricao: Views, atalhos, comandos, configurações e editores da extensão DB Modeling para VS Code, e como ela se comporta em workspaces não confiáveis.
 secao: referencia
 ordem: 140
 modalidades: [vscode]
 ---
 
-A extensão abre arquivos `.dbml` no canvas visual, com o mesmo núcleo das outras modalidades (Wasm), e adiciona uma barra lateral **Esquemas DBML**. Ela exige o VS Code 1.85 ou mais novo.
+A extensão usa o mesmo núcleo Rust/Wasm (`dbml-wasm`) das outras modalidades com uma **interface nativa do VS Code**: componente de diagrama SVG próprio que segue o tema do editor (claro, escuro e alto contraste), views na Activity Bar e painel **Propriedades** na Secondary Side Bar. Ela exige o **VS Code 1.106 ou mais novo**.
 
-- O editor padrão para `.dbml` é o de texto. Para abrir no canvas, use **Abrir no canvas visual** na barra de título, ou mude `dbmodeling.defaultEditor` para `canvas`.
-- **Conectar ao banco** usa a CLI `dbml` instalada na máquina. A extensão pede a versão 0.1.4 ou mais nova da CLI.
-- O modo **Comparar** usa o `HEAD` do Git.
-- Em **workspaces não confiáveis**, o canvas e o editor funcionam, mas a conexão com o banco e o modo Comparar ficam desativados. Em **workspaces virtuais** (por exemplo, vscode.dev), a conexão com o banco não está disponível. Veja [Problemas conhecidos](../ajuda/problemas-conhecidos#vs-code).
-- A extensão se atualiza pelo Marketplace do VS Code. Veja [Atualizações](../ajuda/atualizacoes).
+- Por padrão (`dbmodeling.defaultEditor = both`), abrir um arquivo `.dbml` mostra **duas abas: o texto e o diagrama**. Você pode mudar para `text` (só texto) ou `canvas` (só diagrama). Diffs e conflitos do Source Control continuam sempre no editor de texto.
+- A **Activity Bar "DB Modeling"** traz quatro views: **Esquema** (tabelas agrupadas por `TableGroup`), **Relações**, **Problemas** e **Conexões** (conexões salvas no `SecretStorage`, conectar e esquecer).
+- O painel **Propriedades** abre na Secondary Side Bar (à direita) ao selecionar uma tabela, coluna, enum ou relação no diagrama: busca de tipos SQL e enums, PK/FK/NN/UQ, default, check, nota, presets de coluna (UUID PK, BigInt PK, Timestamps, Soft Delete), índices, cardinalidade, `ON DELETE`/`ON UPDATE`, tabela associativa N:N e "Referenciado por" em enums.
+- No diagrama: crie relações arrastando da alça de uma coluna até outra tabela, selecione várias tabelas por retângulo, renomeie com `F2` ou duplo clique, adicione colunas pelo `+` no cartão e use auto-layout e modo foco.
+- **Importar SQL DDL**, **Conectar ao banco** (exige a CLI `dbml` 0.1.4 ou mais nova) e **Exportar** (DBML, SQL em 5 dialetos, Mermaid, PNG, JPEG e SVG) ficam na paleta de comandos e no menu `…` da barra de título.
+- A barra de status exibe validade do esquema, contagem de tabelas e relações e zoom atual.
+- Em **workspaces não confiáveis**, o diagrama e o editor funcionam, mas **Conectar ao banco** fica desativado. Em **workspaces virtuais** (por exemplo, vscode.dev), **Conectar ao banco** também não está disponível. Veja [Problemas conhecidos](../ajuda/problemas-conhecidos#vs-code).
+- A extensão está disponível no [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dbmodeling.dbmodeling-vscode) e como `.vsix` nas [Releases do GitHub](https://github.com/dbmodeling/dbml/releases). Veja [Atualizações](../ajuda/atualizacoes).
+
+## Atalhos (com o diagrama em foco)
+
+| Ação | Atalho |
+|---|---|
+| Ir para tabela | `Ctrl+Shift+O` / `Cmd+Shift+O` |
+| Abrir DBML ao lado | `Ctrl+Alt+D` / `Cmd+Alt+D` |
+| Ajustar à tela | `Ctrl+Alt+0` / `Cmd+Alt+0` |
+| Auto-layout | `Ctrl+Alt+L` / `Cmd+Alt+L` |
+| Nova tabela | `Ctrl+Alt+T` / `Cmd+Alt+T` |
+| Exportar imagem | `Ctrl+Alt+E` / `Cmd+Alt+E` |
+| No canvas | `V` selecionar, `H` mão, `T` tabela, `E` enum, `F` foco, `F2` renomear, `Delete`, `Esc`, `Shift+1` ajustar |
 
 <RefVscode />

@@ -1,6 +1,6 @@
 ---
 titulo: Install the VS Code extension
-descricao: Install the DB Modeling extension in VS Code from the Marketplace or from a .vsix file.
+descricao: Install the DB Modeling extension in VS Code from the Marketplace or from a GitHub Release .vsix file.
 secao: comecar
 ordem: 90
 modalidades: [vscode]
@@ -8,11 +8,13 @@ modalidades: [vscode]
 
 ## Requirements
 
-- VS Code 1.85 or newer (or an editor compatible with VS Code extensions).
-- Nothing else to edit and see the canvas: the core is embedded in the extension (Wasm).
-- For **Connect to database**, the `dbml` CLI must be installed. It ships with the [Windows installer](instalacao-windows) and the [macOS](instalacao-macos) `.pkg`. On Linux there is no CLI package (see Known issues).
+- **VS Code 1.106 or newer** (or an editor compatible with VS Code extensions that supports the Secondary Side Bar).
+- Nothing else to edit and view the diagram: the core is embedded in the extension (Wasm).
+- For **Connect to Database**, the `dbml` CLI (version 0.1.4 or newer) must be installed. It ships with the [Windows installer](instalacao-windows) and the [macOS](instalacao-macos) `.pkg`. On Linux there is no CLI package (see Known issues).
 
 ## Install from the Marketplace
+
+The extension is published on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dbmodeling.dbmodeling-vscode) (publisher `dbmodeling`, ID `dbmodeling.dbmodeling-vscode`, currently in **Preview**).
 
 1. In VS Code, open **Extensions** (`Ctrl+Shift+X`, or `Cmd+Shift+X` on macOS).
 2. Search for **DB Modeling** (publisher `dbmodeling`).
@@ -28,7 +30,7 @@ code --install-extension dbmodeling.dbmodeling-vscode
 
 Use this path if you cannot reach the Marketplace or want a specific version.
 
-1. Get the `.vsix` file for the version you want.
+1. Download `dbmodeling-vscode-X.Y.Z.vsix` from [GitHub Releases](https://github.com/dbmodeling/dbml/releases).
 2. In VS Code, open **Extensions**, click **...** (top right) and choose **Install from VSIX...**. Or from the terminal:
 
    ```bash
@@ -46,14 +48,20 @@ npm run package
 ## Check that it worked
 
 1. Open **Extensions** and find **DB Modeling** under "Installed". The version shows next to the name.
-2. Open the VS Code command palette and type **DB Modeling**. You should see the four commands, whose titles are currently in Portuguese: **Abrir DB Modeling** (open the workbench), **Novo esquema DBML** (new schema), **Atualizar lista** (refresh the list) and **Abrir no canvas visual** (open in the visual canvas).
-3. The activity bar gets a **DB Modeling** icon with the **Esquemas DBML** list.
+2. Open the VS Code command palette and type **DB Modeling**. You should see commands such as **Open DB Modeling**, **New DBML schema**, **Open in visual canvas**, **Open DBML Beside**, and **Open Properties**.
+3. The Activity Bar gets a **DB Modeling** icon with the **Schema**, **Relationships**, **Problems**, and **Connections** views.
 
-By default, `.dbml` files open in the text editor. Use **Abrir no canvas visual** (button in the editor title bar) to open the canvas. To always open the canvas, set `dbmodeling.defaultEditor` to `canvas`.
+By default (`dbmodeling.defaultEditor = both`), opening a `.dbml` file shows **two tabs: the text and the diagram**. Selecting a table, column, enum, or relationship in the diagram opens the **Properties** panel in the Secondary Side Bar (on the right). If you prefer opening only the text or only the diagram, set `dbmodeling.defaultEditor` to `text` or `canvas`.
 
 ## Check integrity
 
-When installed from the Marketplace, VS Code verifies the extension. For a `.vsix` you got from someone else, the app releases' `SHA256SUMS.txt` does **not** list the `.vsix`. Agree on the hash with whoever built it and compare:
+When installed from the Marketplace, VS Code verifies the extension automatically. For a `.vsix` downloaded from [GitHub Releases](https://github.com/dbmodeling/dbml/releases), the release's `SHA256SUMS.txt` includes the checksum for `dbmodeling-vscode-X.Y.Z.vsix`:
+
+```bash
+sha256sum -c SHA256SUMS.txt --ignore-missing
+```
+
+Or compute and compare the hash directly:
 
 ```bash
 sha256sum dbmodeling-vscode-X.Y.Z.vsix
@@ -62,7 +70,7 @@ sha256sum dbmodeling-vscode-X.Y.Z.vsix
 ## Update
 
 - **Marketplace.** VS Code updates extensions by itself (default). To force it, open **Extensions**, click **...** and choose **Check for Extension Updates**.
-- **`.vsix`.** Install the new version's file over the old one.
+- **`.vsix`.** Download the new release's `.vsix` and install it over the old one.
 
 The extension has no updater of its own. See also [Updates](../ajuda/atualizacoes).
 
@@ -78,8 +86,8 @@ Your `.dbml` and `.dbml.layout.json` files are not touched.
 
 ## Known issues
 
-- **Untrusted or virtual workspace** (for example, vscode.dev). The canvas and the editor work, but **Connect to database** is disabled. Trust the workspace to use the connection.
+- **Untrusted or virtual workspace** (for example, vscode.dev). The diagram and the editor work, but **Connect to Database** is disabled. Trust the workspace to use the connection.
 - **`dbmodeling.cliPath`.** The extension calls `dbml` from your `PATH`. For another path, set `dbmodeling.cliPath` in your user settings. A workspace cannot set it. A path other than `dbml` asks for confirmation before first use.
-- **No CLI package on Linux.** The Linux packages contain only the Desktop app. To use **Connect to database** on Linux, build the CLI (`cargo build --release -p dbml-cli`) and point `dbmodeling.cliPath` to `target/release/dbml`. Or [import a SQL file](../guias/importar-sql).
+- **No CLI package on Linux.** The Linux packages contain only the Desktop app. To use **Connect to Database** on Linux, build the CLI (`cargo build --release -p dbml-cli`) and point `dbmodeling.cliPath` to `target/release/dbml`. Or [import a SQL file](../guias/importar-sql).
 - **Oracle connection.** Not available yet.
-- Command and setting reference: [VS Code extension](../referencia/vscode). More cases: [Known issues](../ajuda/problemas-conhecidos).
+- Command, shortcut, and setting reference: [VS Code extension](../referencia/vscode). More cases: [Known issues](../ajuda/problemas-conhecidos).

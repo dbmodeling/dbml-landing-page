@@ -34,7 +34,7 @@ Only the Desktop has a code-only view: <Atalho acao="ShowCodeView" /> (**Code vi
 </Modalidade>
 
 <Modalidade so="vscode">
-In VS Code, the file opens in the text editor by default. To open the canvas, use the button in the editor title bar or the **Abrir no canvas visual** command. The `dbmodeling.defaultEditor` setting changes this default to `canvas`.
+In VS Code, opening a `.dbml` file shows **two tabs: the text and the diagram** by default (`dbmodeling.defaultEditor = both`). With the diagram focused, use **Open DBML Beside** (`Ctrl+Alt+D` / `Cmd+Alt+D`) to place the text editor side by side; from the text editor, use **Open in visual canvas** in the title bar. You can set `dbmodeling.defaultEditor` to `text` or `canvas`.
 </Modalidade>
 
 <Captura cena="editar-dividido" alt="Split view: DBML editor on the left and the store diagram on the right, with the pedidos table selected." />
@@ -101,10 +101,10 @@ Every command is also in the palette and has a keyboard shortcut where it makes 
 
 | Feature | Desktop | Web | VS Code |
 |---|---|---|---|
-| Code-only view | Yes | No | Use the VS Code text editor |
+| Code-only view | Yes | No | Use the VS Code text editor (`defaultEditor: text`) |
 | Duplicate table | Yes | No | No |
 | Show table in DBML | Yes | No | No |
-| Edit table note by shortcut | Yes (<Atalho acao="EditTableNote" />) | Through the **Note** field in the inspector | Through the **Note** field in the inspector |
+| Edit table note by shortcut | Yes (<Atalho acao="EditTableNote" />) | Through the **Note** field in the inspector | Through the **Properties** panel |
 
 ## If something goes wrong
 
@@ -114,5 +114,5 @@ Every command is also in the palette and has a keyboard shortcut where it makes 
 | `Table '<name>' not found` | The table was renamed or removed in the text. | Select the table again and repeat the action. |
 | `<table>: columns already exist` | The preset was already applied. | Nothing to do; the product does not duplicate columns. |
 | `The file changed on disk. Save manually to confirm.` | Another program changed the file. | Compare the content and save with <Atalho acao="SaveFile" /> to overwrite, or reopen the file. |
-| `Disconnected from the server. Edits will not be saved.` (Web and VS Code) | The `dbml run` server stopped or the network dropped. | Restart `dbml run`. The app tries to reconnect on its own (`Reconnecting to the server…`). |
+| `Disconnected from the server. Edits will not be saved.` (Web) | The `dbml run` server stopped or the network dropped. | Restart `dbml run`. The app tries to reconnect on its own (`Reconnecting to the server…`). |
 | A DBML error in the **Problems** panel | The text does not follow the syntax. | See [Tables and columns](../referencia/dbml-tabelas) and [Known issues](../ajuda/problemas-conhecidos). |

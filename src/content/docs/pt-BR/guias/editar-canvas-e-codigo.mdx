@@ -34,7 +34,7 @@ Só no Desktop existe a visão de código puro: <Atalho acao="ShowCodeView" /> (
 </Modalidade>
 
 <Modalidade so="vscode">
-No VS Code, o arquivo abre no editor de texto por padrão. Para abrir o canvas, use o botão na barra de título do editor ou o comando **Abrir no canvas visual**. A configuração `dbmodeling.defaultEditor` muda esse padrão para `canvas`.
+No VS Code, abrir um arquivo `.dbml` mostra **duas abas: o texto e o diagrama** por padrão (`dbmodeling.defaultEditor = both`). Com o diagrama em foco, use **Abrir DBML ao lado** (`Ctrl+Alt+D` / `Cmd+Alt+D`) para colocar o editor de texto lado a lado; a partir do texto, use **Abrir no canvas visual** na barra de título. Você pode mudar `dbmodeling.defaultEditor` para `text` ou `canvas`.
 </Modalidade>
 
 <Captura cena="editar-dividido" alt="Visão dividida: editor DBML à esquerda e diagrama da loja à direita, com a tabela pedidos selecionada." />
@@ -101,10 +101,10 @@ Todo comando também está na paleta e tem atalho de teclado, quando faz sentido
 
 | Recurso | Desktop | Web | VS Code |
 |---|---|---|---|
-| Visão só de código | Sim | Não | Use o editor de texto do VS Code |
+| Visão só de código | Sim | Não | Use o editor de texto do VS Code (`defaultEditor: text`) |
 | Duplicar tabela | Sim | Não | Não |
 | Ver tabela no DBML | Sim | Não | Não |
-| Editar nota da tabela por atalho | Sim (<Atalho acao="EditTableNote" />) | Pelo campo **Nota** do inspector | Pelo campo **Nota** do inspector |
+| Editar nota da tabela por atalho | Sim (<Atalho acao="EditTableNote" />) | Pelo campo **Nota** do inspector | Pelo painel **Propriedades** |
 
 ## Se algo der errado
 
@@ -114,5 +114,5 @@ Todo comando também está na paleta e tem atalho de teclado, quando faz sentido
 | `Tabela '<nome>' não encontrada` | A tabela foi renomeada ou removida no texto. | Selecione a tabela de novo e repita a ação. |
 | `<tabela>: as colunas já existem` | O preset já foi aplicado. | Nada a fazer; o produto não duplica colunas. |
 | `O arquivo mudou no disco. Salve manualmente para confirmar.` | Outro programa alterou o arquivo. | Compare o conteúdo e salve com <Atalho acao="SaveFile" /> para sobrescrever, ou reabra o arquivo. |
-| `Sem conexão com o servidor. Edições não serão salvas.` (Web e VS Code) | O servidor `dbml run` parou ou a rede caiu. | Reinicie `dbml run`. O app tenta reconectar sozinho (`Reconectando ao servidor…`). |
+| `Sem conexão com o servidor. Edições não serão salvas.` (Web) | O servidor `dbml run` parou ou a rede caiu. | Reinicie `dbml run`. O app tenta reconectar sozinho (`Reconectando ao servidor…`). |
 | Um erro de DBML no painel **Problemas** | O texto não segue a sintaxe. | Veja [Tabelas e colunas](../referencia/dbml-tabelas) e [Problemas conhecidos](../ajuda/problemas-conhecidos). |

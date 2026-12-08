@@ -39,12 +39,20 @@ export function Footer() {
             Repository
           </a>
           <a
+            href="https://marketplace.visualstudio.com/items?itemName=dbmodeling.dbmodeling-vscode"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-signal underline-offset-4 hover:underline transition-colors"
+          >
+            VS Code Marketplace
+          </a>
+          <a
             href="https://github.com/dbmodeling/dbml/releases"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-signal underline-offset-4 hover:underline transition-colors"
           >
-            Releases (.deb / .rpm / .dmg / .exe)
+            Releases (.deb / .rpm / .dmg / .exe / .vsix)
           </a>
           <a
             href="https://dbml.dbdiagram.io/docs"
