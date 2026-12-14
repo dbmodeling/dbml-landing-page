@@ -1,0 +1,51 @@
+---
+titulo: AI Agents (ACP)
+descricao: Connect local coding agents supporting the Agent Client Protocol (Claude Code, Gemini CLI, Codex) directly inside the DB Modeling workbench with explicit permission approval.
+secao: guias
+ordem: 100
+modalidades: [desktop, web]
+---
+
+DB Modeling supports the **Agent Client Protocol (ACP v1)** directly inside the workbench (Desktop and Web), letting you work with locally installed coding agents to draft tables, review relationships, fix diagnostics, and refactor DBML — always with explicit permission approval and preserved undo history.
+
+## Opening the Agent Panel
+
+- **Top bar:** click **ACP** in the top-right corner.
+- **Keyboard shortcut:** <Atalho acao="ToggleAgentPanel" />.
+- **Command Palette:** open <Atalho acao="OpenPalette" /> and search for **Toggle ACP agent panel**.
+
+The panel discovers installed agents, lets you search and refresh the list, and switch the active model directly from the interface.
+
+## Configuring an ACP agent
+
+DB Modeling does not store LLM API keys or bundle third-party agents. Configure the executable (and optional arguments) of any ACP v1-compatible agent already installed on your machine:
+
+| Agent | Command | Arguments |
+| --- | --- | --- |
+| **Claude Code** | `claude-code-acp` | *(none)* |
+| **Gemini CLI** | `gemini` | `--experimental-acp` |
+| **Codex** | `codex-acp` | *(none)* |
+
+### Where configuration is stored
+
+Agent settings stay **local to your machine** and are never written into `.dbml` files or `.layout.json` sidecars:
+
+- **Desktop:** `settings.txt` in your OS config directory (`acp_command`, `acp_args`, `acp_label`).
+- **Web (`dbml run`):** browser `localStorage` (`dbmodeling.acp.profile`), bridged to the ACP client over the authenticated WebSocket.
+- **VS Code:** machine-scoped settings (`dbmodeling.acpCommand` and `dbmodeling.acpArgs`), disabled in untrusted workspaces.
+
+## Automatic context and live canvas sync
+
+- Every prompt submitted from the panel automatically attaches the active `.dbml` file path, the currently selected table, and active diagnostics.
+- When an agent edits the `.dbml` file via ACP (`fs/write_text_file`), changes flow through the editor buffer so undo history (<Atalho acao="Undo" />) is preserved and the visual diagram updates live.
+
+## Security guardrails
+
+<Aviso tipo="cuidado">
+Every sensitive action requested by an agent requires your explicit inline approval in the panel before running.
+</Aviso>
+
+1. **Workspace containment:** file reads and writes are canonicalized against the active workspace root; parent traversal (`..`) and symlinks escaping the workspace are rejected.
+2. **Sidecar protection:** access to any `.layout.json` sidecar file is unconditionally blocked so agents only modify pure DBML.
+3. **Explicit permission approval:** every `session/request_permission` prompt renders inline with explicit option buttons and a **Deny** button. Pending requests are automatically cancelled on disconnect.
+4. **Restricted modes:** ACP execution is disabled in `dbml run --public-demo`, untrusted VS Code workspaces, and browser-only VS Code hosts (`vscode.dev`).

@@ -35,8 +35,10 @@ export function Hero() {
             <strong className="font-semibold text-foreground">
               VS Code Extension
             </strong>{" "}
-            from one shared Rust core. Connect to a live database, import or
-            export SQL, and export diagrams to SVG, PNG, and Mermaid.
+            from one shared Rust core. Generate SQL up/down migrations from live
+            database drift, collaborate in E2EE Live Rooms (Relay or serverless
+            P2P), connect local ACP AI agents, and export to SQL, SVG, PNG, and
+            Mermaid.
           </p>
 
           <div

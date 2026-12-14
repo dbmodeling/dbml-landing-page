@@ -42,7 +42,9 @@ export function AppShowcase() {
           </strong>
         </h2>
         <p className="mt-3 text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
-          Edit in the integrated DBML editor or directly on the canvas &mdash;{" "}
+          Edit in the integrated DBML editor or directly on the canvas &mdash; copy/paste
+          pure DBML, align cards, collapse columns (<code className="font-mono text-foreground">C</code>),
+          and collaborate live while{" "}
           <code className="font-mono text-foreground">dbml-edit</code> preserves
           every comment and{" "}
           <code className="font-mono text-foreground">layout::route</code>{" "}

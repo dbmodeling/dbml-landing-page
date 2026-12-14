@@ -89,6 +89,132 @@
       ]
     },
     {
+      "id": "AlignBottom",
+      "grupo": "alinhar",
+      "grupo_rotulo": {
+        "pt-BR": "Alinhar",
+        "en": "Align"
+      },
+      "rotulo": {
+        "pt-BR": "Alinhar à base",
+        "en": "Align bottom"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "AlignCenterX",
+      "grupo": "alinhar",
+      "grupo_rotulo": {
+        "pt-BR": "Alinhar",
+        "en": "Align"
+      },
+      "rotulo": {
+        "pt-BR": "Centralizar na horizontal",
+        "en": "Center horizontally"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "AlignCenterY",
+      "grupo": "alinhar",
+      "grupo_rotulo": {
+        "pt-BR": "Alinhar",
+        "en": "Align"
+      },
+      "rotulo": {
+        "pt-BR": "Centralizar na vertical",
+        "en": "Center vertically"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "AlignLeft",
+      "grupo": "alinhar",
+      "grupo_rotulo": {
+        "pt-BR": "Alinhar",
+        "en": "Align"
+      },
+      "rotulo": {
+        "pt-BR": "Alinhar à esquerda",
+        "en": "Align left"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "AlignRight",
+      "grupo": "alinhar",
+      "grupo_rotulo": {
+        "pt-BR": "Alinhar",
+        "en": "Align"
+      },
+      "rotulo": {
+        "pt-BR": "Alinhar à direita",
+        "en": "Align right"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "AlignTop",
+      "grupo": "alinhar",
+      "grupo_rotulo": {
+        "pt-BR": "Alinhar",
+        "en": "Align"
+      },
+      "rotulo": {
+        "pt-BR": "Alinhar ao topo",
+        "en": "Align top"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
       "id": "CheckForUpdates",
       "grupo": "ajuda",
       "grupo_rotulo": {
@@ -128,6 +254,153 @@
       ]
     },
     {
+      "id": "CollabAcceptDirectAnswer",
+      "grupo": "colaboracao",
+      "grupo_rotulo": {
+        "pt-BR": "Colaboração",
+        "en": "Collaboration"
+      },
+      "rotulo": {
+        "pt-BR": "Colaboração: aceitar resposta de convidado",
+        "en": "Collaboration: Accept Guest Answer"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "CollabForceRelay",
+      "grupo": "colaboracao",
+      "grupo_rotulo": {
+        "pt-BR": "Colaboração",
+        "en": "Collaboration"
+      },
+      "rotulo": {
+        "pt-BR": "Colaboração: forçar via relay",
+        "en": "Collaboration: Force Relay"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "CollabHostP2pRoom",
+      "grupo": "colaboracao",
+      "grupo_rotulo": {
+        "pt-BR": "Colaboração",
+        "en": "Collaboration"
+      },
+      "rotulo": {
+        "pt-BR": "Colaboração: hospedar sala P2P",
+        "en": "Collaboration: Host P2P Room"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "CollabInviteDirect",
+      "grupo": "colaboracao",
+      "grupo_rotulo": {
+        "pt-BR": "Colaboração",
+        "en": "Collaboration"
+      },
+      "rotulo": {
+        "pt-BR": "Colaboração: convidar sem servidor",
+        "en": "Collaboration: Invite Without Server"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "CollabJoinRoom",
+      "grupo": "colaboracao",
+      "grupo_rotulo": {
+        "pt-BR": "Colaboração",
+        "en": "Collaboration"
+      },
+      "rotulo": {
+        "pt-BR": "Colaboração: entrar em sala",
+        "en": "Collaboration: Join Room"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "CollabToggleP2p",
+      "grupo": "colaboracao",
+      "grupo_rotulo": {
+        "pt-BR": "Colaboração",
+        "en": "Collaboration"
+      },
+      "rotulo": {
+        "pt-BR": "Colaboração: alternar conexão direta (P2P)",
+        "en": "Collaboration: Toggle Direct Connection (P2P)"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "CompareDatabase",
+      "grupo": "exibir",
+      "grupo_rotulo": {
+        "pt-BR": "Exibir",
+        "en": "View"
+      },
+      "rotulo": {
+        "pt-BR": "Comparar com banco de dados",
+        "en": "Compare with database"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
       "id": "ConnectDatabase",
       "grupo": "arquivo",
       "grupo_rotulo": {
@@ -144,6 +417,108 @@
           "macos": "Ctrl+Alt+C"
         },
         "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "CopyTables",
+      "grupo": "editar",
+      "grupo_rotulo": {
+        "pt-BR": "Editar",
+        "en": "Edit"
+      },
+      "rotulo": {
+        "pt-BR": "Copiar tabelas",
+        "en": "Copy tables"
+      },
+      "atalhos": {
+        "desktop": {
+          "padrao": "Ctrl+C",
+          "macos": "Cmd+C"
+        },
+        "web": {
+          "padrao": "Ctrl+C",
+          "macos": "Cmd+C"
+        }
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "CutTables",
+      "grupo": "editar",
+      "grupo_rotulo": {
+        "pt-BR": "Editar",
+        "en": "Edit"
+      },
+      "rotulo": {
+        "pt-BR": "Recortar tabelas",
+        "en": "Cut tables"
+      },
+      "atalhos": {
+        "desktop": {
+          "padrao": "Ctrl+X",
+          "macos": "Cmd+X"
+        },
+        "web": {
+          "padrao": "Ctrl+X",
+          "macos": "Cmd+X"
+        }
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "CycleAllCardDetail",
+      "grupo": "canvas",
+      "grupo_rotulo": {
+        "pt-BR": "Canvas",
+        "en": "Canvas"
+      },
+      "rotulo": {
+        "pt-BR": "Alternar detalhe de todas as tabelas",
+        "en": "Cycle detail level for all tables"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "CycleCardDetail",
+      "grupo": "canvas",
+      "grupo_rotulo": {
+        "pt-BR": "Canvas",
+        "en": "Canvas"
+      },
+      "rotulo": {
+        "pt-BR": "Alternar detalhe do cartão",
+        "en": "Cycle card detail level"
+      },
+      "atalhos": {
+        "desktop": {
+          "padrao": "C",
+          "macos": "C"
+        },
+        "web": {
+          "padrao": "C",
+          "macos": "C"
+        }
       },
       "modalidades": [
         "desktop",
@@ -233,6 +608,48 @@
       ]
     },
     {
+      "id": "DistributeX",
+      "grupo": "alinhar",
+      "grupo_rotulo": {
+        "pt-BR": "Alinhar",
+        "en": "Align"
+      },
+      "rotulo": {
+        "pt-BR": "Distribuir na horizontal",
+        "en": "Distribute horizontally"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "DistributeY",
+      "grupo": "alinhar",
+      "grupo_rotulo": {
+        "pt-BR": "Alinhar",
+        "en": "Align"
+      },
+      "rotulo": {
+        "pt-BR": "Distribuir na vertical",
+        "en": "Distribute vertically"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
       "id": "DuplicateTable",
       "grupo": "tabelas",
       "grupo_rotulo": {
@@ -251,6 +668,33 @@
       },
       "modalidades": [
         "desktop"
+      ]
+    },
+    {
+      "id": "DuplicateTables",
+      "grupo": "editar",
+      "grupo_rotulo": {
+        "pt-BR": "Editar",
+        "en": "Edit"
+      },
+      "rotulo": {
+        "pt-BR": "Duplicar tabelas",
+        "en": "Duplicate tables"
+      },
+      "atalhos": {
+        "desktop": {
+          "padrao": "Ctrl+D",
+          "macos": "Cmd+D"
+        },
+        "web": {
+          "padrao": "Ctrl+D",
+          "macos": "Cmd+D"
+        }
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
       ]
     },
     {
@@ -462,15 +906,15 @@
       ]
     },
     {
-      "id": "ExportSqlSqlServer",
+      "id": "ExportSqlSqlite",
       "grupo": "exportar-codigo",
       "grupo_rotulo": {
         "pt-BR": "Exportar código",
         "en": "Export code"
       },
       "rotulo": {
-        "pt-BR": "Exportar código: SQL Server (.sql)",
-        "en": "Export code: SQL Server (.sql)"
+        "pt-BR": "Exportar código: SQLite (.sql)",
+        "en": "Export code: SQLite (.sql)"
       },
       "atalhos": {
         "desktop": null,
@@ -483,15 +927,15 @@
       ]
     },
     {
-      "id": "ExportSqlSqlite",
+      "id": "ExportSqlSqlServer",
       "grupo": "exportar-codigo",
       "grupo_rotulo": {
         "pt-BR": "Exportar código",
         "en": "Export code"
       },
       "rotulo": {
-        "pt-BR": "Exportar código: SQLite (.sql)",
-        "en": "Export code: SQLite (.sql)"
+        "pt-BR": "Exportar código: SQL Server (.sql)",
+        "en": "Export code: SQL Server (.sql)"
       },
       "atalhos": {
         "desktop": null,
@@ -598,6 +1042,27 @@
           "padrao": "Alt+Shift+F",
           "macos": "Alt+Shift+F"
         }
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "GenerateMigration",
+      "grupo": "exibir",
+      "grupo_rotulo": {
+        "pt-BR": "Exibir",
+        "en": "View"
+      },
+      "rotulo": {
+        "pt-BR": "Gerar migração SQL a partir da comparação",
+        "en": "Generate SQL migration from comparison"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
       },
       "modalidades": [
         "desktop",
@@ -882,6 +1347,33 @@
       ]
     },
     {
+      "id": "OpenContextMenu",
+      "grupo": "canvas",
+      "grupo_rotulo": {
+        "pt-BR": "Canvas",
+        "en": "Canvas"
+      },
+      "rotulo": {
+        "pt-BR": "Abrir menu de contexto",
+        "en": "Open context menu"
+      },
+      "atalhos": {
+        "desktop": {
+          "padrao": "Shift+F10",
+          "macos": "Shift+F10"
+        },
+        "web": {
+          "padrao": "Shift+F10",
+          "macos": "Shift+F10"
+        }
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
       "id": "OpenFile",
       "grupo": "arquivo",
       "grupo_rotulo": {
@@ -942,6 +1434,33 @@
         "web": {
           "padrao": "Ctrl+K",
           "macos": "Ctrl+K"
+        }
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "PasteTables",
+      "grupo": "editar",
+      "grupo_rotulo": {
+        "pt-BR": "Editar",
+        "en": "Edit"
+      },
+      "rotulo": {
+        "pt-BR": "Colar tabelas",
+        "en": "Paste tables"
+      },
+      "atalhos": {
+        "desktop": {
+          "padrao": "Ctrl+V",
+          "macos": "Cmd+V"
+        },
+        "web": {
+          "padrao": "Ctrl+V",
+          "macos": "Cmd+V"
         }
       },
       "modalidades": [
@@ -1278,6 +1797,33 @@
       ]
     },
     {
+      "id": "SelectAllTables",
+      "grupo": "editar",
+      "grupo_rotulo": {
+        "pt-BR": "Editar",
+        "en": "Edit"
+      },
+      "rotulo": {
+        "pt-BR": "Selecionar todas as tabelas",
+        "en": "Select all tables"
+      },
+      "atalhos": {
+        "desktop": {
+          "padrao": "Ctrl+A",
+          "macos": "Cmd+A"
+        },
+        "web": {
+          "padrao": "Ctrl+A",
+          "macos": "Cmd+A"
+        }
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
       "id": "ShowCodeView",
       "grupo": "exibir",
       "grupo_rotulo": {
@@ -1545,6 +2091,32 @@
       ]
     },
     {
+      "id": "ToggleAgentPanel",
+      "grupo": "exibir",
+      "grupo_rotulo": {
+        "pt-BR": "Exibir",
+        "en": "View"
+      },
+      "rotulo": {
+        "pt-BR": "Alternar agente ACP",
+        "en": "Toggle ACP agent panel"
+      },
+      "atalhos": {
+        "desktop": {
+          "padrao": "Ctrl+Shift+A",
+          "macos": "Cmd+Shift+A"
+        },
+        "web": {
+          "padrao": "Ctrl+Shift+A",
+          "macos": "Cmd+Shift+A"
+        }
+      },
+      "modalidades": [
+        "desktop",
+        "web"
+      ]
+    },
+    {
       "id": "ToggleAutoCollapseInspector",
       "grupo": "exibir",
       "grupo_rotulo": {
@@ -1749,6 +2321,27 @@
       ]
     },
     {
+      "id": "ToggleLineage",
+      "grupo": "canvas",
+      "grupo_rotulo": {
+        "pt-BR": "Canvas",
+        "en": "Canvas"
+      },
+      "rotulo": {
+        "pt-BR": "Mostrar/ocultar linhagem",
+        "en": "Toggle data lineage"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
       "id": "ToggleMinimap",
       "grupo": "canvas",
       "grupo_rotulo": {
@@ -1822,6 +2415,27 @@
           "padrao": "Ctrl+B",
           "macos": "Ctrl+B"
         }
+      },
+      "modalidades": [
+        "desktop",
+        "web",
+        "vscode"
+      ]
+    },
+    {
+      "id": "ToggleSqlRecords",
+      "grupo": "arquivo",
+      "grupo_rotulo": {
+        "pt-BR": "Arquivo",
+        "en": "File"
+      },
+      "rotulo": {
+        "pt-BR": "Exportar SQL: incluir dados de exemplo",
+        "en": "Export SQL: include sample records"
+      },
+      "atalhos": {
+        "desktop": null,
+        "web": null
       },
       "modalidades": [
         "desktop",

@@ -12,7 +12,7 @@ Each modality updates in its own way.
 |---|---|
 | Desktop app | By itself, through the app (details below). |
 | VS Code extension | Through the VS Code Marketplace, like any extension. |
-| `dbml` CLI | Does not update itself. Reinstall with `install.sh`, the installer or the `.pkg`. |
+| `dbml` CLI | Since `v0.7.1`, ships bundled with Desktop installers and updates alongside the app (including `.pkg` detection on macOS). If installed standalone, update with `install.sh` or the installer. |
 
 ## Desktop app
 
@@ -85,7 +85,7 @@ The script checks the download's SHA-256 against the same release's `SHA256SUMS.
 
 | Variable | Effect | Default |
 |---|---|---|
-| `DBML_VERSION` | Tag to install, such as `v0.4.3`. | The latest release. |
+| `DBML_VERSION` | Tag to install, such as `v0.8.0`. | The latest release. |
 | `DBML_PREFIX` | Prefix for the user install. | `~/.local` |
 | `DBML_REPO` | `owner/name` repository. | `dbmodeling/dbml` |
 

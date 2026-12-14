@@ -1,0 +1,77 @@
+---
+titulo: Colaboração ao vivo (Salas e P2P)
+descricao: Modele em tempo real com o time entre Desktop, Web e VS Code usando salas cifradas de ponta a ponta via rede local, Relay (dbml relay) ou P2P WebRTC direto sem servidor.
+secao: guias
+ordem: 95
+modalidades: [desktop, web, vscode]
+---
+
+Você abre uma **Sala ao Vivo** diretamente do Desktop, do navegador (`dbml run`) ou do VS Code e compartilha um link de **Editor** ou **Viewer** (somente leitura). Todo mundo vê edições, posições das tabelas e cursores em tempo real, com modo **Seguir**.
+
+Em qualquer modo, quem cria a sala é o **Host**: somente o Host grava o `.dbml` e o sidecar no disco. Todo o conteúdo é cifrado de ponta a ponta com **AES-256-GCM** e a chave viaja apenas no fragmento `#k=` do link (que nunca é enviado a nenhum servidor).
+
+## Qual modo escolher
+
+| Modo | Quando usar | Requisito | Quem vê seu IP |
+| --- | --- | --- | --- |
+| **Rede local / VPN** | Todos no mesmo Wi-Fi, escritório ou VPN (Tailscale, WireGuard). | Porta do Host acessível na rede. | Quem já está na rede. |
+| **Túnel** | Convidados fora da rede sem subir um relay próprio. | `cloudflared`, `ngrok` ou Tailscale Funnel apontando para a porta local. | O provedor do túnel. |
+| **Relay E2EE** | Convidados fora da rede usando um servidor do time. | Instância de `dbml relay` com TLS. | O relay. |
+| **Sala P2P (com relay de sinalização)** | Menor latência e menos tráfego no relay, com fallback automático. | Um `dbml relay` para apresentar os participantes. | Os participantes entre si e o STUN. |
+| **Sala P2P direta (sem servidor)** | Nenhum servidor disponível ou zero terceiros no caminho. | Trocar um convite (texto ou QR code) e um código de resposta por chat/e-mail. | Os participantes entre si e o STUN. |
+
+## Como hospedar e entrar
+
+<Modalidade em="desktop">
+1. Clique em **Ao vivo** na barra do canvas (ou abra a paleta <Atalho acao="OpenPalette" /> e busque por **Colaboração**).
+2. Escolha o modo (**Só esta máquina**, **Rede local**, **Relay E2EE**, **Sala P2P** ou **Sala P2P direta**) e clique em **Iniciar sala**.
+3. Copie o link de **Editor** ou de **Viewer** e envie aos convidados.
+4. Para entrar numa sala, use <Atalho acao="CollabJoinRoom" /> ou cole o link no popover **Ao vivo**.
+</Modalidade>
+
+<Modalidade em="web">
+Suba o servidor já com uma sala ativa usando `--share`, ou abra o popover **Ao vivo** no workbench:
+
+```bash
+# Rede local / VPN
+dbml run schema.dbml --share --host 0.0.0.0
+
+# Relay E2EE
+dbml run schema.dbml --share --relay https://relay.exemplo.com
+
+# Sala P2P com relay de sinalização
+dbml run schema.dbml --share --relay https://relay.exemplo.com --p2p
+
+# Subir o seu próprio relay (coloque atrás de TLS)
+dbml relay --host 0.0.0.0 --port 8080 --trust-proxy
+```
+
+Quem só vai **entrar** numa sala pode rodar `dbml run` em qualquer pasta vazia (sem `.dbml`) e colar o link no popover **Ao vivo** — nada é gravado no disco enquanto não houver edição local.
+</Modalidade>
+
+<Modalidade em="vscode">
+Abra um `.dbml` e execute os comandos **DB Modeling** na paleta (`Ctrl+Shift+P`):
+
+- **Hospedar sala ao vivo na rede local** ou **via relay** (usa `dbmodeling.collabRelayUrl`).
+- **Colaboração: hospedar sala P2P** — escolhe entre P2P com relay de sinalização ou P2P direta sem servidor.
+- **Entrar na sala ao vivo com link** — aceita link normal ou convite direto.
+- **Seguir participante**, **Alternar conexão direta (P2P)** e **Forçar via relay**.
+
+No VS Code desktop, o modo P2P usa a CLI `dbml` instalada (ou configurada em `dbmodeling.cliPath`). Sem a CLI — ou em `vscode.dev` — a sala funciona normalmente via relay.
+</Modalidade>
+
+## Sala P2P com relay vs. Sala P2P direta
+
+- **Com relay de sinalização:** o convidado entra pelo relay e negocia automaticamente um WebRTC DataChannel direto com o Host. Se a conexão direta falhar ou cair, a sala continua pelo relay sem perder edições. Você pode voltar ao relay manualmente com <Atalho acao="CollabForceRelay" />.
+- **P2P direta (sem servidor):** o Host gera um convite de uso único (texto e QR code, válido por 10 minutos) com **Convidar sem servidor** (<Atalho acao="CollabInviteDirect" />). O convidado cola o convite, recebe um código de resposta (`dbml-answer:...`) e devolve ao Host, que o cola em **Aceitar resposta** (<Atalho acao="CollabAcceptDirectAnswer" />). Se a conexão cair no Desktop, CLI ou VS Code, o app tenta reconectar automaticamente até **3 vezes** sem precisar trocar novos códigos.
+
+## Privacidade e STUN
+
+<Aviso tipo="dica">
+Em qualquer modo P2P, os participantes veem o IP público uns dos outros e o servidor STUN (padrão: Cloudflare e Google) vê o IP para descoberta de NAT. Se preferir ocultar seu IP, use **Relay E2EE**, túnel ou **Forçar via relay**.
+</Aviso>
+
+- **Criptografia dupla no P2P:** o payload é cifrado com AES-256-GCM por cima do DTLS do WebRTC.
+- **Anti-impostor:** em salas P2P, o fragmento `#h=` carrega a chave pública de identidade do Host, impedindo que intermediários se passem por ele.
+- **Desligar STUN:** configure uma lista vazia (`--stun ""` na CLI, `[]` no Desktop/VS Code ou campo vazio na Web) para limitar o P2P à rede local/VPN.
+- **Link como senha:** qualquer pessoa com o link completo entra com o papel daquele link; envie o link de **Viewer** quando quiser apenas visualização.

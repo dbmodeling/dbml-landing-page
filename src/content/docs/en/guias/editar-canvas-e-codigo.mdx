@@ -43,13 +43,11 @@ In VS Code, opening a `.dbml` file shows **two tabs: the text and the diagram** 
 
 1. Create a table with <Atalho acao="NewTable" /> (**New table**) and an enum with <Atalho acao="NewEnum" /> (**New enum**).
 2. Click a table to open the inspector. Toggle the panel with <Atalho acao="ToggleInspector" /> (**Toggle inspector**).
-3. In the inspector, edit the table name, color, group and note. Under **COLUMNS**, open a column to change its type, flags (PK, FK, not null, unique), default value, check and note. Under **INDEXES**, add indexes and pick the type.
+3. In the inspector, edit the table name, color, group and note. Under **COLUMNS**, open a column to change its type, flags (PK, FK, not null, unique), default value, check and note — or reorder columns directly in the list. Under **INDEXES**, add indexes and pick the type.
 4. Create a relationship by dragging from a column to another table. To delete it, select the relationship and press `Del`: this removes the line and the FK column.
-5. Rename the selected table with <Atalho acao="RenameSelected" /> (**Rename table**). Delete it with <Atalho acao="DeleteSelection" /> (**Delete selected tables**).
-
-<Modalidade so="desktop">
-Duplicate the selected table with <Atalho acao="DuplicateTable" /> (**Duplicate table**). This command exists only on the Desktop.
-</Modalidade>
+5. Rename the selected table with <Atalho acao="RenameSelected" /> (**Rename table**) and delete it with <Atalho acao="DeleteSelection" /> (**Delete selected tables**).
+6. Copy (<Atalho acao="CopyTables" />), cut (<Atalho acao="CutTables" />), paste (<Atalho acao="PasteTables" />), duplicate (<Atalho acao="DuplicateTables" />) and select all tables (<Atalho acao="SelectAllTables" />) across all targets. Copying puts pure DBML on the clipboard, and pasting cascades copies so they do not overlap.
+7. Right-click a table or the canvas background — or press <Atalho acao="OpenContextMenu" /> — to open the context menu with quick actions.
 
 ### 3. Use column presets
 
@@ -71,9 +69,7 @@ Presets have no keyboard shortcut. If the columns already exist, the product war
 3. Move the current line with <Atalho acao="MoveLineUp" /> and <Atalho acao="MoveLineDown" /> (**Move line up** and **Move line down**).
 4. Open **Problems** with <Atalho acao="ShowProblems" /> (**Show problems**) to see the linter diagnostics, with the line of each one.
 
-<Modalidade so="desktop">
-To go from the diagram to the text, select a table and use <Atalho acao="RevealInDbml" /> (**Show table in DBML**). Desktop only.
-</Modalidade>
+To jump from the diagram to the text, select a table and use <Atalho acao="RevealInDbml" /> (**Reveal table in DBML**) or the context menu.
 
 ### 5. Undo and redo
 
@@ -102,8 +98,9 @@ Every command is also in the palette and has a keyboard shortcut where it makes 
 | Feature | Desktop | Web | VS Code |
 |---|---|---|---|
 | Code-only view | Yes | No | Use the VS Code text editor (`defaultEditor: text`) |
-| Duplicate table | Yes | No | No |
-| Show table in DBML | Yes | No | No |
+| Copy, cut, paste, duplicate and select all | Yes | Yes | Yes |
+| Context menu and column reordering | Yes | Yes | Yes |
+| Reveal table in DBML | Yes | Yes | Yes |
 | Edit table note by shortcut | Yes (<Atalho acao="EditTableNote" />) | Through the **Note** field in the inspector | Through the **Properties** panel |
 
 ## If something goes wrong

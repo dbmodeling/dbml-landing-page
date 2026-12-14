@@ -8,6 +8,10 @@ modalidades: [desktop, web, vscode]
 
 Você compara o esquema que está editando com a versão do último commit e vê tabelas, colunas, índices, enums e relações adicionados, removidos e modificados. No terminal, `dbml diff` faz o mesmo entre dois arquivos e devolve um código de saída que o CI entende.
 
+<Aviso tipo="dica">
+Para comparar seu modelo contra um **banco de dados ao vivo** ou gerar **scripts de migração SQL (`up` e `down`)**, veja [Migrações SQL e drift contra o banco](migracoes-e-drift).
+</Aviso>
+
 <Captura cena="comparar-canvas" alt="Modo Comparar ativo: painel de resumo com 1 adicionado, 1 removido e 1 modificado, e um cartão fantasma da tabela removida no canvas." />
 
 ```text

@@ -18,7 +18,11 @@ Um arquivo é uma lista de blocos no nível superior. As palavras-chave não dif
 |---|---|
 | `Project` | [Project](dbml-project) |
 | `Table` | [Tabelas](dbml-tabelas) e [Colunas](dbml-colunas) |
+| `TablePartial` | [Tabelas](dbml-tabelas#tablepartial-e-propriedades-customizadas) (`~partial`) |
 | `Ref` | [Relações](dbml-relacoes) |
+| `Dep` | [Tabelas](dbml-tabelas#linhagem-de-dados-dep) (linhagem de dados) |
+| `Records` | [Tabelas](dbml-tabelas#records-dados-de-exemplo) (dados de exemplo) |
+| `Metadata` | [Tabelas](dbml-tabelas#tablepartial-e-propriedades-customizadas) (propriedades customizadas) |
 | `Indexes` (dentro de `Table`) | [Índices](dbml-indices) |
 | `Enum` | [Enums](dbml-enums) |
 | `TableGroup` | [TableGroups](dbml-tablegroups) |
@@ -30,18 +34,16 @@ Exemplo com os elementos de base:
 
 ## Comentários
 
-Só o comentário de linha `//` é suportado. Ele vai até o fim da linha e pode aparecer sozinho ou depois de uma coluna.
+Comentários de linha (`//`) e de bloco (`/* ... */`) são suportados em todo o arquivo e preservados nas edições pelo canvas.
 
 ```dbml
-// Comentário sozinho na linha.
+// Comentário de linha
+/* Comentário
+   em múltiplas linhas */
 Table clientes {
   id bigint [pk] // comentário depois da coluna
 }
 ```
-
-<Aviso tipo="cuidado">
-O comentário de bloco `/* ... */` do DBML oficial **não é reconhecido**. Dentro de uma tabela ele gera erros no linter (por exemplo, `Unknown type` na coluna `/`). No nível superior gera o aviso `Unrecognized construct`. Use `//` em cada linha. Veja [Não suportado ainda](dbml-nao-suportado).
-</Aviso>
 
 ## Nomes com aspas
 

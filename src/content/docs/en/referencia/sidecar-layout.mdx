@@ -24,10 +24,11 @@ The Desktop app, `dbml run` and the VS Code extension use the same file and the 
 | Field | Type | Meaning |
 |---|---|---|
 | `version` | number, optional | Format version. May be missing. |
-| `tables` | object | Position of each card. The key is the table name (`schema.table` when it has a schema) or `enum:<name>` for an enum. The value is `{ "x": number, "y": number }`. |
+| `tables` | object | Position and detail level of each card. The key is the table name (`schema.table` when it has a schema) or `enum:<name>` for an enum. The value is `{ "x": number, "y": number, "detail"?: "keys" \| "header" }` (omitting `"detail"` shows all columns). |
 | `colors` | object, optional | Name-to-color map, foreseen in the format. Table and group colors come from the DBML itself (`headercolor` and `color`). |
 | `edges` | object, optional | Style per relationship. The key is `source_table.column->target_table.column`. The value is `{ "straight": boolean, "dx": number, "dy": number }`, all optional. |
 | `viewport` | object, optional | Diagram zoom and pan: `{ "zoom": number, "pan_x": number, "pan_y": number }`. |
+| `show_lineage` | boolean, optional | Whether the data lineage (`Dep`) layer is visible on the canvas. |
 
 Details of `edges`:
 

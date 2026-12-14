@@ -55,6 +55,51 @@ The table note can come from `[note: '...']` in the header or from `Note: '...'`
 
 <ExemploDbml arquivo="ref-tabelas" />
 
+## TablePartial and custom properties
+
+Use `TablePartial` to reuse shared columns across tables and inject them with `~name` at the desired position (local columns override the last partial):
+
+```dbml
+TablePartial timestamps {
+  created_at timestamp [default: `now()`]
+  updated_at timestamp
+}
+
+Table customers [owner: 'core', pii: true] {
+  id bigint [pk]
+  ~timestamps
+}
+
+Metadata Table customers {
+  retention_days: 365
+}
+```
+
+Custom properties work both inline (`[key: value]`) and in `Metadata <Kind> <target> { ... }` blocks for `Table`, `Column`, `TableGroup`, `Note`, `Ref`, and `Dep`.
+
+## Records (sample data)
+
+Declare sample rows directly in `.dbml` (top-level or nested inside `Table`). The inspector provides paginated editing, `dbml export --with-records` emits `INSERT` statements (skipping `[example]` blocks), and `dbml import` reads `INSERT` statements:
+
+```dbml
+Records customers(id, name) [example] {
+  1, 'Ana'
+  2, 'Bruno'
+}
+```
+
+## Data lineage (`Dep`)
+
+Document upstream/downstream data flow separately from foreign keys (`Ref`). Lineage renders as its own toggleable canvas layer (<Atalho acao="ToggleLineage" />) and is omitted from SQL DDL:
+
+```dbml
+// Short form or inline
+Dep: raw_events -> daily_analytics
+Table daily_analytics [dep: <- raw_events] {
+  day date [pk]
+}
+```
+
 ## Common error
 
 Two tables with the same name (in the same schema) produce an error on the second one:

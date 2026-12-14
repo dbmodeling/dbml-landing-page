@@ -59,6 +59,18 @@ const CRATES: CrateInfo[] = [
     testCmd: "cargo test -p dbml-wasm",
   },
   {
+    name: "crates/collab",
+    desc: "End-to-end encrypted (AES-256-GCM) Live Rooms CRDT sync, stateless relay protocol, and P2P WebRTC DataChannel transport.",
+    role: "Live Rooms & P2P",
+    testCmd: "cargo test -p collab",
+  },
+  {
+    name: "crates/acp-client",
+    desc: "Agent Client Protocol (ACP v1) host client with workspace containment, sidecar protection, and inline permission approval.",
+    role: "ACP AI Agents",
+    testCmd: "cargo test -p acp-client",
+  },
+  {
     name: "crates/app & crates/cli",
     desc: "Native GPUI desktop app (gpui-kit 0.8) and local Axum HTTP + WebSocket CLI server with notify file watching.",
     role: "Desktop & CLI",
@@ -99,7 +111,7 @@ export function OpenSourceHub() {
             <h2 className="text-3xl sm:text-4xl tracking-[-0.03em] leading-[1.12] font-light text-muted-foreground">
               One Rust core,{" "}
               <strong className="font-bold text-foreground">
-                eight modular packages
+                modular workspace crates
               </strong>
             </h2>
 

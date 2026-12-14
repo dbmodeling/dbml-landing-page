@@ -1,12 +1,12 @@
 {
   "binario": "dbml",
-  "versao": "0.4.3",
+  "versao": "0.8.0",
   "ajuda": "DB Modeling CLI - Interactive database schema viewer and editor",
   "posicionais": [
     {
       "nome": "FILE",
       "obrigatorio": false,
-      "ajuda": "Path to the .dbml file (when executed directly as `dbml schema.dbml`)"
+      "ajuda": "Path to the .dbml file or project folder (optional: defaults to the previous session target, then the current directory)"
     }
   ],
   "global": [
@@ -108,13 +108,68 @@
       "ajuda": "Print version",
       "obrigatorio": false,
       "valores": []
+    },
+    {
+      "nome": "--share",
+      "curto": null,
+      "valor": null,
+      "padrao": null,
+      "env": null,
+      "aliases": [],
+      "ajuda": "Start an E2EE Live Collaborative Room on boot and print invite links",
+      "obrigatorio": false,
+      "valores": []
+    },
+    {
+      "nome": "--room-name",
+      "curto": null,
+      "valor": "NAME",
+      "padrao": null,
+      "env": null,
+      "aliases": [],
+      "ajuda": "Optional display name for the room host",
+      "obrigatorio": false,
+      "valores": []
+    },
+    {
+      "nome": "--relay",
+      "curto": null,
+      "valor": "URL",
+      "padrao": null,
+      "env": null,
+      "aliases": [],
+      "ajuda": "Optional stateless relay base URL (e.g. `https://relay.example.com`)",
+      "obrigatorio": false,
+      "valores": []
+    },
+    {
+      "nome": "--p2p",
+      "curto": null,
+      "valor": null,
+      "padrao": null,
+      "env": null,
+      "aliases": [],
+      "ajuda": "Opt-in P2P WebRTC DataChannel transport (disabled by default; participants see your IP)",
+      "obrigatorio": false,
+      "valores": []
+    },
+    {
+      "nome": "--stun",
+      "curto": null,
+      "valor": "URI",
+      "padrao": null,
+      "env": null,
+      "aliases": [],
+      "ajuda": "Configurable STUN server URIs for P2P NAT traversal (repeatable or comma-separated; pass `--stun \"\"` to disable STUN)",
+      "obrigatorio": false,
+      "valores": []
     }
   ],
   "subcomandos": [
     {
       "nome": "diff",
       "aliases": [],
-      "ajuda": "Compare two .dbml files structurally (tables, columns, indexes, enums, refs)",
+      "ajuda": "Compare two .dbml files, or a .dbml file with a live database (`--against`)",
       "posicionais": [
         {
           "nome": "OLD",
@@ -123,8 +178,8 @@
         },
         {
           "nome": "NEW",
-          "obrigatorio": true,
-          "ajuda": ".dbml file to compare against the baseline"
+          "obrigatorio": false,
+          "ajuda": ".dbml file to compare against the baseline (omit when using --against)"
         }
       ],
       "opcoes": [
@@ -135,19 +190,100 @@
           "padrao": "text",
           "env": null,
           "aliases": [],
-          "ajuda": "Output format (`text` or `json`)",
+          "ajuda": "Output format (`text`, `json` or `sql`)",
           "obrigatorio": false,
           "valores": [
-            {
-              "nome": "text",
-              "aliases": [],
-              "ajuda": "Human-readable text (`+` added, `-` removed, `~` modified)"
-            },
-            {
-              "nome": "json",
-              "aliases": [],
-              "ajuda": "The serialized `SchemaDiff` as JSON"
-            }
+            "text",
+            "json",
+            "sql"
+          ]
+        },
+        {
+          "nome": "--dialect",
+          "curto": null,
+          "valor": "DIALECT",
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "With --format sql: target SQL dialect (with --against, the database decides)",
+          "obrigatorio": false,
+          "valores": [
+            "postgres",
+            "mysql",
+            "sqlite",
+            "sqlserver",
+            "oracle"
+          ]
+        },
+        {
+          "nome": "--rename",
+          "curto": null,
+          "valor": "OLD=NEW",
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "With --format sql: declare a rename, `table=table` or `table.column=table.column` (repeatable)",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--down",
+          "curto": null,
+          "valor": null,
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "With --format sql: print the script that undoes the migration",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--against",
+          "curto": null,
+          "valor": "URL",
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "Compare OLD with a live database (read-only). With --format sql, prints the migration that brings the database to OLD",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--schema",
+          "curto": null,
+          "valor": "SCHEMA",
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "With --against: only compare this schema (repeatable). Default: the ones OLD uses",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--password-stdin",
+          "curto": null,
+          "valor": null,
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "With --against: read the password from the first line of stdin",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--tls",
+          "curto": null,
+          "valor": "TLS",
+          "padrao": "auto",
+          "env": null,
+          "aliases": [],
+          "ajuda": "With --against: TLS mode (`auto`, `verify`, `require`, `disable`)",
+          "obrigatorio": false,
+          "valores": [
+            "auto",
+            "verify",
+            "require",
+            "disable"
           ]
         }
       ],
@@ -322,6 +458,17 @@
           "ajuda": "Optional output file path (writes to stdout if omitted)",
           "obrigatorio": false,
           "valores": []
+        },
+        {
+          "nome": "--with-records",
+          "curto": null,
+          "valor": null,
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "Append INSERT statements for Records blocks (except those marked [example])",
+          "obrigatorio": false,
+          "valores": []
         }
       ],
       "subcomandos": []
@@ -484,6 +631,17 @@
           "ajuda": "Read the schema from a live database (read-only): `postgres://`, `mysql://`, `sqlserver://` (add `?trustServerCertificate=true` for self-signed certificates) or a SQLite file path / `sqlite:` URL. Oracle is not available yet. The password is never printed; keep it out of the URL with `--password-stdin` or `DBML_PASSWORD`",
           "obrigatorio": false,
           "valores": []
+        },
+        {
+          "nome": "--constraint-names",
+          "curto": null,
+          "valor": null,
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "With --url: keep the real names of foreign keys, indexes and unique constraints",
+          "obrigatorio": false,
+          "valores": []
         }
       ],
       "subcomandos": []
@@ -496,7 +654,7 @@
         {
           "nome": "FILE",
           "obrigatorio": false,
-          "ajuda": "Path to the .dbml file or project folder"
+          "ajuda": "Path to the .dbml file or project folder (optional: defaults to the previous session target, then the current directory)"
         }
       ],
       "opcoes": [
@@ -585,6 +743,61 @@
           "env": "DBML_TOKEN",
           "aliases": [],
           "ajuda": "Fixed session token instead of a random one per start (min 16 chars)",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--share",
+          "curto": null,
+          "valor": null,
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "Start an E2EE Live Collaborative Room on boot and print invite links",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--room-name",
+          "curto": null,
+          "valor": "NAME",
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "Optional display name for the room host",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--relay",
+          "curto": null,
+          "valor": "URL",
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "Optional stateless relay base URL (e.g. `https://relay.example.com`)",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--p2p",
+          "curto": null,
+          "valor": null,
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "Opt-in P2P WebRTC DataChannel transport (disabled by default; participants see your IP)",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--stun",
+          "curto": null,
+          "valor": "URI",
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "Configurable STUN server URIs for P2P NAT traversal (repeatable or comma-separated; pass `--stun \"\"` to disable STUN)",
           "obrigatorio": false,
           "valores": []
         }
@@ -599,7 +812,7 @@
         {
           "nome": "FILE",
           "obrigatorio": false,
-          "ajuda": "Path to the .dbml file or project folder"
+          "ajuda": "Path to the .dbml file or project folder (optional: defaults to the previous session target, then the current directory)"
         }
       ],
       "opcoes": [
@@ -688,6 +901,125 @@
           "env": "DBML_TOKEN",
           "aliases": [],
           "ajuda": "Fixed session token instead of a random one per start (min 16 chars)",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--share",
+          "curto": null,
+          "valor": null,
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "Start an E2EE Live Collaborative Room on boot and print invite links",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--room-name",
+          "curto": null,
+          "valor": "NAME",
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "Optional display name for the room host",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--relay",
+          "curto": null,
+          "valor": "URL",
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "Optional stateless relay base URL (e.g. `https://relay.example.com`)",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--p2p",
+          "curto": null,
+          "valor": null,
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "Opt-in P2P WebRTC DataChannel transport (disabled by default; participants see your IP)",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--stun",
+          "curto": null,
+          "valor": "URI",
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "Configurable STUN server URIs for P2P NAT traversal (repeatable or comma-separated; pass `--stun \"\"` to disable STUN)",
+          "obrigatorio": false,
+          "valores": []
+        }
+      ],
+      "subcomandos": []
+    },
+    {
+      "nome": "relay",
+      "aliases": [],
+      "ajuda": "Start a stateless, zero-knowledge E2EE WebSocket relay for Live Collaborative Rooms",
+      "posicionais": [],
+      "opcoes": [
+        {
+          "nome": "--host",
+          "curto": null,
+          "valor": "HOST",
+          "padrao": "0.0.0.0",
+          "env": null,
+          "aliases": [],
+          "ajuda": "Bind address",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--port",
+          "curto": "-p",
+          "valor": "PORT",
+          "padrao": "8080",
+          "env": null,
+          "aliases": [],
+          "ajuda": "Relay HTTP/WebSocket port",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--secret",
+          "curto": null,
+          "valor": "SECRET",
+          "padrao": null,
+          "env": "DBML_RELAY_SECRET",
+          "aliases": [],
+          "ajuda": "Optional Bearer secret required on POST /api/relay/rooms",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--max-rooms",
+          "curto": null,
+          "valor": "MAX_ROOMS",
+          "padrao": "256",
+          "env": null,
+          "aliases": [],
+          "ajuda": "Maximum concurrent active rooms held in memory",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--trust-proxy",
+          "curto": null,
+          "valor": null,
+          "padrao": null,
+          "env": "DBML_RELAY_TRUST_PROXY",
+          "aliases": [],
+          "ajuda": "Trust the last IP in X-Forwarded-For as client IP for rate limits (enable only behind a reverse proxy)",
           "obrigatorio": false,
           "valores": []
         }

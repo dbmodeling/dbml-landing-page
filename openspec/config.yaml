@@ -1,0 +1,6 @@
+schema: spec-driven
+
+context: |
+  Project: DB Modeling website, interactive canvas showcase, and bilingual documentation portal (pt-BR / en) in React + Vite + Tailwind.
+  Upstream source of truth: ../db_modeling (Rust core, GPUI Desktop, CLI Web, VS Code Extension, @dbmodeling/canvas-web).
+  Docs sync script: scripts/sync-docs.mjs.

@@ -77,12 +77,12 @@ export function GpuiArchitecture() {
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Renders the full workbench natively via GPUI with embedded Inter
-              fonts, custom keybinding contexts (<code className="font-mono text-foreground">Shell</code> &amp;{" "}
-              <code className="font-mono text-foreground">Canvas</code>), and
-              automated packaging scripts for <code className="font-mono text-foreground">.deb</code>,{" "}
+              fonts, built-in ACP agent panel, E2EE Live Rooms (Relay &amp; P2P),
+              bundled <code className="font-mono text-foreground">dbml</code> CLI,
+              auto-updates, and automated installers for <code className="font-mono text-foreground">.deb</code>,{" "}
               <code className="font-mono text-foreground">.rpm</code>,{" "}
-              <code className="font-mono text-foreground">.dmg</code>, and{" "}
-              <code className="font-mono text-foreground">.exe/.msi</code>.
+              <code className="font-mono text-foreground">.dmg/.pkg</code>, and{" "}
+              <code className="font-mono text-foreground">.exe</code>.
             </p>
             <CommandBlock
               command="curl -fsSL https://github.com/dbmodeling/dbml/releases/latest/download/db-modeling-install.sh | bash"
@@ -107,15 +107,15 @@ export function GpuiArchitecture() {
               Local HTTP + WebSocket server with live two-way disk persistence
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Launches an instant local server that watches your{" "}
-              <code className="font-mono text-foreground">.dbml</code> file on
-              disk and syncs edits in real time between your terminal, browser,
-              and deterministic{" "}
-              <code className="font-mono text-foreground">.dbml.layout.json</code>{" "}
-              sidecar.
+              Ships bundled with the Desktop app and updates alongside it. Run{" "}
+              <code className="font-mono text-foreground">dbml run</code> in any
+              folder to open the visual workbench, run{" "}
+              <code className="font-mono text-foreground">dbml diff --against</code>{" "}
+              for live drift and SQL migrations, or host an E2EE{" "}
+              <code className="font-mono text-foreground">dbml relay</code>.
             </p>
             <CommandBlock
-              command="dbml path/to/schema.dbml --port 3000 --theme dark"
+              command="dbml run"
               copyLabel="Copy: run the web CLI"
             />
             <p className="text-xs text-muted-foreground">
@@ -149,8 +149,8 @@ export function GpuiArchitecture() {
               and as a <code className="font-mono text-foreground">.vsix</code> on every GitHub Release.
               Powered directly by{" "}
               <code className="font-mono text-foreground">crates/dbml-wasm</code>, it renders a dedicated
-              theme-aware SVG diagram alongside native Schema, Relationships, Problems, and Connections
-              views plus a Properties panel in the Secondary Side Bar.
+              theme-aware SVG diagram alongside native Schema, Relationships, Problems, Connections,
+              and Participants views plus a Properties panel in the Secondary Side Bar.
             </p>
             <CommandBlock
               command="code --install-extension dbmodeling.dbmodeling-vscode"
@@ -211,7 +211,7 @@ export function GpuiArchitecture() {
             <span className="text-signal font-semibold">
               &rarr; Synchronized build: ./scripts/sync-build.sh --release
             </span>
-            <span className="text-muted-foreground text-xs">{version} &middot; MIT</span>
+            <span className="text-muted-foreground text-xs">{version} &middot; Apache-2.0</span>
           </div>
         </div>
       </div>

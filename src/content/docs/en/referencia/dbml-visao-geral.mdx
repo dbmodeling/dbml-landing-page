@@ -18,7 +18,11 @@ A file is a list of top-level blocks. Keywords are case-insensitive (`Table`, `t
 |---|---|
 | `Project` | [Project](dbml-project) |
 | `Table` | [Tables](dbml-tabelas) and [Columns](dbml-colunas) |
+| `TablePartial` | [Tables](dbml-tabelas#tablepartial-and-custom-properties) (`~partial`) |
 | `Ref` | [Relationships](dbml-relacoes) |
+| `Dep` | [Tables](dbml-tabelas#data-lineage-dep) (data lineage) |
+| `Records` | [Tables](dbml-tabelas#records-sample-data) (sample data) |
+| `Metadata` | [Tables](dbml-tabelas#tablepartial-and-custom-properties) (custom properties) |
 | `Indexes` (inside `Table`) | [Indexes](dbml-indices) |
 | `Enum` | [Enums](dbml-enums) |
 | `TableGroup` | [TableGroups](dbml-tablegroups) |
@@ -30,18 +34,16 @@ Example with the basic elements:
 
 ## Comments
 
-Only the line comment `//` is supported. It runs to the end of the line and can stand alone or follow a column.
+Both line comments (`//`) and block comments (`/* ... */`) are supported across the file and preserved when editing on the canvas.
 
 ```dbml
-// A comment on its own line.
+// Line comment
+/* Multi-line
+   block comment */
 Table clientes {
   id bigint [pk] // comment after the column
 }
 ```
-
-<Aviso tipo="cuidado">
-The block comment `/* ... */` from official DBML is **not recognized**. Inside a table it produces linter errors (for example, `Unknown type` on a column named `/`). At the top level it produces the `Unrecognized construct` warning. Use `//` on each line. See [Not supported yet](dbml-nao-suportado).
-</Aviso>
 
 ## Quoted names
 

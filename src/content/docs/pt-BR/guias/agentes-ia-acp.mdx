@@ -1,0 +1,51 @@
+---
+titulo: Agentes de IA (ACP)
+descricao: Conecte agentes de código locais compatíveis com o Agent Client Protocol (Claude Code, Gemini CLI, Codex) diretamente no workbench do DB Modeling com permissões explícitas.
+secao: guias
+ordem: 100
+modalidades: [desktop, web]
+---
+
+O DB Modeling integra o **Agent Client Protocol (ACP v1)** diretamente no workbench (Desktop e Web), permitindo conversar com agentes de IA já instalados na sua máquina para modelar tabelas, revisar relações, corrigir diagnósticos e gerar refatorações em DBML — sempre com aprovação explícita e histórico de desfazer preservado.
+
+## Abrir o painel de agentes
+
+- **Barra superior:** clique em **ACP** no canto superior direito.
+- **Atalho de teclado:** <Atalho acao="ToggleAgentPanel" />.
+- **Paleta de comandos:** abra <Atalho acao="OpenPalette" /> e busque por **Alternar agente ACP**.
+
+O painel detecta agentes instalados localmente, permite buscar e atualizar a lista de agentes disponíveis e trocar o modelo ativo diretamente pela interface.
+
+## Configurar um agente ACP
+
+O DB Modeling não armazena chaves de API de LLMs nem embute agentes de terceiros. Você informa o executável (e argumentos opcionais) de qualquer agente compatível com ACP v1 já instalado:
+
+| Agente | Comando | Argumentos |
+| --- | --- | --- |
+| **Claude Code** | `claude-code-acp` | *(nenhum)* |
+| **Gemini CLI** | `gemini` | `--experimental-acp` |
+| **Codex** | `codex-acp` | *(nenhum)* |
+
+### Onde a configuração é salva
+
+As configurações do agente ficam sempre **locais por máquina** e nunca são gravadas no `.dbml` nem no `.layout.json`:
+
+- **Desktop:** `settings.txt` na pasta de configuração do sistema (`acp_command`, `acp_args`, `acp_label`).
+- **Web (`dbml run`):** `localStorage` do navegador (`dbmodeling.acp.profile`), conectado ao cliente ACP pelo WebSocket autenticado.
+- **VS Code:** configurações de escopo `machine` (`dbmodeling.acpCommand` e `dbmodeling.acpArgs`), bloqueadas em workspaces não confiáveis.
+
+## Contexto automático e sincronização ao vivo
+
+- Cada prompt enviado pelo painel anexa automaticamente o caminho do `.dbml` ativo, a tabela selecionada no momento e os diagnósticos atuais do analisador.
+- Quando o agente edita o `.dbml` via ACP (`fs/write_text_file`), a alteração passa pelo buffer do editor mantendo o histórico de desfazer (<Atalho acao="Undo" />) e atualizando o diagrama em tempo real.
+
+## Limites de segurança
+
+<Aviso tipo="cuidado">
+Toda operação sensível solicitada pelo agente exige sua aprovação explícita no painel antes de rodar.
+</Aviso>
+
+1. **Contenção ao workspace:** leituras e escritas de arquivo são canonicalizadas contra a pasta do workspace; caminhos com `..` ou symlinks que escapam do workspace são recusados.
+2. **Proteção do sidecar:** acesso a qualquer arquivo `.layout.json` é bloqueado incondicionalmente, garantindo que o agente edite apenas DBML puro.
+3. **Aprovação explícita:** cada pedido `session/request_permission` aparece inline no painel com botões de aprovação e **Negar**. Pedidos pendentes são cancelados automaticamente ao desconectar.
+4. **Modos restritos:** a execução de agentes ACP fica desativada em `dbml run --public-demo`, em workspaces não confiáveis do VS Code e em hosts somente navegador (`vscode.dev`).

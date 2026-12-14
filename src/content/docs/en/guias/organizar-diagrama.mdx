@@ -15,7 +15,7 @@ A readable diagram has clear domains (groups), colors that mean something, notes
 ## What lives where
 
 - Groups, colors and notes live in the DBML (`TableGroup`, `headercolor` and `note`). Anyone who opens the file in another tool sees the same data.
-- Table positions, relationship style (straight or curved) and zoom live in the `<schema>.dbml.layout.json` sidecar.
+- Table positions, card detail levels (`"detail"`), relationship style (straight or curved) and zoom live in the `<schema>.dbml.layout.json` sidecar.
 
 ## Prerequisites
 
@@ -61,12 +61,14 @@ The <Atalho acao="EditTableNote" /> shortcut (**Edit table note**) takes you str
 
 In DBML, a note is `note: '...'` on the table or the column.
 
-### 4. Apply auto-layout
+### 4. Apply auto-layout, align and nudge with the keyboard
 
 1. Use <Atalho acao="Relayout" /> (**Auto-layout**).
 2. The tables spread into layers following the relationships, and the tables of one group stay together.
-3. Fix by hand whatever does not look right. Drag the table; the position goes to the sidecar.
-4. Use <Atalho acao="FitView" /> (**Fit to screen**) to frame everything.
+3. Fine-tune by hand: drag a table or nudge the selection with the arrow keys (`8 px` per press; `Shift+arrow` moves `1 px`). In VS Code, use `Alt+arrow` (`Alt+Shift+arrow` for `1 px`).
+4. With two or more tables selected, use the context menu or Command Palette to **align** (left, center X, right, top, center Y, bottom) or **distribute** (horizontally or vertically, with 3+ tables).
+5. Press <Atalho acao="CycleCardDetail" /> (**Cycle card detail level**) to switch tables across 3 levels: **all columns**, **keys only** (PK/FK), and **header only**. Use **Cycle detail level for all tables** (<Atalho acao="CycleAllCardDetail" />) to toggle the entire diagram. The choice is saved in the sidecar (`"detail"`).
+6. Use <Atalho acao="FitView" /> (**Fit to screen**) to frame everything.
 
 ### 5. Choose the relationship style
 

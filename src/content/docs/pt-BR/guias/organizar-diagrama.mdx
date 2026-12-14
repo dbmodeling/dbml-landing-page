@@ -15,7 +15,7 @@ Um diagrama legível tem domínios claros (grupos), cores com significado, notas
 ## O que fica onde
 
 - Grupos, cores e notas ficam no DBML (`TableGroup`, `headercolor` e `note`). Quem abrir o arquivo em outra ferramenta vê os mesmos dados.
-- Posição das tabelas, estilo das relações (reta ou curva) e zoom ficam no sidecar `<schema>.dbml.layout.json`.
+- Posição das tabelas, nível de detalhe dos cartões (`"detail"`), estilo das relações (reta ou curva) e zoom ficam no sidecar `<schema>.dbml.layout.json`.
 
 ## Pré-requisitos
 
@@ -61,12 +61,14 @@ O atalho <Atalho acao="EditTableNote" /> (**Editar nota da tabela**) leva direto
 
 No DBML, a nota é `note: '...'` na tabela ou na coluna.
 
-### 4. Aplique o auto-layout
+### 4. Aplique o auto-layout, alinhe e ajuste com o teclado
 
 1. Use <Atalho acao="Relayout" /> (**Auto-layout**).
 2. As tabelas se distribuem em camadas conforme as relações, e as de um mesmo grupo ficam juntas.
-3. Ajuste na mão o que não ficou bom. Arraste a tabela; a posição vai para o sidecar.
-4. Use <Atalho acao="FitView" /> (**Ajustar à tela**) para enquadrar tudo.
+3. Ajuste na mão o que não ficou bom: arraste a tabela ou mova a seleção com as setas do teclado (`8 px` por toque; `Shift+seta` move `1 px`). No VS Code, use `Alt+seta` (`Alt+Shift+seta` para `1 px`).
+4. Com duas ou mais tabelas selecionadas, use o menu de contexto ou a paleta para **alinhar** (esquerda, centro horizontal, direita, topo, centro vertical, base) ou **distribuir** (horizontal e vertical, com 3 ou mais tabelas).
+5. Use <Atalho acao="CycleCardDetail" /> (**Alternar detalhe do cartão**) para recolher ou expandir tabelas entre 3 níveis: **todas as colunas**, **só chaves** (PK/FK) e **só cabeçalho**. Para aplicar em todas as tabelas de uma vez, use **Alternar detalhe de todas as tabelas** (<Atalho acao="CycleAllCardDetail" />). O estado é salvo no sidecar (`"detail"`).
+6. Use <Atalho acao="FitView" /> (**Ajustar à tela**) para enquadrar tudo.
 
 ### 5. Escolha o estilo da relação
 

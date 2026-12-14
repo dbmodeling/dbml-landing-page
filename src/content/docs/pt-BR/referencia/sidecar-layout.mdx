@@ -24,10 +24,11 @@ O app Desktop, o `dbml run` e a extensão do VS Code usam o mesmo arquivo e o me
 | Campo | Tipo | Significado |
 |---|---|---|
 | `version` | número, opcional | Versão do formato. Pode faltar. |
-| `tables` | objeto | Posição de cada cartão. A chave é o nome da tabela (`schema.tabela` quando tem schema) ou `enum:<nome>` para um enum. O valor é `{ "x": número, "y": número }`. |
+| `tables` | objeto | Posição e nível de detalhe de cada cartão. A chave é o nome da tabela (`schema.tabela` quando tem schema) ou `enum:<nome>` para um enum. O valor é `{ "x": número, "y": número, "detail"?: "keys" \| "header" }` (omitir `"detail"` equivale a mostrar todas as colunas). |
 | `colors` | objeto, opcional | Mapa de nome para cor, previsto no formato. As cores de tabela e de grupo vêm do próprio DBML (`headercolor` e `color`). |
 | `edges` | objeto, opcional | Estilo por relação. A chave é `tabela_origem.coluna->tabela_destino.coluna`. O valor é `{ "straight": booleano, "dx": número, "dy": número }`, todos opcionais. |
 | `viewport` | objeto, opcional | Zoom e deslocamento do diagrama: `{ "zoom": número, "pan_x": número, "pan_y": número }`. |
+| `show_lineage` | booleano, opcional | Indica se a camada de linhagem de dados (`Dep`) está visível no canvas. |
 
 Detalhes de `edges`:
 

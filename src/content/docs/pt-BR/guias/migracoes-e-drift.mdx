@@ -1,0 +1,75 @@
+---
+titulo: Migrações SQL e drift contra o banco
+descricao: Compare o modelo DBML contra um banco real (somente leitura), traga diferenças para o esquema ou gere scripts de migração SQL up/down nos cinco dialetos.
+secao: guias
+ordem: 65
+modalidades: [desktop, web, vscode]
+---
+
+Você gera scripts SQL `ALTER` para levar um banco de uma versão do esquema para outra — ou compara o modelo `.dbml` contra um banco ao vivo para descobrir onde a estrutura divergiu (*drift*) e trazer essas diferenças de volta ao modelo.
+
+<Aviso tipo="info">
+O DB Modeling **gera** o script de migração e **lê** o catálogo do banco em modo somente leitura. Ele nunca executa migrações nem escreve no seu banco de dados.
+</Aviso>
+
+## Na interface
+
+| Ação | Desktop | Web (`dbml run`) | VS Code |
+| --- | --- | --- | --- |
+| Comparar com um banco | Paleta: **Comparar com banco de dados** (<Atalho acao="CompareDatabase" />) | Paleta: **Comparar com banco de dados** (<Atalho acao="CompareDatabase" />) | **DB Modeling: Comparar com banco…** |
+| Gerar migração SQL | Botão no painel do modo Comparar ou <Atalho acao="GenerateMigration" /> | Botão no painel do modo Comparar ou <Atalho acao="GenerateMigration" /> | **DB Modeling: Gerar migração SQL…** |
+| Trazer do banco para o modelo | Por item (`B`) ou tudo | Por item ou tudo | Lista de seleção |
+
+- No painel de comparação, **+** indica o que só existe no modelo e **−** o que só existe no banco.
+- No Desktop e na Web, a geração de migração parte da comparação aberta — seja o `HEAD` do git ([Comparar versões](comparar-versoes)) ou um banco conectado. No VS Code, ela parte de outro arquivo `.dbml` ou da comparação contra um banco.
+- **Trazer para o modelo** aplica patches mínimos no `.dbml` preservando comentários e formatação, e conta como um único passo de desfazer (<Atalho acao="Undo" />).
+- A comparação usa o catálogo lido no momento da conexão; após alterar o banco, compare novamente.
+
+## Na linha de comando e em CI
+
+```bash
+# Migração up e down entre duas versões do modelo
+dbml diff antes.dbml depois.dbml --format sql --dialect postgres > up.sql
+dbml diff antes.dbml depois.dbml --format sql --dialect postgres --down > down.sql
+
+# Drift: o banco está em dia com o modelo?
+DBML_PASSWORD=... dbml diff schema.dbml --against postgres://app@localhost/loja
+
+# Script SQL que coloca o banco em dia com o modelo
+dbml diff schema.dbml --against postgres://app@localhost/loja --password-stdin --format sql
+```
+
+- **Códigos de saída:** `0` sem diferenças, `1` com diferenças e `2` em caso de erro (arquivo ilegível, erro de sintaxe, falha de conexão ou banco não suportado).
+- **Schemas e tabelas de controle:** sem `--schema`, entram apenas os schemas usados pelo modelo. Tabelas de controle de ferramentas de migração (como `_prisma_migrations`) são ignoradas, salvo se declaradas no modelo.
+- **Senhas seguras:** passe a senha via `--password-stdin` ou `DBML_PASSWORD`, nunca na URL. Os relatórios exibem apenas o host e o nome do banco.
+- **Oracle:** gera migrações entre arquivos `.dbml`, mas ainda não pode ser lido com `--against`.
+
+Veja todas as opções em [CLI](../referencia/cli).
+
+## Renomeações
+
+Um diff estrutural não distingue automaticamente "renomear" de "remover e criar". Quando uma alteração parece uma renomeação, o script gerado inclui um aviso.
+
+Para preservar os dados com `RENAME` em vez de `DROP` + `ADD`, declare a renomeação explicitamente:
+
+- **Na CLI:** `--rename users.name=users.full_name` (repetível, aceita `tabela=tabela` ou `tabela.coluna=tabela.coluna`).
+- **Na interface:** clique em **Foi renomeado** no item correspondente do painel de migração.
+
+## Revisão antes de executar
+
+<Aviso tipo="cuidado">
+Leia todos os avisos comentados no script antes de aplicá-lo em produção. O script `--down` recria a estrutura anterior, mas **não restaura dados apagados** pelo script `up`.
+</Aviso>
+
+O gerador comenta toda instrução que pode perder dados ou falhar em produção (tabela ou coluna removida, estreitamento de tipo, `not null` sem `default`, valor de enum removido).
+
+Limites importantes por dialeto:
+
+- **SQLite:** exige versão `3.35+`. Alterações que o `ALTER TABLE` não suporta recriam a tabela, removendo triggers e índices parciais dela. Se uma linha não couber na nova definição, a transação desfaz a cópia. Execute com `sqlite3 -bail` para interromper no primeiro erro.
+- **MySQL e SQL Server:** recusam renomear colunas referenciadas por uma constraint `CHECK`, e a leitura de catálogo não importa `CHECK` nesses bancos; o aviso indica quando removê-lo antes.
+- **Oracle:** algumas mudanças de tipo exigem que a coluna esteja vazia.
+- **Auto-incremento:** nem todo dialeto permite alterar auto-incremento em coluna existente; nesses casos o aviso orienta o ajuste manual.
+
+## Nomes de constraints no SQL exportado
+
+Os nomes de constraints e índices gerados pela exportação SQL seguem um formato determinístico para que os scripts de migração possam referenciá-los com segurança. Se o banco foi criado com SQL exportado por uma versão anterior, gere a migração a partir **do banco** (`--against` ou *Comparar com banco de dados*), usando os nomes reais do catálogo.

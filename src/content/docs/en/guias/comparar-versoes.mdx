@@ -8,6 +8,10 @@ modalidades: [desktop, web, vscode]
 
 You compare the schema you are editing with the version from the last commit and see the tables, columns, indexes, enums and relationships that were added, removed and modified. In the terminal, `dbml diff` does the same between two files and returns an exit code that CI understands.
 
+<Aviso tipo="dica">
+To compare your model against a **live database** or generate **SQL migration scripts (`up` and `down`)**, see [SQL migrations and database drift](migracoes-e-drift).
+</Aviso>
+
 <Captura cena="comparar-canvas" alt="Compare mode on: summary panel with 1 added, 1 removed and 1 modified, and a ghost card of the removed table on the canvas." />
 
 ```text

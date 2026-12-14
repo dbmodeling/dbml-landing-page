@@ -1,0 +1,75 @@
+---
+titulo: SQL migrations and database drift
+descricao: Compare your DBML model against a live database (read-only), pull differences into the schema, or generate SQL up/down migration scripts across five dialects.
+secao: guias
+ordem: 65
+modalidades: [desktop, web, vscode]
+---
+
+Generate SQL `ALTER` scripts to move a database from one schema version to another — or compare your `.dbml` model against a live database to detect structural *drift* and pull changes back into the model.
+
+<Aviso tipo="info">
+DB Modeling **generates** migration scripts and **reads** the database catalog in read-only mode. It never runs migrations or writes to your database.
+</Aviso>
+
+## In the interface
+
+| Action | Desktop | Web (`dbml run`) | VS Code |
+| --- | --- | --- | --- |
+| Compare with a database | Palette: **Compare with database** (<Atalho acao="CompareDatabase" />) | Palette: **Compare with database** (<Atalho acao="CompareDatabase" />) | **DB Modeling: Compare with Database…** |
+| Generate SQL migration | Button in the Compare panel or <Atalho acao="GenerateMigration" /> | Button in the Compare panel or <Atalho acao="GenerateMigration" /> | **DB Modeling: Generate SQL Migration…** |
+| Pull from database to model | Per item (`B`) or all | Per item or all | Checklist |
+
+- In the Compare panel, **+** exists only in the model and **−** exists only in the database.
+- On Desktop and Web, migration generation starts from the open comparison — either git `HEAD` ([Compare versions](comparar-versoes)) or a connected database. In VS Code, it starts from another `.dbml` file or from a database comparison.
+- **Pull to model** edits the `.dbml` file with minimal patches preserving comments and formatting, and counts as a single undo step (<Atalho acao="Undo" />).
+- The comparison uses the catalog read at connection time; after changing the database, run the comparison again.
+
+## In the CLI and CI
+
+```bash
+# Up and down migration between two versions of the model
+dbml diff before.dbml after.dbml --format sql --dialect postgres > up.sql
+dbml diff before.dbml after.dbml --format sql --dialect postgres --down > down.sql
+
+# Drift check: does the database match the model?
+DBML_PASSWORD=... dbml diff schema.dbml --against postgres://app@localhost/shop
+
+# SQL script that brings the database up to date with the model
+dbml diff schema.dbml --against postgres://app@localhost/shop --password-stdin --format sql
+```
+
+- **Exit codes:** `0` with no differences, `1` with differences, and `2` on error (unreadable file, syntax error, connection failure, or unsupported database).
+- **Schemas and control tables:** without `--schema`, only the schemas declared in the model are compared. Migration-tool control tables (such as `_prisma_migrations`) are ignored unless declared in the model.
+- **Safe passwords:** pass passwords via `--password-stdin` or `DBML_PASSWORD`, never inside the URL. Reports show only the host and database name.
+- **Oracle:** supports migration generation between `.dbml` files, but cannot yet be read with `--against`.
+
+See all flags in the [CLI reference](../referencia/cli).
+
+## Renames
+
+A structural diff cannot automatically tell a rename apart from a drop and create. When a change looks like a rename, the generated script adds a warning.
+
+To keep existing data with `RENAME` instead of `DROP` + `ADD`, declare the rename explicitly:
+
+- **In the CLI:** `--rename users.name=users.full_name` (repeatable, accepts `table=table` or `table.column=table.column`).
+- **In the interface:** click **It was renamed** on the matching item in the migration panel.
+
+## Review before running
+
+<Aviso tipo="cuidado">
+Read every commented warning in the script before running it in production. The `--down` script recreates the previous structure, but **does not bring back data deleted** by the `up` script.
+</Aviso>
+
+The generator comments every statement that can lose data or fail in production (dropped table or column, narrowed type, `not null` without a default, removed enum value).
+
+Dialect limits to keep in mind:
+
+- **SQLite:** requires version `3.35+`. Changes that `ALTER TABLE` cannot perform rebuild the table, dropping its triggers and partial indexes. If a row does not fit the new table, the copy rolls everything back. Run with `sqlite3 -bail` to stop at the first error.
+- **MySQL and SQL Server:** refuse to rename a column referenced by a `CHECK` constraint, and database introspection does not read `CHECK` constraints on those engines; the warning tells you when to drop the check first.
+- **Oracle:** some type changes require the column to be empty.
+- **Auto-increment:** not every dialect can toggle auto-increment on an existing column; when unsupported, the warning asks for a manual adjustment.
+
+## Constraint names in exported SQL
+
+Constraint and index names produced by SQL export follow a deterministic naming scheme so migration scripts can target them reliably. If a database was created from SQL exported by an earlier version, generate the migration from **the live database** (`--against` or *Compare with database*) so it uses the real catalog names.

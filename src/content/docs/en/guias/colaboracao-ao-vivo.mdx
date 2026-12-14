@@ -1,0 +1,77 @@
+---
+titulo: Live Collaboration (Rooms & P2P)
+descricao: Model in real time across Desktop, Web, and VS Code using end-to-end encrypted rooms over LAN, Relay (dbml relay), or serverless direct P2P WebRTC.
+secao: guias
+ordem: 95
+modalidades: [desktop, web, vscode]
+---
+
+Open a **Live Room** directly from Desktop, the browser (`dbml run`), or VS Code and share an **Editor** or read-only **Viewer** link. Everyone sees edits, table positions, and live cursors in real time, with **Follow** mode.
+
+In every mode, the person who starts the room is the **Host**: only the Host writes the `.dbml` file and sidecar to disk. All room traffic is end-to-end encrypted with **AES-256-GCM**, and the key travels only in the URL fragment (`#k=`), which browsers never send to any server.
+
+## Choosing a mode
+
+| Mode | When to use | Requirement | Who sees your IP |
+| --- | --- | --- | --- |
+| **LAN / VPN** | Everyone is on the same Wi-Fi, office network, or VPN (Tailscale, WireGuard). | Host port reachable on the network. | Peers already on the network. |
+| **Tunnel** | Remote guests without running a relay server. | `cloudflared`, `ngrok`, or Tailscale Funnel pointing to the local port. | The tunnel provider. |
+| **E2EE Relay** | Remote guests using a team relay server. | A `dbml relay` instance behind TLS. | The relay. |
+| **P2P Room (with signaling relay)** | Lower latency and less relay traffic, with automatic fallback. | A `dbml relay` to introduce peers. | Participants and STUN. |
+| **Direct P2P Room (serverless)** | No server available, or zero third parties in the path. | Exchange an invite (text or QR code) and an answer code over chat/email. | Participants and STUN. |
+
+## Hosting and joining
+
+<Modalidade em="desktop">
+1. Click **Live** on the canvas toolbar (or open the Command Palette <Atalho acao="OpenPalette" /> and search for **Collaboration**).
+2. Choose the mode (**This machine only**, **Local network**, **E2EE Relay**, **P2P Room**, or **Direct P2P Room**) and click **Start room**.
+3. Copy the **Editor** or **Viewer** link and send it to your guests.
+4. To join a room, run <Atalho acao="CollabJoinRoom" /> or paste the link in the **Live** popover.
+</Modalidade>
+
+<Modalidade em="web">
+Start the server with a live room enabled via `--share`, or use the **Live** popover inside the workbench:
+
+```bash
+# Local network / VPN
+dbml run schema.dbml --share --host 0.0.0.0
+
+# E2EE Relay
+dbml run schema.dbml --share --relay https://relay.example.com
+
+# P2P room with signaling relay
+dbml run schema.dbml --share --relay https://relay.example.com --p2p
+
+# Self-host your own relay (put it behind TLS)
+dbml relay --host 0.0.0.0 --port 8080 --trust-proxy
+```
+
+Guests who only want to **join** a room can run `dbml run` in any empty folder (no `.dbml` needed) and paste the link in the **Live** popover — nothing is written to disk unless you make local edits.
+</Modalidade>
+
+<Modalidade em="vscode">
+Open a `.dbml` file and run the **DB Modeling** commands from the Command Palette (`Ctrl+Shift+P`):
+
+- **Host Live Room on Local Network** or **via Relay** (uses `dbmodeling.collabRelayUrl`).
+- **Collaboration: Host P2P Room** — choose between P2P with signaling relay or serverless direct P2P.
+- **Join Live Room with Link** — accepts either a standard link or a direct invite.
+- **Follow participant**, **Toggle Direct Connection (P2P)**, and **Force Relay**.
+
+In VS Code desktop, P2P requires the `dbml` CLI installed (or set in `dbmodeling.cliPath`). Without the CLI — or on `vscode.dev` — rooms still work seamlessly over the relay.
+</Modalidade>
+
+## P2P with relay vs. Direct serverless P2P
+
+- **With signaling relay:** guests join over the relay and automatically negotiate a direct WebRTC DataChannel to the Host. If the direct connection fails or drops, the room continues over the relay without losing edits. You can switch back manually with <Atalho acao="CollabForceRelay" />.
+- **Direct P2P (serverless):** the Host creates a single-use invite (text and QR code, valid for 10 minutes) via **Invite Without Server** (<Atalho acao="CollabInviteDirect" />). The guest pastes the invite, gets an answer code (`dbml-answer:...`), and sends it back to the Host, who pastes it in **Accept Guest Answer** (<Atalho acao="CollabAcceptDirectAnswer" />). If the link drops on Desktop, CLI, or VS Code, the app automatically retries up to **3 times** without exchanging new codes.
+
+## Privacy and STUN
+
+<Aviso tipo="dica">
+In any P2P mode, participants see each other's public IP address and the STUN server (default: Cloudflare and Google) sees your IP for NAT discovery. If you prefer to hide your IP, use **E2EE Relay**, a tunnel, or **Force Relay**.
+</Aviso>
+
+- **Double encryption on P2P:** room payloads are encrypted with AES-256-GCM on top of WebRTC DTLS.
+- **Host identity verification:** P2P links include the Host's public identity key in `#h=`, preventing intermediaries from impersonating the Host.
+- **Disabling STUN:** set an empty list (`--stun ""` in the CLI, `[]` in Desktop/VS Code, or an empty field on Web) to restrict P2P to LAN/VPN.
+- **Treat links like passwords:** anyone with the full link joins with that link's role; share the **Viewer** link for read-only access.

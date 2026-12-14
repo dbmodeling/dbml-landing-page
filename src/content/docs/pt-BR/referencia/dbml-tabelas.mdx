@@ -55,6 +55,51 @@ A nota da tabela pode vir de `[note: '...']` no cabeçalho ou de `Note: '...'` (
 
 <ExemploDbml arquivo="ref-tabelas" />
 
+## TablePartial e propriedades customizadas
+
+Use `TablePartial` para reutilizar colunas comuns entre tabelas e injete com `~nome` na posição desejada (colunas locais têm precedência sobre o último partial):
+
+```dbml
+TablePartial timestamps {
+  criado_em timestamp [default: `now()`]
+  atualizado_em timestamp
+}
+
+Table clientes [owner: 'core', pii: true] {
+  id bigint [pk]
+  ~timestamps
+}
+
+Metadata Table clientes {
+  retention_days: 365
+}
+```
+
+Propriedades customizadas funcionam tanto inline (`[chave: valor]`) quanto em blocos `Metadata <Tipo> <alvo> { ... }` para `Table`, `Column`, `TableGroup`, `Note`, `Ref` e `Dep`.
+
+## Records (dados de exemplo)
+
+Declare linhas de dados diretamente no `.dbml` (no topo ou aninhadas em `Table`). O inspector permite editar os registros de forma paginada, `dbml export --with-records` gera `INSERT` (pulando blocos `[example]`) e `dbml import` importa comandos `INSERT`:
+
+```dbml
+Records clientes(id, nome) [example] {
+  1, 'Ana'
+  2, 'Bruno'
+}
+```
+
+## Linhagem de dados (`Dep`)
+
+Documente fluxos de dados entre tabelas ou colunas separadamente das chaves estrangeiras (`Ref`). A linhagem aparece como camada própria no canvas (alternável via <Atalho acao="ToggleLineage" />) e é omitida do SQL DDL:
+
+```dbml
+// Forma curta ou inline
+Dep: raw_eventos -> analytics_diario
+Table analytics_diario [dep: <- raw_eventos] {
+  dia date [pk]
+}
+```
+
 ## Erros comuns
 
 Duas tabelas com o mesmo nome (no mesmo schema) geram um erro na segunda:

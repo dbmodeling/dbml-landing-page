@@ -19,62 +19,62 @@ interface Capability {
 const CAPABILITIES: Capability[] = [
   {
     index: "01",
-    label: "Connect to a database",
-    meta: "crates/db-introspect",
-    title: "Reverse-engineer a live database into DBML",
-    body: "Point the desktop app, web CLI, or VS Code at PostgreSQL, MySQL, SQL Server, or SQLite. The catalog is read with a read-only connection, and the password stays out of the URL via --password-stdin or DBML_PASSWORD.",
-    command: "dbml import --url postgres://user@host/shop -o shop.dbml",
+    label: "SQL migrations & live drift",
+    meta: "dbml-analysis · db-introspect",
+    title: "Diff against a live database and generate up/down SQL migrations",
+    body: "Compare your .dbml model against git HEAD or a live PostgreSQL, MySQL, SQL Server, or SQLite database in read-only mode. Pull drift back into DBML with minimal patches, or generate ALTER up/down scripts across 5 dialects with destructive-change warnings.",
+    command: "dbml diff shop.dbml --against postgres://user@host/shop --format sql",
     output: {
-      label: "shop.dbml (excerpt)",
-      text: "Table orders {\n  id int [pk]\n  user_id int [ref: > users.id]\n  total decimal\n}",
+      label: "migration.up.sql (excerpt)",
+      text: "ALTER TABLE \"orders\" ADD COLUMN \"coupon_code\" varchar(32);\n-- WARNING: dropping column \"orders\".\"legacy_tag\" removes data\nALTER TABLE \"orders\" DROP COLUMN \"legacy_tag\";",
     },
     span: "lg:col-span-6",
   },
   {
     index: "02",
-    label: "Import SQL DDL",
-    meta: "crates/sql-import",
-    title: "Turn an existing .sql dump into a diagram",
-    body: "Reads CREATE TABLE, foreign keys, and indexes from PostgreSQL, MySQL / MariaDB, SQLite, SQL Server, and Oracle DDL. Emits clean DBML ready for the canvas.",
-    command: "dbml import schema.sql --dialect mysql -o schema.dbml",
+    label: "Connect & import SQL",
+    meta: "db-introspect · sql-import",
+    title: "Reverse-engineer live catalogs or .sql dumps into DBML",
+    body: "Introspect PostgreSQL, MySQL, SQL Server, or SQLite catalogs (read-only, password via --password-stdin or DBML_PASSWORD), or parse DDL dumps from 5 dialects into clean DBML.",
+    command: "dbml import --url postgres://user@host/shop -o shop.dbml",
     span: "lg:col-span-2",
   },
   {
     index: "03",
-    label: "Export SQL DDL",
-    meta: "5 dialects",
-    title: "Generate CREATE TABLE scripts from the model",
-    body: "Tables are ordered by their foreign-key graph. Output covers CREATE TABLE, FOREIGN KEY, and CREATE INDEX for PostgreSQL, MySQL, SQLite, SQL Server, or Oracle.",
-    command: "dbml export schema.dbml --format sql --dialect postgres",
+    label: "Live Rooms & P2P WebRTC",
+    meta: "crates/collab · E2EE",
+    title: "Real-time collaboration across Desktop, Web, and VS Code",
+    body: "Host AES-256-GCM encrypted rooms with Editor/Viewer links and Follow mode. Run over LAN, self-hosted dbml relay, P2P with automatic relay fallback, or serverless direct P2P with QR codes.",
+    command: "dbml run --share --relay https://relay.example.com --p2p",
     span: "lg:col-span-2",
   },
   {
     index: "04",
-    label: "Export the diagram",
-    meta: "crates/diagram-export",
-    title: "SVG, PNG (2x), and Mermaid from the same layout",
-    body: "Export exactly what is on the canvas as SVG, PNG, or a Mermaid ER diagram, with optional title, color legend, and light or dark theme.",
-    command: "Export diagram",
+    label: "AI Agents via ACP",
+    meta: "crates/acp-client",
+    title: "Connect Claude Code, Gemini CLI, or Codex inside the workbench",
+    body: "Attach active schema context and diagnostics to any locally installed ACP v1 agent with inline permission approval, workspace containment, and preserved Ctrl+Z undo history.",
+    command: "Toggle ACP agent panel",
     kind: "shortcut",
     span: "lg:col-span-2",
   },
   {
     index: "05",
-    label: "Relations, in full",
-    meta: "dbml-edit",
-    title: "Edit cardinality and ON DELETE / ON UPDATE on the edge",
-    body: "Select any Ref line to change 1:1, 1:N, N:1, or N:N and set its referential actions. Each change lands in the .dbml file as a minimal patch.",
+    label: "Full canvas editing",
+    meta: "dbml-edit · sidecar",
+    title: "Copy/paste pure DBML, align cards, and cycle detail levels",
+    body: "Copy, cut, paste (cascading), duplicate, select all, right-click context menu, reorder columns, nudge with arrows (Alt+arrow in VS Code), 8 align/distribute actions, and 3 card detail levels (C).",
     command: "Ref: orders.user_id > users.id [delete: cascade]",
     kind: "dbml",
     span: "lg:col-span-3",
   },
   {
     index: "06",
-    label: "Schemas and linting",
-    meta: "dbml-analysis",
-    title: "Multiple schemas, checked as you type",
-    body: "Schema-qualified tables such as sales.orders work end to end. The linter flags broken references and duplicate names in the editor.",
-    command: "Table sales.orders { id int [pk] }",
+    label: "DBML 2025–2026 parity",
+    meta: "dbml-syntax · dbml-analysis",
+    title: "TablePartial, Records, custom properties, and data lineage",
+    body: "Full support for reusable ~partial blocks, paginated Records sample data (with INSERT export/import), inline/Metadata custom properties, Dep lineage layer, and multi-schema linting.",
+    command: "Table sales.orders [owner: 'core'] { ~timestamps }",
     kind: "dbml",
     span: "lg:col-span-3",
   },
@@ -91,10 +91,10 @@ export function Capabilities() {
           </strong>
         </h2>
         <p className="mt-3 text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
-          Connect to a database, import and export SQL, and export diagrams as
-          SVG, PNG, or Mermaid. Everything runs locally, with{" "}
-          <code className="font-mono text-foreground">.dbml</code> as the single
-          source of truth.
+          Detect live database drift, generate SQL up/down migrations, collaborate
+          in E2EE P2P rooms, and pair with local ACP AI agents &mdash; all locally,
+          with <code className="font-mono text-foreground">.dbml</code> as the
+          single source of truth.
         </p>
       </div>
 

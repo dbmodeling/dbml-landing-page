@@ -81,6 +81,113 @@
   ],
   "releases": [
     {
+      "version": "0.8.0",
+      "date": "2026-12-13",
+      "highlights": [
+        {
+          "kind": "added",
+          "title": {
+            "pt": "Edição básica no canvas em todas as telas",
+            "en": "Basic canvas editing across all targets"
+          },
+          "detail": {
+            "pt": "Copiar, recortar, colar (DBML puro em cascata), duplicar, selecionar tudo, menu do botão direito, ordem das colunas no inspector, mover tabelas com setas (Alt+seta no VS Code), alinhar/distribuir e recolher colunas do cartão (atalho C), com paridade no Desktop, Web e VS Code.",
+            "en": "Copy, cut, paste (pure DBML with cascading placement), duplicate, select all, context menu, column reordering in the inspector, arrow-key movement (Alt+arrow in VS Code), align/distribute and card detail levels (C shortcut), across Desktop, Web and VS Code."
+          }
+        },
+        {
+          "kind": "added",
+          "title": {
+            "pt": "Migrações SQL (up/down) e drift contra o banco",
+            "en": "SQL migrations (up/down) and live database drift"
+          },
+          "detail": {
+            "pt": "Compare o modelo com um banco real em somente leitura, traga diferenças para o DBML ou gere scripts SQL up/down (Postgres, MySQL, SQLite, SQL Server e Oracle) com avisos de operações destrutivas — no Desktop, Web, VS Code e na CLI (dbml diff --format sql --against).",
+            "en": "Compare your model against a live database in read-only mode, pull differences into DBML, or generate SQL up/down scripts (Postgres, MySQL, SQLite, SQL Server and Oracle) with destructive-change warnings — across Desktop, Web, VS Code and the CLI (dbml diff --format sql --against)."
+          }
+        },
+        {
+          "kind": "added",
+          "title": {
+            "pt": "Paridade DBML 2025–2026 e melhorias em agentes ACP",
+            "en": "DBML 2025–2026 parity and ACP agent improvements"
+          },
+          "detail": {
+            "pt": "Suporte a TablePartial (~partial), propriedades customizadas, Records e linhagem de dados (dep), além de busca, atualização e detecção de agentes instalados no painel ACP.",
+            "en": "Support for TablePartial (~partial), custom properties, Records and data lineage (dep), plus search, refresh and installed-agent detection in the ACP panel."
+          }
+        }
+      ]
+    },
+    {
+      "version": "0.7.1",
+      "date": "2026-12-09",
+      "highlights": [
+        {
+          "kind": "fixed",
+          "title": {
+            "pt": "Sala P2P direta entre computadores",
+            "en": "Direct P2P room across computers"
+          },
+          "detail": {
+            "pt": "A sala P2P direta agora conecta mesmo quando a resposta é colada minutos depois do convite e tenta reconectar sozinha até 3 vezes se a conexão cair, sem trocar códigos de novo. A CLI dbml passa a vir junto com o app e a se atualizar com ele, e dbml run funciona sem arquivo (abre a pasta atual).",
+            "en": "The direct P2P room now connects even when the answer is pasted minutes after the invite, and reconnects on its own up to 3 times if the link drops, without exchanging codes again. The dbml CLI now ships with the app and updates with it, and dbml run works without a file (it opens the current folder)."
+          }
+        }
+      ]
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-12-09",
+      "highlights": [
+        {
+          "kind": "added",
+          "title": {
+            "pt": "Salas ao vivo P2P",
+            "en": "P2P Live Rooms"
+          },
+          "detail": {
+            "pt": "Nova opção de hospedagem: na sala P2P o convidado entra pelo relay e passa a falar direto com o Host (WebRTC); se a conexão direta falhar ou cair, a sala segue pelo relay sem perder edições. Na sala P2P direta não há servidor: troque um convite e um código de resposta por qualquer canal. Tudo continua cifrado de ponta a ponta, no Desktop, no navegador e no VS Code.",
+            "en": "New hosting option: in a P2P room guests join through the relay and then talk directly to the host (WebRTC); if the direct link fails or drops, the room keeps running over the relay without losing edits. A direct P2P room needs no server at all: exchange an invite and an answer code over any channel. Everything stays end-to-end encrypted across Desktop, the browser and VS Code."
+          }
+        }
+      ]
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-12-08",
+      "highlights": [
+        {
+          "kind": "added",
+          "title": {
+            "pt": "Salas ao vivo",
+            "en": "Live Rooms"
+          },
+          "detail": {
+            "pt": "Modele em tempo real com o time no Desktop, no navegador (dbml run) e no VS Code: abra uma sala no botão Ao Vivo, mande o link de Editor ou de Viewer e veja edições, cursores e posições de tabelas ao vivo, com modo Seguir. Tudo é cifrado de ponta a ponta (a chave vai só no link) e só quem hospeda grava no disco. Para salas entre redes diferentes, use dbml relay.",
+            "en": "Model in real time with your team across Desktop, the browser (dbml run) and VS Code: open a room from the Live button, send the Editor or Viewer link, and see edits, cursors and table positions live, with Follow mode. Everything is end-to-end encrypted (the key travels only in the link) and only the host writes to disk. For rooms across networks, use dbml relay."
+          }
+        }
+      ]
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-12-08",
+      "highlights": [
+        {
+          "kind": "added",
+          "title": {
+            "pt": "Extensão VS Code com layout nativo",
+            "en": "VS Code extension with a native layout"
+          },
+          "detail": {
+            "pt": "A extensão ganhou um diagrama próprio que segue o tema do VS Code, views Schema, Relationships, Problems e Connections na Activity Bar, Properties na Secondary Sidebar com as funções do inspector do Desktop, texto e diagrama em duas abas e criação de relações arrastando da coluna. Requer VS Code 1.106 ou mais novo, e o .vsix agora sai em cada Release.",
+            "en": "The extension now has its own diagram that follows the VS Code theme, Schema, Relationships, Problems and Connections views in the Activity Bar, Properties in the Secondary Side Bar with the Desktop inspector features, text and diagram as two tabs, and relationship creation by dragging from a column. Requires VS Code 1.106 or newer, and the .vsix now ships with every Release."
+          }
+        }
+      ]
+    },
+    {
       "version": "0.4.3",
       "date": "2026-11-23",
       "highlights": [

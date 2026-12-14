@@ -43,13 +43,11 @@ No VS Code, abrir um arquivo `.dbml` mostra **duas abas: o texto e o diagrama** 
 
 1. Crie uma tabela com <Atalho acao="NewTable" /> (**Nova tabela**) e um enum com <Atalho acao="NewEnum" /> (**Novo enum**).
 2. Clique em uma tabela para abrir o inspector. Alterne o painel com <Atalho acao="ToggleInspector" /> (**Alternar inspector**).
-3. No inspector, edite o nome, a cor, o grupo e a nota da tabela. Em **COLUNAS**, abra uma coluna para mudar tipo, flags (PK, FK, not null, unique), valor padrão, check e nota. Em **ÍNDICES**, adicione índices e escolha o tipo.
+3. No inspector, edite o nome, a cor, o grupo e a nota da tabela. Em **COLUNAS**, abra uma coluna para mudar tipo, flags (PK, FK, not null, unique), valor padrão, check e nota — ou reordene as colunas diretamente pela lista. Em **ÍNDICES**, adicione índices e escolha o tipo.
 4. Crie uma relação arrastando de uma coluna até outra tabela. Para apagar, selecione a relação e use `Del`: isso remove a linha e a coluna FK.
-5. Renomeie a tabela selecionada com <Atalho acao="RenameSelected" /> (**Renomear tabela**). Exclua com <Atalho acao="DeleteSelection" /> (**Excluir tabelas selecionadas**).
-
-<Modalidade so="desktop">
-Duplique a tabela selecionada com <Atalho acao="DuplicateTable" /> (**Duplicar tabela**). Esse comando só existe no Desktop.
-</Modalidade>
+5. Renomeie a tabela selecionada com <Atalho acao="RenameSelected" /> (**Renomear tabela**) e exclua com <Atalho acao="DeleteSelection" /> (**Excluir tabelas selecionadas**).
+6. Copie (<Atalho acao="CopyTables" />), recorte (<Atalho acao="CutTables" />), cole (<Atalho acao="PasteTables" />), duplique (<Atalho acao="DuplicateTables" />) e selecione todas as tabelas (<Atalho acao="SelectAllTables" />) em qualquer modalidade. Copiar coloca DBML puro na área de transferência e colar posiciona as cópias em cascata sem sobrepor.
+7. Clique com o botão direito em uma tabela ou no fundo do canvas — ou pressione <Atalho acao="OpenContextMenu" /> — para abrir o menu de contexto com as ações principais.
 
 ### 3. Use os presets de coluna
 
@@ -71,9 +69,7 @@ Os presets não têm atalho de teclado. Se as colunas já existem, o produto avi
 3. Mova a linha atual com <Atalho acao="MoveLineUp" /> e <Atalho acao="MoveLineDown" /> (**Mover linha para cima** e **Mover linha para baixo**).
 4. Abra **Problemas** com <Atalho acao="ShowProblems" /> (**Mostrar problemas**) para ver os diagnósticos do linter, com a linha de cada um.
 
-<Modalidade so="desktop">
-Para ir do diagrama ao texto, selecione uma tabela e use <Atalho acao="RevealInDbml" /> (**Ver tabela no DBML**). Só Desktop.
-</Modalidade>
+Para ir do diagrama ao texto, selecione uma tabela e use <Atalho acao="RevealInDbml" /> (**Ver tabela no DBML**) ou o menu de contexto.
 
 ### 5. Desfaça e refaça
 
@@ -102,8 +98,9 @@ Todo comando também está na paleta e tem atalho de teclado, quando faz sentido
 | Recurso | Desktop | Web | VS Code |
 |---|---|---|---|
 | Visão só de código | Sim | Não | Use o editor de texto do VS Code (`defaultEditor: text`) |
-| Duplicar tabela | Sim | Não | Não |
-| Ver tabela no DBML | Sim | Não | Não |
+| Copiar, recortar, colar, duplicar e selecionar tudo | Sim | Sim | Sim |
+| Menu de contexto e reordenar colunas | Sim | Sim | Sim |
+| Ver tabela no DBML | Sim | Sim | Sim |
 | Editar nota da tabela por atalho | Sim (<Atalho acao="EditTableNote" />) | Pelo campo **Nota** do inspector | Pelo painel **Propriedades** |
 
 ## Se algo der errado

@@ -9,10 +9,10 @@ modalidades: [vscode]
 The extension uses the same Rust/Wasm core (`dbml-wasm`) as the other modalities with a **native VS Code interface**: a dedicated SVG diagram component that follows your editor theme (Light, Dark, and High Contrast), Activity Bar views, and a **Properties** panel in the Secondary Side Bar. It requires **VS Code 1.106 or newer**.
 
 - By default (`dbmodeling.defaultEditor = both`), opening a `.dbml` file shows **two tabs: the text and the diagram**. You can switch to `text` (text only) or `canvas` (diagram only). Source Control diffs and merge conflicts always stay in the text editor.
-- The **DB Modeling** Activity Bar provides four views: **Schema** (tables grouped by `TableGroup`), **Relationships**, **Problems**, and **Connections** (saved connections in `SecretStorage`, connect, and forget).
-- The **Properties** panel opens in the Secondary Side Bar (on the right) when you select a table, column, enum, or relationship in the diagram: searchable SQL types and enums, PK/FK/NN/UQ, default, check, note, column presets (UUID PK, BigInt PK, Timestamps, Soft Delete), indexes, cardinality, `ON DELETE`/`ON UPDATE`, N:N associative table, and "Referenced by" on enums.
-- On the diagram: draw relationships by dragging from a column handle to another table, select multiple tables with a selection rectangle, rename with `F2` or double-click, add columns from the `+` button on each card, and use auto-layout and focus mode.
-- **Import SQL DDL**, **Connect to Database** (requires `dbml` CLI 0.1.4 or newer), and **Export** (DBML, SQL in 5 dialects, Mermaid, PNG, JPEG, and SVG) are available from the Command Palette and the `…` menu in the editor title bar.
+- The **DB Modeling** Activity Bar provides five views: **Schema** (tables grouped by `TableGroup`), **Relationships**, **Problems**, **Connections** (saved connections in `SecretStorage`, connect, and forget), and **Participants** (when a Live Room is active).
+- The **Properties** panel opens in the Secondary Side Bar (on the right) when you select a table, column, enum, or relationship in the diagram: searchable SQL types and enums, column reordering, PK/FK/NN/UQ, default, check, note, column presets (UUID PK, BigInt PK, Timestamps, Soft Delete), indexes, `Records`, cardinality, `ON DELETE`/`ON UPDATE`, N:N associative table, and "Referenced by" on enums.
+- On the diagram: draw relationships by dragging from a column handle to another table, copy/cut/paste/duplicate tables (`Ctrl+C/X/V/D`), select all (`Ctrl+A`), open the context menu with right-click or `Shift+F10`, nudge tables with `Alt+arrow` (`Alt+Shift+arrow` for `1 px`), align/distribute cards, cycle card detail (`C`), and use auto-layout and focus mode.
+- **Import SQL DDL**, **Connect to Database**, **Compare with Database**, **Generate SQL Migration** ([SQL migrations and drift](../guias/migracoes-e-drift)), **Live Rooms / P2P** ([Live Collaboration](../guias/colaboracao-ao-vivo)), and **Export** (DBML, SQL in 5 dialects, Mermaid, PNG, JPEG, and SVG) are available from the Command Palette and the `…` menu in the editor title bar.
 - The Status Bar shows schema validity, table and relationship counts, and current zoom.
 - In **untrusted workspaces**, the diagram and editor work, but **Connect to Database** is disabled. In **virtual workspaces** (for example, vscode.dev), **Connect to Database** is also unavailable. See [Known issues](../ajuda/problemas-conhecidos#vs-code).
 - The extension is available on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dbmodeling.dbmodeling-vscode) and as a `.vsix` on [GitHub Releases](https://github.com/dbmodeling/dbml/releases). See [Updates](../ajuda/atualizacoes).
@@ -27,6 +27,7 @@ The extension uses the same Rust/Wasm core (`dbml-wasm`) as the other modalities
 | Auto-layout | `Ctrl+Alt+L` / `Cmd+Alt+L` |
 | New Table | `Ctrl+Alt+T` / `Cmd+Alt+T` |
 | Export Image | `Ctrl+Alt+E` / `Cmd+Alt+E` |
-| On the canvas | `V` select, `H` hand, `T` table, `E` enum, `F` focus, `F2` rename, `Delete`, `Esc`, `Shift+1` fit |
+| Nudge selected tables | `Alt+arrow` (`8 px`) / `Alt+Shift+arrow` (`1 px`) |
+| On the canvas | `V` select, `H` hand, `T` table, `E` enum, `F` focus, `C` card detail, `F2` rename, `Ctrl+C/X/V/D/A`, `Shift+F10` context menu, `Delete`, `Esc`, `Shift+1` fit |
 
 <RefVscode />

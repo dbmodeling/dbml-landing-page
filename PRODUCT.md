@@ -12,11 +12,11 @@ Backend engineers, database architects, and full-stack developers who model, rev
 
 ## Product Purpose
 
-DB Modeling (`github.com/dbmodeling/dbml`, `v0.1.4`) is a visual relational database modeling workbench powered by DBML and a shared Rust 2024 core. It delivers a 1:1 identical experience across a **Native Desktop App (`crates/app` via GPUI)**, an **Interactive Web CLI (`crates/cli` via Axum + WebSockets)**, and a **VS Code Extension (`vscode-extension` Custom Editor VSIX)**, compiled to both native machine code and WebAssembly (`crates/dbml-wasm`).
+DB Modeling (`github.com/dbmodeling/dbml`, `v0.8.0`, Apache-2.0) is a visual relational database modeling workbench powered by strict DBML and a shared Rust 2024 core. It delivers a unified experience across a **Native Desktop App (`crates/app` via GPUI)**, an **Interactive Web CLI (`crates/cli` via Axum + WebSockets, bundled with Desktop installers)**, and a **VS Code Extension (`vscode-extension`, native SVG + Activity Bar views + Secondary Side Bar Properties)**, compiled to both native machine code and WebAssembly (`crates/dbml-wasm`).
 
 ## Positioning
 
-1. **Strict DBML as the Single Source of Truth**: `.dbml` files remain 100% pure and compatible with `dbdiagram.io`, without polluting schemas with proprietary comment metadata. Visual positions and table colors are persisted in a deterministic, sorted-key sidecar (`<file>.dbml.layout.json`) built for clean Git diffs.
+1. **Strict DBML as the Single Source of Truth (DBML 2025–2026 Parity)**: `.dbml` files remain 100% pure and compatible with `dbdiagram.io`, supporting `TablePartial` (`~partial`), custom properties (`[k: v]` and `Metadata`), `Records` (`[example]`), `Dep` data lineage, and block comments (`/* ... */`). Visual positions, card detail levels (`"detail"`), and lineage toggle (`"show_lineage"`) live in a deterministic, sorted-key sidecar (`<file>.dbml.layout.json`) built for clean Git diffs.
 2. **Lossless Bidirectional Editing**: Every visual canvas operation (`AddTable`, `AddColumn`, `AddRef`, `GroupTables`, `SetTableColor`, `RenameColumn`, `SetColumnFlag`) is processed by `crates/dbml-edit` over a lossless Rowan Concrete Syntax Tree (`crates/dbml-syntax`), emitting minimal `TextPatch` byte-range replacements that preserve 100% of comments and formatting.
 3. **1:1 Multi-Target Architecture**: One Rust core (`schema`, `dbml-syntax`, `dbml-analysis`, `dbml-edit`, `layout`) drives both the native `gpui-kit` desktop app and the `dbml-wasm` + `@dbmodeling/canvas-web` engine shared by the CLI server and VS Code extension.
 
@@ -26,10 +26,11 @@ Developers run the native desktop app (`cargo run -p app --release -- schema.dbm
 
 ## Capabilities and Constraints
 
-- **Workbench UI Parity**: Shared Topbar (tabs + `Ctrl+K` Command Palette), Left Sidebar (`Ctrl+B` with Project Files `Ctrl+Shift+E`, Schema Explorer `Ctrl+Shift+D`, Problems `Ctrl+Shift+M`, and DBML Editor `Ctrl+E`), Center Interactive Canvas with Floating 6-Tool Pill (`V` Select, `H` Hand, `T` New Table, `Ctrl+L` Auto-Layout, `Shift+1` Fit View, `Ctrl+E` Editor), and Right Inspector (`Ctrl+I` with 8-color table palette and `Ctrl+/` Keyboard Shortcuts).
-- **Deterministic Sugiyama Layout & Orthogonal Routing (`crates/layout`)**: Hierarchical layered layout (`layout::layered` with 4-pass barycenter crossing reduction), `TableGroup` cluster packing (`layout::clustered`), and obstacle-avoiding orthogonal relation routing (`layout::route`) with `8px` rounded SVG corners (`M ... L ... Q ...`) and cardinality badges (`1` and `N`).
-- **High-Resolution Export**: Export schemas to **PNG (2x)** and **SVG** with optional title, color legend (`Ctrl+Shift+L`), and light/dark theme support (`Ctrl+T`).
-- **Synchronized Workspace Build**: Managed via `./scripts/sync-build.sh --release` across all Rust crates, `wasm-pack`, `@dbmodeling/canvas-web`, and `vscode-extension`.
+- **Full Canvas Editing Parity (`v0.8.0`)**: Copy/cut/paste pure DBML with cascading placement, duplicate, select all, right-click & `Shift+F10` context menu, column reordering in the inspector, arrow-key nudging (`Alt+Arrow` in VS Code), 8 align/distribute actions, and 3 card detail levels (`C` — all columns, keys only, header only) persisted in sidecar `"detail"`.
+- **SQL Migrations (up/down) & Live Database Drift (`v0.8.0`)**: Compare models against `git HEAD` or a live database (PostgreSQL, MySQL, SQL Server, SQLite) in read-only mode, pull differences into DBML with minimal patches, or generate SQL `ALTER` up/down scripts across 5 dialects with destructive-change warnings (`dbml diff --format sql --against`).
+- **End-to-End Encrypted Live Rooms & P2P WebRTC (`v0.6.0`–`v0.7.1`)**: Real-time collaboration across Desktop, Web, and VS Code with Editor/Viewer links, Follow mode, AES-256-GCM E2EE (`#k=` fragment), `dbml relay`, P2P with automatic relay fallback, and serverless direct P2P rooms with QR codes and automatic reconnect (up to 3 retries).
+- **AI Agents via ACP (`v0.8.0`)**: Integrated Agent Client Protocol (ACP v1) panel in Desktop and Web with installed-agent discovery, search, refresh, model selector, workspace containment, sidecar protection, and inline permission approval.
+- **Deterministic Sugiyama Layout & High-Resolution Export**: Hierarchical layered layout (`layout::layered`), `TableGroup` cluster packing, obstacle-avoiding orthogonal routing (`layout::route`), and export to **SQL DDL (5 dialects)**, **PNG (2x)**, **SVG**, **Mermaid**, and static **HTML/Markdown** docs.
 
 ## Brand Commitments
 
