@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { Maximize2, Pause, Play, X } from "lucide-react";
 
+/**
+ * Product tour slot. To publish a new tour, replace these two files and keep the
+ * names (or point `src` at a new file): MP4 (H.264), 1920x1080, ideally under 10 MB.
+ * The poster is shown while the video loads and on slow connections.
+ */
+const TOUR_VIDEO = {
+  src: "/screenshots/video.mp4",
+  poster: "/screenshots/canvas-escuro.png",
+};
+
 export function AppShowcase() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -36,19 +46,13 @@ export function AppShowcase() {
       {/* Centered Mixed-Weight Editorial Header */}
       <div className="px-6 py-12 sm:py-16 border-b border-border text-center">
         <h2 className="text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.12] font-light text-muted-foreground max-w-2xl mx-auto">
-          One visual workbench,{" "}
-          <strong className="font-bold text-foreground">
-            synchronized in real time
-          </strong>
+          See it{" "}
+          <strong className="font-bold text-foreground">in action</strong>
         </h2>
         <p className="mt-3 text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
-          Edit in the integrated DBML editor or directly on the canvas &mdash; copy/paste
-          pure DBML, align cards, collapse columns (<code className="font-mono text-foreground">C</code>),
-          and collaborate live while{" "}
-          <code className="font-mono text-foreground">dbml-edit</code> preserves
-          every comment and{" "}
-          <code className="font-mono text-foreground">layout::route</code>{" "}
-          keeps orthogonal relations clean.
+          A short tour of the desktop app: open a schema, move tables around,
+          connect to a database and export the result. The text and the diagram
+          stay in sync whichever one you edit.
         </p>
       </div>
 
@@ -58,10 +62,10 @@ export function AppShowcase() {
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-signal-strong" />
             <span className="font-medium text-foreground">
-              db-modeling &middot; example.dbml
+              Product tour
             </span>
             <span className="text-xs text-muted-foreground hidden sm:inline">
-              (Native GPUI Desktop)
+              Desktop app
             </span>
           </div>
 
@@ -89,8 +93,9 @@ export function AppShowcase() {
           <div className="rounded border border-border overflow-hidden bg-[#121215]">
             <video
               ref={videoRef}
-              src="/screenshots/video.mp4"
-              poster="/screenshots/canvas-escuro.png"
+              src={TOUR_VIDEO.src}
+              poster={TOUR_VIDEO.poster}
+              aria-label="Product tour of the DB Modeling desktop app"
               autoPlay
               loop
               muted
@@ -108,12 +113,10 @@ export function AppShowcase() {
       <div className="border-t border-border">
         <div className="px-6 py-3 border-b border-border bg-muted/30 flex items-center justify-between text-xs text-muted-foreground">
           <span>
-            Live captures from the unified{" "}
-            <code className="font-mono text-foreground">db-modeling</code>{" "}
-            workbench (Desktop GPUI &amp; Web CLI) &mdash; same Rust core as the native VS Code extension.
+            The same editor on the desktop, in the browser and in VS Code.
           </span>
           <span className="font-mono text-xs hidden sm:inline">
-            Click any capture to inspect full-screen
+            Click a picture to enlarge it
           </span>
         </div>
 
@@ -124,7 +127,7 @@ export function AppShowcase() {
               onClick={() =>
                 setLightboxSrc({
                   src: "/screenshots/canvas-escuro.png",
-                  title: "ER Canvas — Dark Theme (store.dbml)",
+                  title: "Dark theme",
                 })
               }
               className="group relative block w-full rounded border border-border overflow-hidden bg-[#121215] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
@@ -137,25 +140,21 @@ export function AppShowcase() {
               />
               <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2 py-1 rounded bg-background/90 border border-border font-mono text-[10px] text-foreground opacity-0 group-hover:opacity-100 transition-opacity">
                 <Maximize2 className="w-3 h-3" />
-                Inspect
+                Enlarge
               </span>
             </button>
             <div className="flex items-baseline justify-between gap-2">
               <h3 className="text-sm font-bold text-foreground tracking-tight">
-                ER Canvas &amp; Schema Explorer (Dark)
+                Dark theme
               </h3>
               <span className="font-mono text-xs text-muted-foreground">
                 store.dbml
               </span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Full schema explorer (<code className="font-mono">GROUPS</code>,{" "}
-              <code className="font-mono">ENUMS</code> &amp;{" "}
-              <code className="font-mono">RELATIONSHIPS</code>),{" "}
-              <code className="font-mono">TableGroup</code> bounding boxes,
-              floating tool rail, and routed edges with{" "}
-              <code className="font-mono">1</code> /{" "}
-              <code className="font-mono">N</code> cardinality badges.
+              Related tables sit in colored groups, and each line shows whether
+              a relationship is one-to-one or one-to-many. The sidebar lists
+              every table, group and relationship.
             </p>
           </div>
 
@@ -165,7 +164,7 @@ export function AppShowcase() {
               onClick={() =>
                 setLightboxSrc({
                   src: "/screenshots/canvas-claro.png",
-                  title: "ER Canvas — Light Theme (store.dbml)",
+                  title: "Light theme",
                 })
               }
               className="group relative block w-full rounded border border-border overflow-hidden bg-[#f8f8fa] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
@@ -178,22 +177,20 @@ export function AppShowcase() {
               />
               <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2 py-1 rounded bg-background/90 border border-border font-mono text-[10px] text-foreground opacity-0 group-hover:opacity-100 transition-opacity">
                 <Maximize2 className="w-3 h-3" />
-                Inspect
+                Enlarge
               </span>
             </button>
             <div className="flex items-baseline justify-between gap-2">
               <h3 className="text-sm font-bold text-foreground tracking-tight">
-                Light Theme Workbench
+                Light theme
               </h3>
               <span className="font-mono text-xs text-muted-foreground">
                 Ctrl+T
               </span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              First-class light and dark themes across Desktop, Web CLI, and VS
-              Code, with matching high-resolution{" "}
-              <code className="font-mono">PNG (2x)</code> and{" "}
-              <code className="font-mono">SVG</code> diagram exports.
+              Switch between light and dark at any time. Exported PNG and SVG
+              pictures follow the theme you choose.
             </p>
           </div>
         </div>
@@ -204,7 +201,7 @@ export function AppShowcase() {
             onClick={() =>
               setLightboxSrc({
                 src: "/screenshots/editor-dbml.png",
-                title: "Split View — DBML Editor & Live Diagram",
+                title: "Diagram and text side by side",
               })
             }
             className="group relative block w-full rounded border border-border overflow-hidden bg-[#121215] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
@@ -217,23 +214,20 @@ export function AppShowcase() {
             />
             <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2 py-1 rounded bg-background/90 border border-border font-mono text-[10px] text-foreground opacity-0 group-hover:opacity-100 transition-opacity">
               <Maximize2 className="w-3 h-3" />
-              Inspect
+              Enlarge
             </span>
           </button>
           <div className="flex items-baseline justify-between gap-2">
             <h3 className="text-sm font-bold text-foreground tracking-tight">
-              Bidirectional DBML Editor &amp; Split View
+              Diagram and text side by side
             </h3>
             <span className="font-mono text-xs text-muted-foreground">
               Ctrl+E &middot; Ctrl+1/2
             </span>
           </div>
           <p className="text-xs text-muted-foreground leading-relaxed">
-            Edit pure <code className="font-mono">.dbml</code> source side by
-            side with the live diagram &mdash; syntax highlighting, live sync
-            status, and lossless{" "}
-            <code className="font-mono">dbml-edit</code> patches keep text and
-            canvas in lockstep without disturbing comments or formatting.
+            Type in the editor and the diagram updates as you go. Change the
+            diagram and the text follows, keeping your comments and formatting.
           </p>
         </div>
       </div>

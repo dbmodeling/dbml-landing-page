@@ -20,14 +20,18 @@ interface QuickJumpItem {
 }
 
 const QUICK_JUMP_ITEMS: QuickJumpItem[] = [
-  { label: "TextPatch & Rowan CST Inspector", category: "Overview", href: "#hero", keywords: "hero textpatch cst json sample.dbml" },
-  { label: "The Problem: Pure DBML & 1:1 Parity", category: "Why DB Modeling", href: "#problem", keywords: "problem dbdiagram sidecar layout.json git diff" },
-  { label: "Interactive 1:1 Workbench & Layout Radar", category: "Live Simulation", href: "#showcase", keywords: "workbench sidebar inspector 8 colors sugiyama orthogonal route" },
+  { label: "What DB Modeling is", category: "Overview", href: "#hero", keywords: "hero overview free open source local" },
+  { label: "What you can do: import, diagram, edit, export, live sessions", category: "Use cases", href: "#use-cases", keywords: "use cases import sql diagram export mermaid png svg live room" },
+  { label: "How it works in 3 steps", category: "Getting started", href: "#how-it-works", keywords: "how it works steps start" },
+  { label: "Product tour video and pictures", category: "Tour", href: "#showcase", keywords: "video tour screenshots demo workbench" },
+  { label: "Why DB Modeling and who it's for", category: "Why DB Modeling", href: "#why", keywords: "why free open source private local git teams audience" },
+  { label: "Common questions", category: "FAQ", href: "#faq", keywords: "faq questions free privacy databases platforms demo" },
+  { label: "The problem: pure DBML in Git", category: "Under the hood", href: "#problem", keywords: "problem dbdiagram sidecar layout.json git diff" },
   { label: "Multi-Target Architecture (Desktop · CLI · VS Code)", category: "Targets", href: "#architecture", keywords: "gpui-kit axum websocket wasm vscode vsix sync-build" },
   { label: "crates/dbml-syntax & crates/dbml-edit", category: "Rust Core", href: "#opensource", keywords: "logos rowan cst patch format swap_lines" },
   { label: "crates/layout & crates/dbml-wasm", category: "Layout & Wasm", href: "#opensource", keywords: "layered clustered route wasm-bindgen" },
   { label: "Documentation: install, guides, DBML & CLI reference", category: "Docs", href: "/docs", keywords: "docs documentation guide reference tutorial dbml cli shortcuts install" },
-  { label: "Installers (.deb · .rpm · .exe · .vsix · macOS via curl)", category: "Releases", href: "#downloads", keywords: "download linux debian fedora macos windows vscode" },
+  { label: "Installers (.exe · .dmg · .deb · .rpm · .vsix)", category: "Releases", href: "#downloads", keywords: "download linux debian fedora macos windows vscode" },
 ];
 
 /** Ao sair da landing, as âncoras `#secao` passam a apontar para `/#secao`. */
@@ -120,32 +124,37 @@ export function Navbar({ variant = "landing", docsSearch }: NavbarProps) {
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild className="cursor-pointer">
                 <a href={anchor("#hero")} className="px-2.5 py-1.5 flex items-center justify-between">
-                  <span>01 &middot; Overview &amp; TextPatch</span>
+                  <span>01 &middot; Overview</span>
                 </a>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer">
-                <a href={anchor("#problem")} className="px-2.5 py-1.5 flex items-center justify-between">
-                  <span>02 &middot; Pure DBML &amp; Sidecar</span>
+                <a href={anchor("#use-cases")} className="px-2.5 py-1.5 flex items-center justify-between">
+                  <span>02 &middot; What you can do</span>
+                </a>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild className="cursor-pointer">
+                <a href={anchor("#how-it-works")} className="px-2.5 py-1.5 flex items-center justify-between">
+                  <span>03 &middot; How it works</span>
                 </a>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer">
                 <a href={anchor("#showcase")} className="px-2.5 py-1.5 flex items-center justify-between">
-                  <span>03 &middot; 1:1 Workbench &amp; Routing</span>
+                  <span>04 &middot; Product tour</span>
                 </a>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer">
-                <a href={anchor("#capabilities")} className="px-2.5 py-1.5 flex items-center justify-between">
-                  <span>04 &middot; Connect, Import &amp; Export</span>
+                <a href={anchor("#why")} className="px-2.5 py-1.5 flex items-center justify-between">
+                  <span>05 &middot; Why DB Modeling</span>
                 </a>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer">
-                <a href={anchor("#architecture")} className="px-2.5 py-1.5 flex items-center justify-between">
-                  <span>05 &middot; Desktop, CLI &amp; VS Code</span>
+                <a href={anchor("#faq")} className="px-2.5 py-1.5 flex items-center justify-between">
+                  <span>06 &middot; Questions</span>
                 </a>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer">
-                <a href={anchor("#opensource")} className="px-2.5 py-1.5 flex items-center justify-between">
-                  <span>06 &middot; Rust Crates &amp; Wasm</span>
+                <a href={anchor("#under-the-hood")} className="px-2.5 py-1.5 flex items-center justify-between">
+                  <span>07 &middot; Under the hood</span>
                 </a>
               </DropdownMenuItem>
             </DropdownMenuContent>

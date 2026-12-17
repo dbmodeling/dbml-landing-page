@@ -16,10 +16,10 @@ export function Footer() {
             </span>
           </div>
           <div className="text-xs text-muted-foreground">
-            Native Desktop (GPUI) &middot; Interactive Web CLI (Axum + WS) &middot; VS Code Extension (Wasm).
+            Desktop app &middot; Browser &middot; VS Code extension. Free, open source and local.
           </div>
           <div className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} db-modeling &middot; MIT licensed
+            &copy; {new Date().getFullYear()} db-modeling &middot; Apache-2.0 licensed
           </div>
         </div>
 
@@ -68,7 +68,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="hover:text-signal underline-offset-4 hover:underline transition-colors"
           >
-            MIT License
+            Apache-2.0 License
           </a>
         </div>
       </div>

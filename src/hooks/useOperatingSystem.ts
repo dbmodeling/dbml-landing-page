@@ -41,10 +41,10 @@ export const OS_CONFIGS: Record<OSTarget, OSConfig> = {
   macos: {
     id: "macos",
     name: "macOS",
-    distro: "Install via curl",
-    ext: "curl",
-    label: "Install for macOS via curl",
-    downloadUrl: "#architecture",
+    distro: "Apple Silicon (.dmg)",
+    ext: ".dmg",
+    label: "Download for macOS (.dmg)",
+    downloadUrl: `${RELEASES_BASE}/db-modeling-macos-arm64.dmg`,
   },
 };
 
@@ -72,7 +72,6 @@ export function useOperatingSystem(): {
 
   return {
     currentOS,
-    // macOS has no direct download: installable via curl only
-    allOS: Object.values(OS_CONFIGS).filter((os) => os.id !== "macos"),
+    allOS: Object.values(OS_CONFIGS),
   };
 }
