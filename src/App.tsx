@@ -3,15 +3,9 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { WhatYouCanDo } from "@/components/sections/WhatYouCanDo";
-import { HowItWorks } from "@/components/sections/HowItWorks";
 import { WhyDbModeling } from "@/components/sections/WhyDbModeling";
 import { Faq } from "@/components/sections/Faq";
-import { UnderTheHood } from "@/components/sections/UnderTheHood";
-import { ProblemSplit } from "@/components/sections/ProblemSplit";
 import { AppShowcase } from "@/components/sections/AppShowcase";
-import { Capabilities } from "@/components/sections/Capabilities";
-import { GpuiArchitecture } from "@/components/sections/GpuiArchitecture";
-import { OpenSourceHub } from "@/components/sections/OpenSourceHub";
 import { Footer } from "@/components/layout/Footer";
 import { ROUTE_DOCS, ROUTE_HOME } from "@/docs/constants";
 
@@ -23,19 +17,11 @@ function Landing() {
     <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-150">
       <Navbar />
       <main className="flex-1 w-full max-w-6xl mx-auto border-x border-border bg-background">
-        {/* For everyone: what it is, what it does and why use it. */}
         <Hero />
-        <WhatYouCanDo />
-        <HowItWorks />
         <AppShowcase />
+        <WhatYouCanDo />
         <WhyDbModeling />
         <Faq />
-        {/* For developers and contributors. */}
-        <UnderTheHood />
-        <ProblemSplit />
-        <Capabilities />
-        <GpuiArchitecture />
-        <OpenSourceHub />
       </main>
       <Footer />
     </div>

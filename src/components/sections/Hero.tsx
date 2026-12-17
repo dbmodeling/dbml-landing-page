@@ -26,12 +26,11 @@ export function Hero() {
           </h1>
 
           <p className="text-base sm:text-[17px] text-muted-foreground leading-relaxed">
-            Turn SQL into a clear diagram, edit it by drawing or typing, and
-            export it back to SQL, images or docs.{" "}
+            Turn SQL into a diagram, edit it by drawing or typing, and export
+            it back to SQL.{" "}
             <strong className="font-semibold text-foreground">
-              Free, open source and local
+              Free, open source and local.
             </strong>
-            : no account, no telemetry, and your schema stays on your computer.
           </p>
 
           <ul className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-muted-foreground">
@@ -63,8 +62,8 @@ export function Hero() {
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            The online demo needs no install and saves nothing on the server. It
-            runs on a free plan, so the first load can take about 30 seconds.
+            The online demo needs no install. Its first load can take about 30
+            seconds.
           </p>
         </div>
       </div>

@@ -23,7 +23,7 @@ const USE_CASES: UseCase[] = [
     index: "01",
     label: "Start from what you already have",
     title: "Turn an existing database into a diagram",
-    body: "Paste the CREATE TABLE script you already have, or drop a .sql file. DB Modeling reads PostgreSQL, MySQL, SQLite, SQL Server and Oracle and finds the tables and relationships for you.",
+    body: "Paste a CREATE TABLE script or drop a .sql file, and DB Modeling finds the tables and relationships.",
     image: "/screenshots/product/import-sql.webp",
     alt: "Import SQL dialog with a PostgreSQL script on the left, the generated DBML preview on the right and the message 5 tables and 4 relationships detected",
     span: "lg:col-span-1",
@@ -32,7 +32,7 @@ const USE_CASES: UseCase[] = [
     index: "02",
     label: "See the whole picture",
     title: "Understand how your data connects",
-    body: "Every table becomes a card and every foreign key becomes a line, so anyone on the team can follow the structure without reading every CREATE TABLE.",
+    body: "Every table becomes a card and every foreign key a line, so anyone can follow the structure.",
     image: "/screenshots/product/diagram-dark.webp",
     alt: "Dark diagram of a shop database with customers, orders, order items, products and payments connected by relationship lines, and a sidebar listing the tables",
     span: "lg:col-span-1",
@@ -41,7 +41,7 @@ const USE_CASES: UseCase[] = [
     index: "03",
     label: "Edit by drawing or by typing",
     title: "Change the model the way you prefer",
-    body: "Add tables and columns on the canvas, or type in the editor beside it. Both stay in sync, and the result is a plain text file you can keep in Git.",
+    body: "Draw on the canvas or type in the editor beside it. Both stay in sync, in a plain text file you keep in Git.",
     image: "/screenshots/product/split-editor-light.webp",
     alt: "Light theme split view with the DBML text editor on the left and the matching diagram on the right",
     span: "lg:col-span-2",
@@ -50,7 +50,7 @@ const USE_CASES: UseCase[] = [
     index: "04",
     label: "Hand it off",
     title: "Export SQL, images and documentation",
-    body: "Generate the SQL for any of the 5 databases, a Mermaid diagram, HTML or Markdown docs, or a PNG or SVG picture for your wiki and slides.",
+    body: "Get SQL for 5 databases, a Mermaid diagram, HTML or Markdown docs, or a PNG or SVG picture.",
     image: "/screenshots/product/export-code.webp",
     alt: "Export code menu listing PostgreSQL, MySQL, SQLite, SQL Server and Oracle SQL, Mermaid, and HTML or Markdown documentation",
     span: "lg:col-span-1",
@@ -59,10 +59,22 @@ const USE_CASES: UseCase[] = [
     index: "05",
     label: "Work on it together",
     title: "Invite your team to a live session",
-    body: "Open a shared room and edit the same diagram at the same time. The connection is end-to-end encrypted, and you can choose a direct link with no server in between.",
+    body: "Edit the same diagram together in a live, end-to-end encrypted room.",
     image: "/screenshots/product/live-room.webp",
     alt: "Live Mode panel with options for local network, encrypted relay or direct peer-to-peer room, next to the diagram",
     span: "lg:col-span-1",
+  },
+];
+
+/** Features without a capture yet, one line each. */
+const MORE = [
+  {
+    title: "Keep the model and the database in line",
+    body: "Compare your model with a live database and get the SQL migration to apply.",
+  },
+  {
+    title: "Work with your AI agent",
+    body: "Use Claude Code, Gemini CLI or Codex inside the app, with your schema as context.",
   },
 ];
 
@@ -77,10 +89,6 @@ export function WhatYouCanDo() {
           What you can{" "}
           <strong className="font-bold text-foreground">do with it</strong>
         </h2>
-        <p className="mt-3 text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
-          From a SQL script nobody wants to read to a diagram the whole team
-          understands, and back to SQL when it's time to ship.
-        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-border">
@@ -112,9 +120,14 @@ export function WhatYouCanDo() {
         ))}
       </div>
 
-      <div className="px-6 py-3 border-t border-border bg-muted/30 text-xs text-muted-foreground">
-        Real captures from the public demo (v0.9.2) with a sample shop schema.
-      </div>
+      <ul className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border border-t border-border">
+        {MORE.map((item) => (
+          <li key={item.title} className="bg-background px-6 sm:px-8 py-5">
+            <p className="text-sm font-semibold text-foreground">{item.title}</p>
+            <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{item.body}</p>
+          </li>
+        ))}
+      </ul>
 
       <CaptureLightbox image={preview} onClose={close} />
     </section>
