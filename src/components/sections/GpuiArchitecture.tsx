@@ -89,7 +89,7 @@ export function GpuiArchitecture() {
               copyLabel="Copy: install via curl"
             />
             <p className="text-xs text-muted-foreground">
-              Works on macOS, Linux and Windows (macOS is curl-only). Or grab the .exe, .deb, or .rpm from Releases. From source:
+              Works on Linux and macOS. Or grab the .exe, .dmg/.pkg (Apple Silicon), .deb, or .rpm from Releases. From source:
             </p>
             <CommandBlock
               command="cargo run -p app --release -- path/to/schema.dbml"
