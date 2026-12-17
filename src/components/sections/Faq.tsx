@@ -3,31 +3,36 @@ import { Button } from "@/components/ui/button";
 import { DownloadCTA } from "@/components/ui/DownloadCTA";
 import { ROUTE_DOCS } from "@/docs/constants";
 import { SANDBOX_URL } from "@/lib/links";
+import { CommandBlock } from "@/components/ui/CommandBlock";
 
 const FAQ = [
   {
-    q: "Is it really free?",
-    a: "Yes. DB Modeling is open source under the Apache 2.0 licence. There is no paid plan and no account to create.",
-  },
-  {
-    q: "Does my schema leave my computer?",
-    a: "No. The desktop app and the VS Code extension work locally and send no telemetry. In the online demo, everything stays in your browser. Live sessions are end-to-end encrypted, and you can choose a direct connection with no server in between.",
-  },
-  {
-    q: "Which databases does it support?",
-    a: "PostgreSQL, MySQL, SQLite, SQL Server and Oracle, both for importing SQL and for exporting it. You can also connect to a running database in read-only mode to bring its structure in.",
-  },
-  {
     q: "Do I need to learn DBML first?",
-    a: "No. You can import a SQL script or draw tables on the canvas, and DB Modeling writes the DBML for you. If you already use dbdiagram.io, your files open as they are.",
-  },
-  {
-    q: "Which platforms does it run on?",
-    a: "Windows, macOS on Apple Silicon and Linux as a desktop app, VS Code as an extension, and in the browser through the web version that comes with the CLI or the Docker image.",
+    a: "No. Import a SQL script or draw tables on the canvas, and DB Modeling writes the DBML for you. Files from dbdiagram.io open as they are.",
   },
   {
     q: "Does the online demo save my work?",
-    a: "No. The demo keeps everything in your browser and nothing on the server, so use Export DBML to keep a copy. It runs on a free plan and can take about 30 seconds to wake up.",
+    a: "No. The demo keeps everything in your browser, so use Export DBML to keep a copy.",
+  },
+  {
+    q: "Is a live session private?",
+    a: "Yes. Live sessions are end-to-end encrypted, and you can pick a direct connection with no server in between.",
+  },
+];
+
+/** Install commands, also reached from the "Install" menu. */
+const INSTALL = [
+  {
+    label: "Desktop app, Linux and macOS",
+    command: "curl -fsSL https://github.com/dbmodeling/dbml/releases/latest/download/db-modeling-install.sh | bash",
+  },
+  {
+    label: "VS Code extension",
+    command: "code --install-extension dbmodeling.dbmodeling-vscode",
+  },
+  {
+    label: "Browser version with Docker",
+    command: 'docker run -p 3000:3000 -v "$(pwd):/workspace" ghcr.io/dbmodeling/dbml',
   },
 ];
 
@@ -55,7 +60,7 @@ export function Faq() {
         </div>
       </div>
 
-      <div className="border-t border-border px-6 py-12 sm:py-16 text-center space-y-5">
+      <div id="install" className="border-t border-border px-6 py-12 sm:py-16 text-center space-y-5">
         <h2 className="text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.12] font-light text-muted-foreground">
           Try it on <strong className="font-bold text-foreground">your own schema</strong>
         </h2>
@@ -71,6 +76,26 @@ export function Faq() {
             <Link to={ROUTE_DOCS}>Read the docs</Link>
           </Button>
         </div>
+        <ul className="max-w-2xl mx-auto pt-4 space-y-3 text-left">
+          {INSTALL.map((item) => (
+            <li key={item.label} className="space-y-1.5">
+              <p className="text-xs text-muted-foreground">{item.label}</p>
+              <CommandBlock command={item.command} copyLabel={`Copy: ${item.label}`} />
+            </li>
+          ))}
+        </ul>
+        <p className="text-xs text-muted-foreground">
+          Every installer (.exe, .dmg, .deb, .rpm) is in the menu next to Install. Want to contribute?{" "}
+          <a
+            href="https://github.com/dbmodeling/dbml"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground underline underline-offset-4 hover:text-signal transition-colors"
+          >
+            The code is on GitHub
+          </a>
+          .
+        </p>
       </div>
     </section>
   );
