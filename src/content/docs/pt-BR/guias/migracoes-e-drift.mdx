@@ -12,6 +12,23 @@ Você gera scripts SQL `ALTER` para levar um banco de uma versão do esquema par
 O DB Modeling **gera** o script de migração e **lê** o catálogo do banco em modo somente leitura. Ele nunca executa migrações nem escreve no seu banco de dados.
 </Aviso>
 
+## Para que serve, em poucas palavras
+
+Você mudou o modelo (acrescentou uma coluna, criou uma tabela, trocou um tipo) e agora precisa levar essa mudança para o banco de verdade. A migração é o script SQL que faz isso. O **up** aplica a mudança, e o **down** desfaz, para o caso de precisar voltar atrás. O **drift** é a pergunta contrária: o banco que está rodando ainda bate com o modelo, ou alguém mudou algo direto nele?
+
+Um exemplo do começo ao fim:
+
+1. Guarde a versão atual do modelo como `antes.dbml`, com uma tabela `users` que tem as colunas `id` (a chave) e `name`.
+2. Faça a mudança e salve como `depois.dbml`, acrescentando `email varchar [unique]` em `users`.
+3. Gere o script de ida: `dbml diff antes.dbml depois.dbml --format sql --dialect postgres > up.sql`. Ele traz a alteração que acrescenta a coluna `email` e a restrição de valor único.
+4. Gere o de volta com o mesmo comando e `--down`, salvando em `down.sql`. Ele remove o que o `up.sql` criou.
+5. Leia os dois arquivos antes de rodar no banco (veja a seção Revisão antes de executar, mais abaixo).
+6. Para checar drift, rode `dbml diff schema.dbml --against postgres://app@localhost/loja`, com a senha em `DBML_PASSWORD`. Sem diferenças, o comando termina com código `0`. Com diferenças, termina com `1` e lista o que não bate.
+
+**O que esperar:** o diff compara estrutura, não dados. Ele não sabe se você renomeou uma coluna ou apagou uma e criou outra, então confira esses casos à mão (veja a seção Renomeações, mais abaixo).
+
+A demo pública não faz migração nem compara com o git, porque roda sem projeto e sem banco: o botão **Compare with git HEAD** mostra **Could not get the git HEAD version.** Use o app Desktop, a extensão do VS Code ou a CLI.
+
 ## Na interface
 
 | Ação | Desktop | Web (`dbml run`) | VS Code |

@@ -5,6 +5,7 @@ import { Atalho } from "./Atalho";
 import { Aviso } from "./Aviso";
 import { Captura } from "./Captura";
 import { MdxPre } from "./CodeBlock";
+import { Demo } from "./Demo";
 import { DocLink } from "./DocLink";
 import { ExemploDbml } from "./ExemploDbml";
 import { makeHeading } from "./Heading";
@@ -26,6 +27,7 @@ export const mdxComponents: MDXComponents = {
   Abas,
   Aba,
   Captura,
+  Demo,
   RefAcoes,
   RefCli,
   RefVscode,

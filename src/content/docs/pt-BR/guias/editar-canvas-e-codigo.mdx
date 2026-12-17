@@ -10,6 +10,26 @@ Você edita o mesmo esquema de dois jeitos: arrastando e clicando no diagrama, o
 
 <ExemploDbml arquivo="loja" abas={["codigo", "diagrama"]} />
 
+## Veja funcionando
+
+<Demo nome="editar" alt="Na demo, uma tabela é criada com T, renomeada para customers, ganha created_at e updated_at, e depois o texto DBML ganha uma coluna email e uma tabela orders ligada a customers." legenda="Gravado na demo pública, versão 0.9.2. Cada quadro é um passo da lista abaixo." />
+
+**Para que serve:** desenhar o banco sem decorar a sintaxe e, mesmo assim, terminar com um arquivo de texto que vai para o git e passa por code review como qualquer código.
+
+Dá para repetir tudo na [demo](https://dbml-sandbox.onrender.com/), sem instalar nada. Leva uns dois minutos. Os nomes de botão abaixo são os que aparecem na demo, que estava em inglês na gravação.
+
+1. Abra a demo. O canvas aparece vazio, com a mensagem **No tables yet**.
+2. Aperte **T** (**New table**). Surge a tabela `new_table` com uma coluna `id`, e o inspector abre à direita.
+3. Aperte **F2**, digite `customers` e confirme com Enter. O nome muda no cartão e no texto ao mesmo tempo.
+4. No inspector, embaixo da lista de colunas, clique em **Timestamps**. Entram `created_at` e `updated_at`, já com `not null` e `default: now()`.
+5. Aperte **Ctrl+2** para a visão dividida. À esquerda aparece o DBML que o canvas escreveu por você.
+6. No texto, acrescente uma linha como `email varchar [unique]` dentro de `customers`. A coluna aparece no cartão enquanto você digita.
+7. Escreva uma segunda tabela com `customer_id int [not null, ref: > customers.id]`. O diagrama desenha a linha N:1 e a barra de status passa a mostrar **2 tables · 1 relationship**.
+
+**O que esperar:** os dois lados mostram sempre o mesmo esquema. Uma mudança no canvas vira uma alteração pequena no texto, sem reescrever o resto do arquivo. Na demo, tudo fica só no navegador: use **Export DBML** para guardar o arquivo.
+
+**Se algo não acompanhar:** olhe o contador de problemas no canto esquerdo da barra de status. Um erro de digitação no DBML aparece ali, com a linha. Corrija a linha e o diagrama volta a seguir o texto.
+
 ## Como funciona
 
 - O arquivo `.dbml` é a fonte da verdade. O canvas não guarda um modelo próprio.

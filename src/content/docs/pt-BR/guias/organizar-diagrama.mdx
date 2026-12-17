@@ -12,6 +12,24 @@ Um diagrama legível tem domínios claros (grupos), cores com significado, notas
 
 <Captura cena="organizar-grupos" alt="Diagrama da biblioteca com as tabelas autores, livros e exemplares em roxo (grupo acervo) e leitores e emprestimos em laranja (grupo circulacao)." />
 
+## Veja funcionando
+
+<Demo nome="organizar" alt="Na demo, cinco tabelas espalhadas ficam em grade depois do Auto-layout; ao selecionar orders, as relações dela ficam em laranja; o modo Foco apaga a tabela que não tem ligação com orders; o nível Keys deixa só as colunas de chave." legenda="Gravado na demo pública, versão 0.9.2, com o esquema de loja do guia de importação." />
+
+**Para que serve:** quando o esquema cresce, achar uma tabela e entender com quem ela se liga fica difícil. Estas ferramentas não mudam o banco, só a forma de ver o diagrama.
+
+Passo a passo na [demo](https://dbml-sandbox.onrender.com/), com algumas tabelas já no canvas (importe as do guia [Importar SQL DDL](../guias/importar-sql) se quiser o mesmo ponto de partida):
+
+1. Clique em **Auto-layout** na barra de ferramentas do canvas, ou aperte **Ctrl+L**. As tabelas se arrumam em colunas, seguindo o sentido das relações.
+2. Clique no título de uma tabela, por exemplo `orders`. As linhas dela ficam destacadas e o inspector abre com as relações listadas.
+3. Ainda com ela selecionada, aperte **F** (modo **Foco**). Só ficam nítidas a tabela e as vizinhas diretas, e no topo aparece **Focus Mode · 1-hop**. Aperte **Esc** para sair.
+4. Embaixo, à direita, troque o nível de detalhe dos cartões: **All** mostra todas as colunas, **Keys** só chaves e colunas únicas, **Header** só o nome da tabela.
+5. Para dar cor ou agrupar, selecione as tabelas e use o inspector (**Color**) ou **Ctrl+G** (**Group selection**).
+
+**O que esperar:** posição, zoom e nível de detalhe ficam no arquivo de layout ao lado do `.dbml`. Grupos, cores e notas ficam no próprio DBML, então quem abrir o arquivo em outra ferramenta vê os mesmos grupos.
+
+**Se o Auto-layout bagunçar algo que você tinha arrumado à mão:** desfaça com **Ctrl+Z**.
+
 ## O que fica onde
 
 - Grupos, cores e notas ficam no DBML (`TableGroup`, `headercolor` e `note`). Quem abrir o arquivo em outra ferramenta vê os mesmos dados.

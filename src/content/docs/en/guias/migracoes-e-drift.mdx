@@ -12,6 +12,23 @@ Generate SQL `ALTER` scripts to move a database from one schema version to anoth
 DB Modeling **generates** migration scripts and **reads** the database catalog in read-only mode. It never runs migrations or writes to your database.
 </Aviso>
 
+## What it is for, in a few words
+
+You changed the model (added a column, created a table, changed a type) and now need to take that change to the real database. A migration is the SQL script that does it. **Up** applies the change, and **down** reverts it, in case you need to go back. **Drift** asks the opposite question: does the running database still match the model, or did someone change it directly?
+
+An example from start to finish:
+
+1. Keep the current model as `antes.dbml`, with a `users` table that has the columns `id` (the key) and `name`.
+2. Make the change and save it as `depois.dbml`, adding `email varchar [unique]` to `users`.
+3. Generate the forward script: `dbml diff antes.dbml depois.dbml --format sql --dialect postgres > up.sql`. It holds the change that adds the `email` column and its unique constraint.
+4. Generate the way back with the same command plus `--down`, saved as `down.sql`. It removes what `up.sql` created.
+5. Read both files before running them on the database (see the review section below).
+6. To check for drift, run `dbml diff schema.dbml --against postgres://app@localhost/loja`, with the password in `DBML_PASSWORD`. With no differences, the command exits with code `0`. With differences, it exits with `1` and lists what doesn't match.
+
+**What to expect:** the diff compares structure, not data. It can't tell whether you renamed a column or dropped one and created another, so check those cases by hand (see the section on renames below).
+
+The public demo does no migrations and can't compare with git, because it runs with no project and no database: the **Compare with git HEAD** button shows **Could not get the git HEAD version.** Use the Desktop app, the VS Code extension or the CLI.
+
 ## In the interface
 
 | Action | Desktop | Web (`dbml run`) | VS Code |
