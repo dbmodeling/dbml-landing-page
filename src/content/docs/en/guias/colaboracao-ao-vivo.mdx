@@ -10,6 +10,30 @@ Open a **Live Room** directly from Desktop, the browser (`dbml run`), or VS Code
 
 In every mode, the person who starts the room is the **Host**: only the Host writes the `.dbml` file and sidecar to disk. All room traffic is end-to-end encrypted with **AES-256-GCM**, and the key travels only in the URL fragment (`#k=`), which browsers never send to any server.
 
+## See it working
+
+<Demo nome="ao-vivo" alt="In the demo, the Live Mode panel shows the name field and the four room types; after Start room in a direct P2P room, the panel shows Active room, the invite link and a QR code (blurred in the recording)." legenda="Recorded on the public demo, version 0.9.2. The test room's link and QR are blurred." />
+
+**What it is for:** editing the same diagram with someone else at the same time, seeing what they change, without sending files back and forth. The content is end-to-end encrypted.
+
+Step by step on the [demo](https://dbml-sandbox.onrender.com/):
+
+1. Click **Live Mode (E2EE)**, the antenna icon at the end of the canvas toolbar.
+2. In **Your name**, type how you want others to see you.
+3. Pick the room type:
+   - **Local network:** everyone on the same network (same Wi-Fi or VPN). The simplest choice inside an office.
+   - **E2EE Relay:** goes through a relay server that passes the data along without being able to read it. Works across different networks.
+   - **P2P room (with signaling relay):** the connection is direct between you, and the server only introduces you to each other.
+   - **Direct P2P room (no server):** no server at all. You swap codes by hand, and the panel warns that participants can see your IP.
+4. Click **Start room**. The panel now shows **Active room** and **host**, and the room indicator appears at the top of the canvas.
+5. Send the invite to the other person: use **Copy invite**, or let them scan the QR code.
+6. In a direct P2P room, the other person sends back a code that starts with `dbml-answer:`. Paste it into **Paste answer code** and click **Accept answer**.
+7. To finish, click **End room**.
+
+**What to expect:** every edit shows up for everyone right away. A direct P2P invite is valid for 10 minutes.
+
+**If the other person can't get in:** check that the invite hasn't expired and that you picked a room type that works between your networks. If you are not on the same network, **Local network** can't reach the other person: use one of the other three.
+
 ## Choosing a mode
 
 | Mode | When to use | Requirement | Who sees your IP |

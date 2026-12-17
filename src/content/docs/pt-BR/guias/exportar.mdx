@@ -10,6 +10,24 @@ Você sai do DB Modeling com o que precisa: DDL pronto para o seu banco, uma ima
 
 <ExemploDbml arquivo="loja" abas={["codigo", "sql", "mermaid"]} dialeto="postgres" altura={420} />
 
+## Veja funcionando
+
+<Demo nome="exportar" alt="Na demo, o menu Export code lista PostgreSQL, MySQL, SQLite, SQL Server, Oracle, Mermaid e documentação HTML e Markdown; depois o menu Export image mostra PNG, JPEG e SVG." legenda="Gravado na demo pública, versão 0.9.2." />
+
+**Para que serve:** levar o esquema para onde ele vai ser usado: o SQL para criar o banco, uma imagem para a apresentação ou o wiki, um Mermaid para o README, uma documentação para o time.
+
+Passo a passo na [demo](https://dbml-sandbox.onrender.com/):
+
+1. Na barra da esquerda, clique em **Export code** (ícone de banco com raio). Abre um menu com **PostgreSQL**, **MySQL**, **SQLite**, **SQL Server** e **Oracle** (todos `.sql`), **Mermaid erDiagram** (`.mmd`) e **Documentation** em HTML ou Markdown.
+2. Se o esquema tem dados de exemplo (`Records`), marque **Include sample data (Records)** antes de escolher. O SQL sai com os `INSERT` junto.
+3. Clique no formato. O arquivo é baixado na hora, sem janela no meio.
+4. Para uma imagem, clique em **Export image**, logo abaixo. Escolha **PNG** (resolução 2×), **JPEG** (fundo sólido) ou **Vector SVG** (escala sem perder qualidade e dá para editar).
+5. Para guardar o próprio esquema, use **Export DBML**. Na demo, esse é o único jeito de não perder o trabalho.
+
+**O que esperar:** a imagem sai como o diagrama está na tela, com o nível de detalhe e as cores que você escolheu. O SQL sai no dialeto escolhido, com tabelas, chaves, índices e relações.
+
+**Se a exportação de SQL falhar:** veja o contador de problemas na barra de status. Com erro no DBML, o SQL não é gerado.
+
 ## O que dá para exportar
 
 | Formato | Arquivo | Desktop | Web | VS Code | CLI |

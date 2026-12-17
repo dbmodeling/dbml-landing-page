@@ -26,6 +26,25 @@ Ref: pedidos.cliente_id > clientes.id
 
 <Captura cena="importar-sql-previa" alt="Janela Importar SQL DDL com um dump PostgreSQL colado à esquerda e a prévia em DBML à direita." />
 
+## Veja funcionando
+
+<Demo nome="importar" alt="Na demo, a janela Import SQL DDL abre vazia, recebe o SQL de cinco tabelas com a prévia em DBML ao lado, e depois de Insert e Auto-layout o diagrama mostra as cinco tabelas ligadas." legenda="Gravado na demo pública, versão 0.9.2, com um esquema de loja em PostgreSQL." />
+
+**Para que serve:** trazer para o diagrama um banco que já existe, a partir do SQL que você já tem (um `pg_dump --schema-only`, um script de migração, um arquivo `.sql` do projeto), sem redigitar nenhuma tabela.
+
+Passo a passo na [demo](https://dbml-sandbox.onrender.com/):
+
+1. Clique em **Import SQL DDL**, na barra da esquerda ou na tela vazia. Abre uma janela com o SQL à esquerda e a prévia em DBML à direita.
+2. Escolha o dialeto nas abas do topo: **PostgreSQL**, **MySQL**, **SQLite**, **SQL Server** ou **Oracle**. Ele precisa ser o mesmo do arquivo.
+3. Cole os `CREATE TABLE` na área **SQL**, ou clique em **Choose .sql file…**. Também dá para arrastar o arquivo para dentro da área.
+4. Confira a prévia. Ela se atualiza enquanto você cola, e embaixo aparece a contagem do que foi entendido, por exemplo **5 tables · 4 relationships detected**.
+5. Clique em **Insert** para somar as tabelas ao que já está no diagrama, ou em **Replace** para trocar o esquema inteiro pelo importado.
+6. As tabelas entram no canvas com as chaves estrangeiras viradas linhas. Clique em **Auto-layout** (**Ctrl+L**) para organizar.
+
+**O que esperar:** `PRIMARY KEY` vira `[pk]`, `NOT NULL` vira `[not null]`, `REFERENCES` vira uma relação, e tipos como `BIGSERIAL` viram `bigint [increment]`. O SQL original não é guardado: daqui em diante o arquivo `.dbml` é o esquema.
+
+**Se a contagem vier menor que o esperado:** confira se a aba do dialeto bate com o arquivo. Comandos que não criam estrutura, como `INSERT` ou `GRANT`, não entram na prévia, e não precisam entrar.
+
 ## Suporte por dialeto
 
 | Dialeto | Como obter o DDL | Importar DDL | Exportar DDL | Conexão direta |
