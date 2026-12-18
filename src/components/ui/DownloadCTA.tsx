@@ -13,6 +13,9 @@ import {
 const VSCODE_MARKETPLACE_URL =
   "https://marketplace.visualstudio.com/items?itemName=dbmodeling.dbmodeling-vscode";
 
+// Store copy updates through the store and ships without the `dbml` CLI (MSIX carries only the app).
+const MICROSOFT_STORE_URL = "https://apps.microsoft.com/detail/9p65qrpt34f2";
+
 export function DownloadCTA() {
   const { currentOS, allOS } = useOperatingSystem();
   const { version } = useLatestRelease();
@@ -61,7 +64,7 @@ export function DownloadCTA() {
                 className="flex items-center justify-between px-2.5 py-2 rounded-sm hover:bg-secondary text-foreground transition-colors"
               >
                 <div className="flex flex-col">
-                  <span className="font-sans font-medium text-xs">{os.name}</span>
+                  <span className="font-sans font-medium text-xs">{os.id === "windows" ? "Windows installer" : os.name}</span>
                   <span className="text-[10px] text-muted-foreground">{os.distro}</span>
                 </div>
                 <span className="text-[11px] font-mono text-signal font-medium">
@@ -70,6 +73,25 @@ export function DownloadCTA() {
               </a>
             </DropdownMenuItem>
           ))}
+          <DropdownMenuItem asChild className="cursor-pointer">
+            <a
+              href={MICROSOFT_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between px-2.5 py-2 rounded-sm hover:bg-secondary text-foreground transition-colors"
+            >
+              <div className="flex flex-col">
+                <span className="font-sans font-medium text-xs">Microsoft Store</span>
+                <span className="text-[10px] text-muted-foreground">
+                  Windows · store updates · no dbml CLI
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono text-signal font-medium">
+                <span>Store</span>
+                <ExternalLink className="w-3 h-3" />
+              </span>
+            </a>
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuLabel className="text-[10px] uppercase text-muted-foreground tracking-wider px-2.5 py-1.5">
             Install from the terminal

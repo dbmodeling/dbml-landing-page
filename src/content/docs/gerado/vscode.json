@@ -1,5 +1,5 @@
 {
-  "versao": "0.8.0",
+  "versao": "0.9.3",
   "comandos": [
     {
       "id": "dbmodeling.openWorkbench",
@@ -192,13 +192,93 @@
       "categoria": "DB Modeling"
     },
     {
+      "id": "dbmodeling.toggleGroupCollapse",
+      "titulo": "Grupo: recolher/expandir",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.collapseAllGroups",
+      "titulo": "Grupos: recolher todos",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.expandAllGroups",
+      "titulo": "Grupos: expandir todos",
+      "categoria": "DB Modeling"
+    },
+    {
       "id": "dbmodeling.filterSchema",
       "titulo": "Filtrar",
       "categoria": "DB Modeling"
     },
     {
-      "id": "dbmodeling.forgetConnection",
-      "titulo": "Esquecer conexão guardada",
+      "id": "dbmodeling.newConnection",
+      "titulo": "Nova conexão...",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.connectToSaved",
+      "titulo": "Conectar a…",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.saveCurrentConnection",
+      "titulo": "Salvar conexão atual",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.reimportFromOrigin",
+      "titulo": "Reimportar do banco",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.editConnection",
+      "titulo": "Editar conexão...",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.renameConnection",
+      "titulo": "Renomear conexão",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.moveConnectionToGroup",
+      "titulo": "Mover para grupo…",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.duplicateConnection",
+      "titulo": "Duplicar conexão",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.copyConnectionString",
+      "titulo": "Copiar string de conexão mascarada",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.deleteConnection",
+      "titulo": "Apagar conexão",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.newConnectionGroup",
+      "titulo": "Novo grupo...",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.renameConnectionGroup",
+      "titulo": "Renomear grupo",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.deleteConnectionGroup",
+      "titulo": "Apagar grupo",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.undoConnections",
+      "titulo": "Desfazer ação de conexões",
       "categoria": "DB Modeling"
     },
     {

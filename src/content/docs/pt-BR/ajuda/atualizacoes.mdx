@@ -11,6 +11,7 @@ Cada modalidade se atualiza de um jeito.
 | Modalidade | Como atualiza |
 |---|---|
 | App Desktop | Sozinho, pelo próprio app (detalhes abaixo). |
+| App Desktop da Microsoft Store | Pela própria Microsoft Store. O atualizador interno fica desligado nessa cópia. |
 | Extensão VS Code | Pelo Marketplace do VS Code, como qualquer extensão. |
 | CLI `dbml` | Desde a `v0.7.1`, vem embutida nos instaladores do App Desktop e se atualiza junto com ele (incluindo detecção de `.pkg` no macOS). Se instalada de forma avulsa, atualize com `install.sh` ou o instalador. |
 
@@ -46,6 +47,7 @@ O manifesto é assinado (minisign) e o app só confia nele se a assinatura bater
 - Atualiza a instalação **por usuário**. O instalador roda em silêncio e um programa auxiliar troca os arquivos ao reiniciar.
 - Instalação em `Program Files` (para todos os usuários), ou pasta sem permissão de escrita: o app não atualiza e mostra o motivo. Baixe o instalador novo. O app nunca pede privilégio de administrador.
 - Se o `dbml run` estiver aberto, a atualização falha de forma limpa e mantém a versão atual.
+- A cópia instalada pela [Microsoft Store](https://apps.microsoft.com/detail/9p65qrpt34f2) se atualiza pela loja. O atualizador interno fica desligado nela. Essa cópia não traz a CLI `dbml`.
 
 </Aba>
 <Aba titulo="macOS" so="macos">
@@ -79,7 +81,7 @@ bash install.sh --uninstall  # remove a instalação do usuário
 bash install.sh --uninstall --system
 ```
 
-No Linux, o padrão é **sem `sudo`**: instala o tarball em `~/.local/db-modeling.app`, cria o link `~/.local/bin/db-modeling`, o atalho `.desktop`, os ícones e o tipo MIME. É a instalação que o app atualiza sozinho. Com `--system`, o script instala o `.deb` ou o `.rpm` (e as dependências gráficas) com `sudo`.
+No Linux, o padrão é **sem `sudo`**: instala o tarball em `~/.local/db-modeling.app`, cria os links `~/.local/bin/db-modeling` e `~/.local/bin/dbml` (a CLI), o atalho `.desktop`, os ícones e o tipo MIME. É a instalação que o app atualiza sozinho. Com `--system`, o script instala o `.deb` ou o `.rpm` (e as dependências gráficas) com `sudo`.
 
 O script confere o SHA-256 do download contra o `SHA256SUMS.txt` da mesma release antes de instalar. Se divergir, aborta. Variáveis opcionais:
 

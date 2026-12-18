@@ -121,5 +121,5 @@ O primeiro comando remove `~/.local/db-modeling.app`, o symlink `~/.local/bin/db
 - **Bibliotecas ausentes.** O script lista o que falta. Instale pelo gerenciador de pacotes ou use `--system`.
 - **`~/.local/bin/db-modeling` já existe e não é symlink.** O script mantém o arquivo como está e avisa. Remova-o ou use o caminho completo do app.
 - **Só x86_64.** O tarball não existe para ARM.
-- **Sem a CLI `dbml`.** O script instala só o app Desktop, embora a mensagem final cite `dbml run`. Para o servidor Web, use a [imagem Docker](instalacao-docker).
+- **CLI `dbml`.** O tarball traz a CLI, e o script cria o link `~/.local/bin/dbml` (com `--system`, o `.deb` ou o `.rpm` a coloca em `/usr/bin/dbml`). Ela se atualiza junto com o app. Para um servidor do time, prefira a [imagem Docker](instalacao-docker).
 - Mais casos: [Problemas conhecidos](../ajuda/problemas-conhecidos).

@@ -19,8 +19,8 @@ export const OS_CONFIGS: Record<OSTarget, OSConfig> = {
     name: "Windows",
     distro: "Windows 10 / 11",
     ext: ".exe",
-    label: "Download for Windows (.exe)",
-    downloadUrl: `${RELEASES_BASE}/db-modeling-windows-x86_64.exe`,
+    label: "Download the Windows installer (.exe, includes the dbml CLI)",
+    downloadUrl: `${RELEASES_BASE}/db-modeling-windows-setup.exe`,
   },
   debian: {
     id: "debian",

@@ -81,6 +81,151 @@
   ],
   "releases": [
     {
+      "version": "0.9.3",
+      "date": "2026-12-17",
+      "highlights": [
+        {
+          "kind": "fixed",
+          "title": {
+            "pt": "Salas ao vivo hospedadas pela Web",
+            "en": "Live rooms hosted from the Web"
+          },
+          "detail": {
+            "pt": "Salas com relay próprio aceitam convidados (com segredo opcional), a sala P2P direta grava no arquivo e avisa o fim da sala, e no --share as edições do dono chegam aos convidados.",
+            "en": "Rooms with your own relay accept guests (with an optional secret), the direct P2P room writes to the file and announces when it ends, and with --share the owner's edits reach guests."
+          }
+        },
+        {
+          "kind": "fixed",
+          "title": {
+            "pt": "Import SQL mantém relações com tabelas existentes",
+            "en": "SQL import keeps relationships to existing tables"
+          },
+          "detail": {
+            "pt": "No modo Inserir, FKs para tabelas que já estão no diagrama viram relações, no Desktop, na Web, no VS Code e no dbml import --into.",
+            "en": "In Insert mode, foreign keys to tables already in the diagram become relationships, on Desktop, Web, VS Code and dbml import --into."
+          }
+        },
+        {
+          "kind": "fixed",
+          "title": {
+            "pt": "Nome da tabela nova pelo teclado e textos",
+            "en": "New table name by keyboard and copy fixes"
+          },
+          "detail": {
+            "pt": "No Desktop, o nome digitado logo após T entra na tabela nova; a demo oferece restaurar o rascunho ao recarregar; textos e nome do produto corrigidos.",
+            "en": "On Desktop, the name typed right after T goes to the new table; the demo offers to restore the draft on reload; copy and product name fixed."
+          }
+        }
+      ]
+    },
+    {
+      "version": "0.9.2",
+      "date": "2026-12-17",
+      "highlights": [
+        {
+          "kind": "added",
+          "title": {
+            "pt": "Formatador CST de DBML e seletor de destino de FK",
+            "en": "CST DBML formatter and FK target picker"
+          },
+          "detail": {
+            "pt": "Formate arquivos DBML preservando comentários, literais e quebras de linha originais, e marque colunas como FK inferindo a tabela de destino ou escolhendo no seletor.",
+            "en": "Format DBML files preserving comments, literals and original line endings, and toggle FK on columns with automatic target inference or a target picker."
+          }
+        },
+        {
+          "kind": "added",
+          "title": {
+            "pt": "Rascunho local, telas estreitas e posicionamento livre",
+            "en": "Local draft recovery, narrow screens and free-spot placement"
+          },
+          "detail": {
+            "pt": "Recuperação de rascunho no navegador (banner e paleta de comandos), modo estreito e gestos de toque na Web, minimapa automático a partir de 12 tabelas e novas tabelas posicionadas em áreas livres.",
+            "en": "Browser draft recovery (banner and command palette), narrow-screen and touch UX on Web, automatic minimap from 12 tables and new tables placed in free visible spots."
+          }
+        },
+        {
+          "kind": "fixed",
+          "title": {
+            "pt": "Ida e volta SQL, salas ao vivo, i18n em inglês e compatibilidade Linux",
+            "en": "SQL round-trip, live rooms, English i18n and Linux compatibility"
+          },
+          "detail": {
+            "pt": "Enums e notas preservados na ida e volta SQL, lint mais preciso por família de tipos, correções em salas ao vivo e WebSocket via WSS, cobertura completa de inglês e binários Linux compatíveis com glibc 2.35.",
+            "en": "Enums and notes preserved across SQL round-trips, family-based type lint, live-room and WSS fixes, complete English i18n coverage and Linux binaries compatible with glibc 2.35."
+          }
+        }
+      ]
+    },
+    {
+      "version": "0.9.1",
+      "date": "2026-12-16",
+      "highlights": [
+        {
+          "kind": "added",
+          "title": {
+            "pt": "Grupos de tabelas recolhíveis",
+            "en": "Collapsible table groups"
+          },
+          "detail": {
+            "pt": "Recolha um TableGroup em um único bloco (Shift+K ou menu de contexto) com contador de tabelas, relações mescladas, desfazer, sincronização em salas ao vivo e exportação de imagem fiel à tela.",
+            "en": "Collapse any TableGroup into a single block (Shift+K or context menu) with table count, merged relation lines, undo, live-room sync and WYSIWYG image export."
+          }
+        },
+        {
+          "kind": "added",
+          "title": {
+            "pt": "Níveis de detalhe nos cartões e guias de alinhamento",
+            "en": "Card detail levels and smart alignment guides"
+          },
+          "detail": {
+            "pt": "Alterne o nível de detalhe do diagrama ou por tabela (Completo, Só chaves, Recolhido) e alinhe cartões com guias magnéticas inteligentes (6 px, Alt para ignorar) e grade opcional de 16 px.",
+            "en": "Switch diagram-wide or per-table detail levels (Full, Keys only, Collapsed) and align cards with smart snapping guides (6 px, hold Alt to bypass) plus optional 16 px grid snap."
+          }
+        },
+        {
+          "kind": "fixed",
+          "title": {
+            "pt": "Sintaxe DBML, SQL, experiência inicial e auto-update",
+            "en": "DBML syntax, SQL, first-run experience and auto-update"
+          },
+          "detail": {
+            "pt": "Correções de sintaxe DBML, edição de FKs, importação/exportação SQL, modelo de exemplo mais rico apenas no primeiro uso, ajustes de i18n na Web e correções no auto-update do macOS e Windows.",
+            "en": "Fixes for DBML syntax, FK editing, SQL import/export, richer sample model opened only on first run, Web i18n polish, and macOS/Windows auto-update improvements."
+          }
+        }
+      ]
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-12-15",
+      "highlights": [
+        {
+          "kind": "added",
+          "title": {
+            "pt": "Conexões salvas com grupos e cofre do sistema",
+            "en": "Saved connections with groups and system keychain"
+          },
+          "detail": {
+            "pt": "Guarde, nomeie, agrupe e reutilize conexões de banco no painel Conexões e na paleta (Conectar a…), com senhas guardadas apenas no cofre do sistema (ou SecretStorage no VS Code), desfazer no painel, aviso de TLS fraco em hosts remotos e reimportar/comparar drift direto pela conexão de origem.",
+            "en": "Save, name, group and reuse database connections in the Connections panel and palette (Connect to…), with passwords stored exclusively in the OS keychain (or VS Code SecretStorage), panel undo, remote weak-TLS warnings and one-click reimport/drift comparison from the document's origin connection."
+          }
+        },
+        {
+          "kind": "added",
+          "title": {
+            "pt": "Barras configuráveis no Desktop e na Web",
+            "en": "Configurable bars on Desktop and Web"
+          },
+          "detail": {
+            "pt": "Encaixe a ilha de ferramentas em qualquer borda ou recolha-a, mova o rail para a esquerda ou direita espelhando o layout, e escolha quais botões ficam visíveis em Exibir → Aparência.",
+            "en": "Dock the tools island to any edge or collapse it, move the activity rail left or right mirroring the layout, and toggle individual rail buttons in View → Appearance."
+          }
+        }
+      ]
+    },
+    {
       "version": "0.8.0",
       "date": "2026-12-13",
       "highlights": [

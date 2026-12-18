@@ -79,7 +79,7 @@ Suas preferências ficam em `~/.config/db-modeling/settings.txt`. Seus arquivos 
 ## Problemas conhecidos
 
 - **Sem atualização automática.** Veja "Atualizar" acima.
-- **Sem a CLI `dbml`.** O `.rpm` entrega só o app Desktop. Para o servidor Web, use a [imagem Docker](instalacao-docker).
+- **CLI `dbml`.** O `.rpm` instala a CLI em `/usr/bin/dbml`, junto com o app, e ela se atualiza com ele. Rode `dbml run schema.dbml` para o servidor Web. Para um servidor do time, prefira a [imagem Docker](instalacao-docker).
 - **Só x86_64.** Não há pacote para ARM.
 - **Conexão Oracle.** Ainda não há. Para Oracle, [importe um arquivo SQL](../guias/importar-sql).
 - Mais casos: [Problemas conhecidos](../ajuda/problemas-conhecidos).

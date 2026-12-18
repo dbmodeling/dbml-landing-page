@@ -12,7 +12,8 @@ const REPO_NAME = "dbml";
 
 export function useLatestRelease(): ReleaseData {
   const [data, setData] = useState<ReleaseData>({
-    version: "v0.8.0",
+    // Reserva até a API do GitHub responder (ou se ela falhar): vem do product-guide.json no build
+    version: __PRODUCT_VERSION__,
     publishedAt: null,
     hasPublishedReleases: false,
     isLoading: true,

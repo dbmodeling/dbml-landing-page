@@ -11,6 +11,7 @@ Each modality updates in its own way.
 | Modality | How it updates |
 |---|---|
 | Desktop app | By itself, through the app (details below). |
+| Desktop app from the Microsoft Store | Through the Microsoft Store. The built-in updater is off in this copy. |
 | VS Code extension | Through the VS Code Marketplace, like any extension. |
 | `dbml` CLI | Since `v0.7.1`, ships bundled with Desktop installers and updates alongside the app (including `.pkg` detection on macOS). If installed standalone, update with `install.sh` or the installer. |
 
@@ -46,6 +47,7 @@ The manifest is signed (minisign) and the app trusts it only if the signature ma
 - Updates the **per-user** install. The installer runs silently and a helper program swaps the files on restart.
 - Install under `Program Files` (all users), or a folder without write permission: the app does not update and shows the reason. Download the new installer. The app never asks for administrator privileges.
 - If `dbml run` is open, the update fails cleanly and keeps the current version.
+- The copy installed from the [Microsoft Store](https://apps.microsoft.com/detail/9p65qrpt34f2) updates through the store. The built-in updater is off in it. This copy does not include the `dbml` CLI.
 
 </Aba>
 <Aba titulo="macOS" so="macos">
@@ -79,7 +81,7 @@ bash install.sh --uninstall  # removes the user install
 bash install.sh --uninstall --system
 ```
 
-On Linux, the default is **without `sudo`**: it installs the tarball in `~/.local/db-modeling.app`, creates the `~/.local/bin/db-modeling` link, the `.desktop` launcher, the icons and the MIME type. This is the install the app updates by itself. With `--system`, the script installs the `.deb` or `.rpm` (and the graphical dependencies) with `sudo`.
+On Linux, the default is **without `sudo`**: it installs the tarball in `~/.local/db-modeling.app`, creates the `~/.local/bin/db-modeling` and `~/.local/bin/dbml` (the CLI) links, the `.desktop` launcher, the icons and the MIME type. This is the install the app updates by itself. With `--system`, the script installs the `.deb` or `.rpm` (and the graphical dependencies) with `sudo`.
 
 The script checks the download's SHA-256 against the same release's `SHA256SUMS.txt` before installing. If it differs, it aborts. Optional variables:
 
