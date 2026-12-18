@@ -1,6 +1,6 @@
 {
   "binario": "dbml",
-  "versao": "0.8.0",
+  "versao": "0.9.3",
   "ajuda": "DB Modeling CLI - Interactive database schema viewer and editor",
   "posicionais": [
     {
@@ -139,6 +139,17 @@
       "env": null,
       "aliases": [],
       "ajuda": "Optional stateless relay base URL (e.g. `https://relay.example.com`)",
+      "obrigatorio": false,
+      "valores": []
+    },
+    {
+      "nome": "--relay-secret",
+      "curto": null,
+      "valor": "SECRET",
+      "padrao": null,
+      "env": "DBML_RELAY_SECRET",
+      "aliases": [],
+      "ajuda": "Optional Bearer secret of the external relay (the one `dbml relay --secret` was started with)",
       "obrigatorio": false,
       "valores": []
     },
@@ -546,6 +557,17 @@
           "valores": []
         },
         {
+          "nome": "--into",
+          "curto": null,
+          "valor": "BASE_DBML",
+          "padrao": null,
+          "env": null,
+          "aliases": [],
+          "ajuda": "With FILE: a base .dbml document. Foreign keys may point at its tables, which are not repeated in the output (same as importing in Insert mode)",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
           "nome": "--output",
           "curto": "-o",
           "valor": "OUTPUT",
@@ -780,6 +802,17 @@
           "valores": []
         },
         {
+          "nome": "--relay-secret",
+          "curto": null,
+          "valor": "SECRET",
+          "padrao": null,
+          "env": "DBML_RELAY_SECRET",
+          "aliases": [],
+          "ajuda": "Optional Bearer secret of the external relay (the one `dbml relay --secret` was started with)",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
           "nome": "--p2p",
           "curto": null,
           "valor": null,
@@ -934,6 +967,17 @@
           "env": null,
           "aliases": [],
           "ajuda": "Optional stateless relay base URL (e.g. `https://relay.example.com`)",
+          "obrigatorio": false,
+          "valores": []
+        },
+        {
+          "nome": "--relay-secret",
+          "curto": null,
+          "valor": "SECRET",
+          "padrao": null,
+          "env": "DBML_RELAY_SECRET",
+          "aliases": [],
+          "ajuda": "Optional Bearer secret of the external relay (the one `dbml relay --secret` was started with)",
           "obrigatorio": false,
           "valores": []
         },

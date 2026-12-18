@@ -1,3 +1,4 @@
+import { readFileSync } from "fs";
 import path from "path";
 import mdx from "@mdx-js/rollup";
 import react from "@vitejs/plugin-react";
@@ -26,7 +27,32 @@ function parseFrontmatter(source: string): Record<string, unknown> {
   }
 }
 
+const PRODUCT_GUIDE = path.resolve(__dirname, "src/content/docs/product-guide.json");
+
+/**
+ * Versão mais nova do produto no `product-guide.json` (sincronizado pelo `sync-docs` a partir de uma tag).
+ * É só o valor de reserva do `useLatestRelease`: a versão real vem da API do GitHub no navegador.
+ */
+function latestProductVersion(): string {
+  const guide = JSON.parse(readFileSync(PRODUCT_GUIDE, "utf8")) as { releases: { version: string }[] };
+  const parts = (v: string) => v.split(".").map(Number);
+  const newest = guide.releases
+    .map((release) => release.version)
+    .sort((a, b) => {
+      const [x, y] = [parts(a), parts(b)];
+      for (let i = 0; i < Math.max(x.length, y.length); i++) {
+        if ((x[i] ?? 0) !== (y[i] ?? 0)) return (y[i] ?? 0) - (x[i] ?? 0);
+      }
+      return 0;
+    })[0];
+  if (!newest) throw new Error(`${PRODUCT_GUIDE} não tem nenhuma release`);
+  return `v${newest}`;
+}
+
 export default defineConfig({
+  define: {
+    __PRODUCT_VERSION__: JSON.stringify(latestProductVersion()),
+  },
   plugins: [
     {
       // MDX precisa rodar antes do plugin do React para virar JSX
