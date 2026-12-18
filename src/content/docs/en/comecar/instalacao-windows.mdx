@@ -1,6 +1,6 @@
 ---
 titulo: Install on Windows
-descricao: Install the Desktop app and the dbml CLI on Windows 10 or 11 with the official installer.
+descricao: Install the Desktop app and the dbml CLI on Windows 10 or 11 with the official installer or from the Microsoft Store.
 secao: comecar
 ordem: 30
 modalidades: [desktop, web]
@@ -21,6 +21,15 @@ modalidades: [desktop, web]
    - associate `.dbml` files with DB Modeling;
    - **add the `dbml` CLI to PATH**, so you can run `dbml run schema.dbml` in a terminal.
 5. Finish and open DB Modeling.
+
+## Install from the Microsoft Store
+
+DB Modeling is also on the [Microsoft Store](https://apps.microsoft.com/detail/9p65qrpt34f2). Open the page and choose **Get** (or **Install**).
+
+What is different in this copy:
+
+- **It updates through the store.** The app's built-in updater is off.
+- **It does not include the `dbml` CLI.** The Store package contains only the Desktop app. To run `dbml run` in a terminal or connect the VS Code extension to a database, use the `.exe` installer above.
 
 ## Check the SHA-256
 
@@ -53,6 +62,7 @@ If you did not tick the PATH task, the `dbml` command does not exist in the term
 
 - **From the app (per-user install).** The app checks at startup and every hour. When it has downloaded a new version, it shows **Restart to update**. Restarting finishes the swap. To check right away, use **Check for updates** in the command palette (<Atalho acao="OpenPalette" />).
 - **Manual.** Download the new installer and run it over the old one. The installer keeps the tasks you picked before (PATH, `.dbml` association, shortcuts).
+- **Microsoft Store.** The store updates the app. The built-in updater is off in this copy.
 - **All-users install.** Prefer the manual path. Automatic update is designed for the per-user install and never asks for administrator elevation.
 
 See also [Updates](../ajuda/atualizacoes).

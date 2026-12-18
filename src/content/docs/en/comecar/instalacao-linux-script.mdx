@@ -121,5 +121,5 @@ The first command removes `~/.local/db-modeling.app`, the `~/.local/bin/db-model
 - **Missing libraries.** The script lists what is missing. Install them with your package manager or use `--system`.
 - **`~/.local/bin/db-modeling` already exists and is not a symlink.** The script leaves the file alone and warns you. Remove it or use the app's full path.
 - **x86_64 only.** There is no tarball for ARM.
-- **No `dbml` CLI.** The script installs only the Desktop app, even though its closing message mentions `dbml run`. For the web server, use the [Docker image](instalacao-docker).
+- **`dbml` CLI.** The tarball includes the CLI, and the script creates the `~/.local/bin/dbml` link (with `--system`, the `.deb` or `.rpm` puts it in `/usr/bin/dbml`). It updates along with the app. For a team server, prefer the [Docker image](instalacao-docker).
 - More cases: [Known issues](../ajuda/problemas-conhecidos).

@@ -11,7 +11,7 @@ Todos os instaladores ficam nas [Releases do GitHub](https://github.com/dbmodeli
 <Abas detectarSo>
 <Aba titulo="Windows" so="windows">
 
-Baixe `db-modeling-windows-setup.exe` e execute. Guia completo: [Instalação no Windows](instalacao-windows).
+Baixe `db-modeling-windows-setup.exe` e execute, ou instale pela [Microsoft Store](https://apps.microsoft.com/detail/9p65qrpt34f2). A cópia da Store não traz a CLI `dbml`. Guia completo: [Instalação no Windows](instalacao-windows).
 
 </Aba>
 <Aba titulo="macOS" so="macos">
@@ -41,7 +41,8 @@ Outras opções:
 
 | Quero usar | Canal | Guia |
 |---|---|---|
-| App Desktop no Windows | Instalador `.exe` | [Windows](instalacao-windows) |
+| App Desktop no Windows, com a CLI `dbml` | Instalador `.exe` | [Windows](instalacao-windows) |
+| App Desktop no Windows, atualizado pela loja | Microsoft Store (sem a CLI `dbml`) | [Windows](instalacao-windows#instalar-pela-microsoft-store) |
 | App Desktop no macOS | `.dmg` ou `.pkg` (Apple Silicon) | [macOS](instalacao-macos) |
 | App Desktop no Linux, sem `sudo` | Tarball via `install.sh` | [Script `install.sh`](instalacao-linux-script) |
 | App Desktop no Ubuntu/Debian, para o sistema todo | `.deb` | [Ubuntu e Debian](instalacao-ubuntu-debian) |
@@ -50,7 +51,7 @@ Outras opções:
 | Canvas dentro do VS Code | Extensão | [VS Code](instalacao-vscode) |
 
 <Aviso tipo="info">
-A CLI `dbml` vem junto com o instalador do Windows e com o `.pkg` do macOS. Os pacotes `.deb`, `.rpm` e o tarball do Linux entregam só o app Desktop. No Linux, use a [imagem Docker](instalacao-docker) para rodar `dbml run`.
+A CLI `dbml` vem junto com o app no instalador `.exe` do Windows, no `.pkg` do macOS e nos pacotes do Linux: o `.deb` e o `.rpm` a colocam em `/usr/bin/dbml`, e o `install.sh` cria `~/.local/bin/dbml` a partir do tarball. Ela se atualiza junto com o app. A exceção é a cópia da Microsoft Store, que não traz a CLI: para rodar `dbml run` no Windows, use o `.exe`.
 </Aviso>
 
 ## Conferir o download
