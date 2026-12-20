@@ -68,7 +68,7 @@ The manifest is signed (minisign) and the app trusts it only if the signature ma
 
 ## VS Code extension
 
-The extension updates through VS Code's own mechanism (Marketplace, publisher `dbmodeling`). A `.vsix` installed by hand (built with `npm run package` in `vscode-extension`) does not update itself. The extension neither checks nor updates the `dbml` CLI: the database connection uses the installed CLI (version 0.1.4 or newer).
+The extension updates through VS Code's own mechanism (Marketplace, publisher `dbmodeling`). A `.vsix` built by hand from source (`npm run package` in `vscode-extension`) does not update itself. The extension neither checks nor updates the `dbml` CLI: the database connection and the AI agent use the CLI on your `PATH`, which updates together with the Desktop app.
 
 ## `install.sh`
 

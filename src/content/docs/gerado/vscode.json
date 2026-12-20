@@ -1,5 +1,5 @@
 {
-  "versao": "0.9.3",
+  "versao": "0.9.5",
   "comandos": [
     {
       "id": "dbmodeling.openWorkbench",
@@ -9,6 +9,11 @@
     {
       "id": "dbmodeling.newFile",
       "titulo": "Novo esquema DBML",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.openSample",
+      "titulo": "Ver exemplo",
       "categoria": "DB Modeling"
     },
     {
@@ -385,6 +390,31 @@
       "id": "dbmodeling.collab.acceptAnswer",
       "titulo": "Colaboração: aceitar resposta de convidado",
       "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.agent.show",
+      "titulo": "Agente: mostrar a view do agente",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.agent.connect",
+      "titulo": "Agente: conectar agente",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.agent.cancel",
+      "titulo": "Agente: cancelar a resposta do agente",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.agent.disconnect",
+      "titulo": "Agente: desconectar agente",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.agent.authenticate",
+      "titulo": "Agente: autenticar agente",
+      "categoria": "DB Modeling"
     }
   ],
   "configuracoes": [
@@ -415,20 +445,6 @@
       "padrao": "dbml",
       "escopo": "machine",
       "descricao": "Caminho da CLI `dbml` usada por \"Conectar ao banco\" (importação somente leitura do esquema). Só vale nas configurações do usuário; um workspace não pode defini-lo. Um caminho diferente de `dbml` pede confirmação antes do primeiro uso."
-    },
-    {
-      "chave": "dbmodeling.acpCommand",
-      "tipo": "string",
-      "padrao": "",
-      "escopo": "machine",
-      "descricao": "Executável do agente ACP (Agent Client Protocol), ex.: `claude-code-acp` ou `gemini`. Só vale nas configurações do usuário."
-    },
-    {
-      "chave": "dbmodeling.acpArgs",
-      "tipo": "array",
-      "padrao": "[]",
-      "escopo": "machine",
-      "descricao": "Argumentos de linha de comando passados ao agente ACP configurado em `dbmodeling.acpCommand`."
     },
     {
       "chave": "dbmodeling.collabDisplayName",
@@ -469,13 +485,11 @@
       "prioridade": "option"
     }
   ],
-  "workspace_nao_confiavel": "Em workspaces não confiáveis a conexão com o banco (execução da CLI dbml) fica desativada; o canvas e o editor DBML continuam disponíveis.",
+  "workspace_nao_confiavel": "Em workspaces não confiáveis a conexão com o banco (execução da CLI dbml) e os agentes ACP ficam desativados; o canvas e o editor DBML continuam disponíveis.",
   "workspace_nao_confiavel_suporte": "limited",
   "configuracoes_restritas": [
-    "dbmodeling.cliPath",
-    "dbmodeling.acpCommand",
-    "dbmodeling.acpArgs"
+    "dbmodeling.cliPath"
   ],
-  "workspace_virtual": "Em workspaces virtuais (vscode.dev, repositórios remotos) o canvas e a edição DBML funcionam; a conexão com banco (CLI dbml) não está disponível.",
+  "workspace_virtual": "Em workspaces virtuais (vscode.dev, repositórios remotos) o canvas e a edição DBML funcionam; a conexão com banco (CLI dbml) e os agentes ACP não estão disponíveis.",
   "workspace_virtual_suporte": "limited"
 }
