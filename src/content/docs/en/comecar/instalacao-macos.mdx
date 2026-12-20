@@ -54,7 +54,8 @@ Good to know:
 
 - **Intel Mac.** The cask refuses to install, because there is no Intel build.
 - **No notarization.** The app is not signed or notarized by Apple. If macOS says it is damaged, see [Known issues](#known-issues).
-- **Update.** Run `brew upgrade`. Homebrew picks up the latest stable release.
+- **Update.** The app installed with Homebrew keeps updating itself, so `brew upgrade` does not reinstall it. The CLI updates with `brew upgrade dbml`.
+- **With the `.pkg` installed too**, you may end up with two `dbml` on your `PATH`. Keep only one.
 
 ## Check the SHA-256
 
@@ -95,7 +96,7 @@ With the `.dmg`, open the app from Launchpad. The `dbml` command exists only wit
 - **From the app.** The Desktop app checks at startup and every hour, swaps the files and shows **Restart to update**. To check right away, use **Check for updates** in the command palette (<Atalho acao="OpenPalette" />).
 - **Manual.** Download the new `.pkg` or `.dmg` and install over the old one.
 - **`dbml` CLI.** It does not update itself. Reinstall with the new `.pkg` or run `install.sh` again.
-- **Homebrew.** `brew upgrade --cask db-modeling` for the app and `brew upgrade dbml` for the CLI.
+- **Homebrew.** The app updates itself, like the other formats. The formula's CLI updates with `brew upgrade dbml`.
 
 See also [Updates](../ajuda/atualizacoes).
 

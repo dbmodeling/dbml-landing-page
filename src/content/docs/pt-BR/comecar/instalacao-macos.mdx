@@ -54,7 +54,8 @@ O que vale saber:
 
 - **Mac Intel.** O cask recusa a instalação, porque não há build para Intel.
 - **App sem notarização.** O app não é assinado nem notarizado pela Apple. Se o macOS disser que ele está danificado, veja [Problemas conhecidos](#problemas-conhecidos).
-- **Atualizar.** Use `brew upgrade`. O Homebrew pega a versão nova da última release estável.
+- **Atualizar.** O app instalado pelo Homebrew continua se atualizando sozinho, então o `brew upgrade` não o reinstala. A CLI se atualiza com `brew upgrade dbml`.
+- **Com o `.pkg` também instalado**, pode haver dois `dbml` no `PATH`. Fique com um só.
 
 ## Conferir o SHA-256
 
@@ -95,7 +96,7 @@ Com o `.dmg`, abra o app pelo Launchpad. O comando `dbml` só existe com o `.pkg
 - **Pelo app.** O app Desktop checa ao abrir e a cada hora, troca os arquivos e mostra **Reiniciar para atualizar**. Para checar na hora, use **Verificar atualizações** na paleta de comandos (<Atalho acao="OpenPalette" />).
 - **Manual.** Baixe o `.pkg` ou o `.dmg` novo e instale por cima.
 - **CLI `dbml`.** Não se atualiza sozinha. Reinstale com o `.pkg` novo ou rode o `install.sh` de novo.
-- **Homebrew.** `brew upgrade --cask db-modeling` para o app e `brew upgrade dbml` para a CLI.
+- **Homebrew.** O app se atualiza sozinho, como nos outros formatos. A CLI da fórmula se atualiza com `brew upgrade dbml`.
 
 Veja também [Atualizações](../ajuda/atualizacoes).
 

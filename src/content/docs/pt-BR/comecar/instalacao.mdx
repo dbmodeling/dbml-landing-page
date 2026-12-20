@@ -52,6 +52,7 @@ Outras opções:
 | App Desktop no macOS | `.dmg` ou `.pkg` (Apple Silicon) | [macOS](instalacao-macos) |
 | App Desktop no macOS pelo Homebrew | Cask `dbmodeling/tap/db-modeling` (Apple Silicon) | [macOS](instalacao-macos#instalar-pelo-homebrew) |
 | Só a CLI `dbml`, no macOS ou no Linux | Fórmula `dbmodeling/tap/dbml` do Homebrew | [macOS](instalacao-macos#instalar-pelo-homebrew) |
+| Só a CLI `dbml`, em qualquer sistema | CLI avulsa da release | [CLI `dbml` sem o app](#cli-dbml-sem-o-app) |
 | App Desktop no Linux, sem `sudo` | Tarball via `install.sh` | [Script `install.sh`](instalacao-linux-script) |
 | App Desktop no Ubuntu/Debian, para o sistema todo | `.deb` | [Ubuntu e Debian](instalacao-ubuntu-debian) |
 | App Desktop no Fedora, para o sistema todo | `.rpm` | [Fedora](instalacao-fedora) |
@@ -59,8 +60,26 @@ Outras opções:
 | Canvas dentro do VS Code | Extensão | [VS Code](instalacao-vscode) |
 
 <Aviso tipo="info">
-A CLI `dbml` vem junto com o app no instalador `.exe` do Windows, no `.pkg` do macOS e nos pacotes do Linux: o `.deb` e o `.rpm` a colocam em `/usr/bin/dbml`, e o `install.sh` cria `~/.local/bin/dbml` a partir do tarball. Ela se atualiza junto com o app. A exceção é a cópia da Microsoft Store, que não traz a CLI: para rodar `dbml run` no Windows, use o `.exe`.
+A CLI `dbml` vem junto com o app no instalador `.exe` do Windows, no `.pkg` do macOS e nos pacotes do Linux: o `.deb` e o `.rpm` a colocam em `/usr/bin/dbml`, e o `install.sh` cria `~/.local/bin/dbml` a partir do tarball. Ela se atualiza junto com o app. A exceção é a cópia da Microsoft Store, que não traz a CLI: para rodar `dbml run` no Windows, use o `.exe` ou a [CLI avulsa](#cli-dbml-sem-o-app).
 </Aviso>
+
+## CLI `dbml` sem o app
+
+Para usar a CLI sem instalar o app Desktop (cópia da Microsoft Store, só a extensão do VS Code, CI), cada release estável publica a CLI sozinha:
+
+| Sistema | Arquivo |
+|---|---|
+| Linux x64 (qualquer distro, binário estático) | `dbml-X.Y.Z-x86_64-unknown-linux-musl.tar.gz` |
+| Linux arm64 (qualquer distro, binário estático) | `dbml-X.Y.Z-aarch64-unknown-linux-musl.tar.gz` |
+| macOS Apple Silicon | `dbml-X.Y.Z-aarch64-apple-darwin.tar.gz` |
+| macOS Intel | `dbml-X.Y.Z-x86_64-apple-darwin.tar.gz` |
+| Windows x64 | `dbml-X.Y.Z-x86_64-pc-windows-msvc.zip` |
+
+1. Baixe o arquivo do seu sistema e o `.sha256` de mesmo nome em [Releases](https://github.com/dbmodeling/dbml/releases/latest).
+2. Confira o download: `sha256sum -c dbml-X.Y.Z-<alvo>.tar.gz.sha256` (no macOS, `shasum -a 256 -c`).
+3. Extraia o `dbml` (ou `dbml.exe`) para uma pasta do seu `PATH` e rode `dbml --version`.
+
+A CLI avulsa não é assinada e não se atualiza sozinha: para atualizar, baixe a versão nova. No macOS e no Linux, o Homebrew instala e atualiza a mesma CLI com `brew install dbmodeling/tap/dbml` (veja [macOS](instalacao-macos#instalar-pelo-homebrew)).
 
 ## Conferir o download
 
