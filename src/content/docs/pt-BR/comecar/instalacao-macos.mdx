@@ -1,6 +1,6 @@
 ---
 titulo: Instalação no macOS
-descricao: Instale o DB Modeling no macOS com o .dmg ou o .pkg, e saiba o que fazer com o aviso de app danificado.
+descricao: Instale o DB Modeling no macOS com o .dmg, o .pkg ou o Homebrew, e saiba o que fazer com o aviso de app danificado.
 secao: comecar
 ordem: 40
 modalidades: [desktop, web]
@@ -33,6 +33,28 @@ Escolha um formato.
 curl -fsSL https://github.com/dbmodeling/dbml/releases/latest/download/db-modeling-install.sh -o install.sh
 bash install.sh
 ```
+
+## Instalar pelo Homebrew
+
+O DB Modeling tem um tap próprio no Homebrew, `dbmodeling/tap`.
+
+App Desktop (só Apple Silicon):
+
+```bash
+brew install --cask dbmodeling/tap/db-modeling
+```
+
+CLI `dbml` sozinha (macOS e Linux), sem o app:
+
+```bash
+brew install dbmodeling/tap/dbml
+```
+
+O que vale saber:
+
+- **Mac Intel.** O cask recusa a instalação, porque não há build para Intel.
+- **App sem notarização.** O app não é assinado nem notarizado pela Apple. Se o macOS disser que ele está danificado, veja [Problemas conhecidos](#problemas-conhecidos).
+- **Atualizar.** Use `brew upgrade`. O Homebrew pega a versão nova da última release estável.
 
 ## Conferir o SHA-256
 
@@ -73,6 +95,7 @@ Com o `.dmg`, abra o app pelo Launchpad. O comando `dbml` só existe com o `.pkg
 - **Pelo app.** O app Desktop checa ao abrir e a cada hora, troca os arquivos e mostra **Reiniciar para atualizar**. Para checar na hora, use **Verificar atualizações** na paleta de comandos (<Atalho acao="OpenPalette" />).
 - **Manual.** Baixe o `.pkg` ou o `.dmg` novo e instale por cima.
 - **CLI `dbml`.** Não se atualiza sozinha. Reinstale com o `.pkg` novo ou rode o `install.sh` de novo.
+- **Homebrew.** `brew upgrade --cask db-modeling` para o app e `brew upgrade dbml` para a CLI.
 
 Veja também [Atualizações](../ajuda/atualizacoes).
 
@@ -82,7 +105,9 @@ Veja também [Atualizações](../ajuda/atualizacoes).
 bash install.sh --uninstall
 ```
 
-O comando remove `/Applications/DB Modeling.app`, `/usr/local/bin/dbml` e `/usr/local/bin/db-modeling` (pede `sudo`). Sem o script, apague esses três itens à mão. Suas preferências ficam em `~/.config/db-modeling/settings.txt`.
+Pelo Homebrew: `brew uninstall --cask db-modeling` e `brew uninstall dbml`.
+
+O `install.sh --uninstall` remove `/Applications/DB Modeling.app`, `/usr/local/bin/dbml` e `/usr/local/bin/db-modeling` (pede `sudo`). Sem o script, apague esses três itens à mão. Suas preferências ficam em `~/.config/db-modeling/settings.txt`.
 
 ## Problemas conhecidos
 

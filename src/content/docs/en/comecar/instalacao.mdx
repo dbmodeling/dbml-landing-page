@@ -16,7 +16,13 @@ Download `db-modeling-windows-setup.exe` and run it, or install from the [Micros
 </Aba>
 <Aba titulo="macOS" so="macos">
 
-Download `db-modeling-macos-arm64.dmg` (or the `.pkg`) for Apple Silicon. Full guide: [Install on macOS](instalacao-macos).
+Download `db-modeling-macos-arm64.dmg` (or the `.pkg`) for Apple Silicon, or install with Homebrew:
+
+```bash
+brew install --cask dbmodeling/tap/db-modeling
+```
+
+Full guide: [Install on macOS](instalacao-macos).
 
 </Aba>
 <Aba titulo="Linux" so="linux">
@@ -44,6 +50,8 @@ Other options:
 | Desktop app on Windows, with the `dbml` CLI | `.exe` installer | [Windows](instalacao-windows) |
 | Desktop app on Windows, updated by the store | Microsoft Store (no `dbml` CLI) | [Windows](instalacao-windows#install-from-the-microsoft-store) |
 | Desktop app on macOS | `.dmg` or `.pkg` (Apple Silicon) | [macOS](instalacao-macos) |
+| Desktop app on macOS with Homebrew | Cask `dbmodeling/tap/db-modeling` (Apple Silicon) | [macOS](instalacao-macos#install-with-homebrew) |
+| Only the `dbml` CLI, on macOS or Linux | Homebrew formula `dbmodeling/tap/dbml` | [macOS](instalacao-macos#install-with-homebrew) |
 | Desktop app on Linux, no `sudo` | Tarball via `install.sh` | [`install.sh` script](instalacao-linux-script) |
 | Desktop app on Ubuntu/Debian, system-wide | `.deb` | [Ubuntu and Debian](instalacao-ubuntu-debian) |
 | Desktop app on Fedora, system-wide | `.rpm` | [Fedora](instalacao-fedora) |
