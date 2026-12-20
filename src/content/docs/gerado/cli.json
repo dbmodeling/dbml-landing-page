@@ -1,12 +1,12 @@
 {
   "binario": "dbml",
-  "versao": "0.9.3",
+  "versao": "0.9.5",
   "ajuda": "DB Modeling CLI - Interactive database schema viewer and editor",
   "posicionais": [
     {
       "nome": "FILE",
       "obrigatorio": false,
-      "ajuda": "Path to the .dbml file or project folder (optional: defaults to the previous session target, then the current directory)"
+      "ajuda": "Path to the .dbml file or project folder (optional: defaults to the previous session's target, then the current directory)"
     }
   ],
   "global": [
@@ -160,7 +160,7 @@
       "padrao": null,
       "env": null,
       "aliases": [],
-      "ajuda": "Opt-in P2P WebRTC DataChannel transport (disabled by default; participants see your IP)",
+      "ajuda": "Opt-in P2P WebRTC `DataChannel` transport (disabled by default; participants see your IP)",
       "obrigatorio": false,
       "valores": []
     },
@@ -171,7 +171,7 @@
       "padrao": null,
       "env": null,
       "aliases": [],
-      "ajuda": "Configurable STUN server URIs for P2P NAT traversal (repeatable or comma-separated; pass `--stun \"\"` to disable STUN)",
+      "ajuda": "Configurable STUN server URIs for P2P NAT traversal (repeatable or comma-separated; pass `--stun \"\"` to disable STUN). Defaults to Cloudflare & Google public STUN servers",
       "obrigatorio": false,
       "valores": []
     }
@@ -190,7 +190,7 @@
         {
           "nome": "NEW",
           "obrigatorio": false,
-          "ajuda": ".dbml file to compare against the baseline (omit when using --against)"
+          "ajuda": ".dbml file to compare against the baseline"
         }
       ],
       "opcoes": [
@@ -204,9 +204,21 @@
           "ajuda": "Output format (`text`, `json` or `sql`)",
           "obrigatorio": false,
           "valores": [
-            "text",
-            "json",
-            "sql"
+            {
+              "nome": "text",
+              "aliases": [],
+              "ajuda": "Human-readable text (`+` added, `-` removed, `~` modified)"
+            },
+            {
+              "nome": "json",
+              "aliases": [],
+              "ajuda": "The serialized `SchemaDiff` as JSON"
+            },
+            {
+              "nome": "sql",
+              "aliases": [],
+              "ajuda": "SQL migration script from OLD to NEW (see --dialect, --rename and --down)"
+            }
           ]
         },
         {
@@ -219,11 +231,31 @@
           "ajuda": "With --format sql: target SQL dialect (with --against, the database decides)",
           "obrigatorio": false,
           "valores": [
-            "postgres",
-            "mysql",
-            "sqlite",
-            "sqlserver",
-            "oracle"
+            {
+              "nome": "postgres",
+              "aliases": [],
+              "ajuda": "PostgreSQL"
+            },
+            {
+              "nome": "mysql",
+              "aliases": [],
+              "ajuda": "MySQL"
+            },
+            {
+              "nome": "sqlite",
+              "aliases": [],
+              "ajuda": "SQLite"
+            },
+            {
+              "nome": "sqlserver",
+              "aliases": [],
+              "ajuda": "Microsoft SQL Server / T-SQL"
+            },
+            {
+              "nome": "oracle",
+              "aliases": [],
+              "ajuda": "Oracle Database"
+            }
           ]
         },
         {
@@ -233,7 +265,7 @@
           "padrao": null,
           "env": null,
           "aliases": [],
-          "ajuda": "With --format sql: declare a rename, `table=table` or `table.column=table.column` (repeatable)",
+          "ajuda": "With --format sql: declare a rename, `table=table` or `table.column=table.column` (repeatable). Without it, a renamed object is dropped and created again",
           "obrigatorio": false,
           "valores": []
         },
@@ -255,7 +287,7 @@
           "padrao": null,
           "env": null,
           "aliases": [],
-          "ajuda": "Compare OLD with a live database (read-only). With --format sql, prints the migration that brings the database to OLD",
+          "ajuda": "Compare OLD with a live database (read-only). Takes the same URLs as `import --url`; keep the password out of it with `--password-stdin` or `DBML_PASSWORD`. With --format sql, prints the migration that brings the database to the state of OLD",
           "obrigatorio": false,
           "valores": []
         },
@@ -291,14 +323,29 @@
           "ajuda": "With --against: TLS mode (`auto`, `verify`, `require`, `disable`)",
           "obrigatorio": false,
           "valores": [
-            "auto",
-            "verify",
-            "require",
-            "disable"
+            {
+              "nome": "auto",
+              "aliases": [],
+              "ajuda": "Verified TLS on remote hosts; driver default on loopback"
+            },
+            {
+              "nome": "verify",
+              "aliases": [],
+              "ajuda": "Require TLS and verify server certificate and hostname"
+            },
+            {
+              "nome": "require",
+              "aliases": [],
+              "ajuda": "Require TLS without verifying the server certificate (self-signed)"
+            },
+            {
+              "nome": "disable",
+              "aliases": [],
+              "ajuda": "Disable TLS (clear text — explicit opt-out)"
+            }
           ]
         }
-      ],
-      "subcomandos": []
+      ]
     },
     {
       "nome": "docs",
@@ -369,8 +416,7 @@
           "obrigatorio": false,
           "valores": []
         }
-      ],
-      "subcomandos": []
+      ]
     },
     {
       "nome": "export",
@@ -477,12 +523,11 @@
           "padrao": null,
           "env": null,
           "aliases": [],
-          "ajuda": "Append INSERT statements for Records blocks (except those marked [example])",
+          "ajuda": "Append `INSERT` statements for the `Records` blocks (except those marked `[example]`)",
           "obrigatorio": false,
           "valores": []
         }
-      ],
-      "subcomandos": []
+      ]
     },
     {
       "nome": "import",
@@ -661,12 +706,11 @@
           "padrao": null,
           "env": null,
           "aliases": [],
-          "ajuda": "With --url: keep the real names of foreign keys, indexes and unique constraints",
+          "ajuda": "With --url: keep the real names of foreign keys, indexes and unique constraints, so the output can be compared with a model",
           "obrigatorio": false,
           "valores": []
         }
-      ],
-      "subcomandos": []
+      ]
     },
     {
       "nome": "run",
@@ -676,7 +720,7 @@
         {
           "nome": "FILE",
           "obrigatorio": false,
-          "ajuda": "Path to the .dbml file or project folder (optional: defaults to the previous session target, then the current directory)"
+          "ajuda": "Path to the .dbml file or project folder (optional: defaults to the previous session's target, then the current directory)"
         }
       ],
       "opcoes": [
@@ -819,7 +863,7 @@
           "padrao": null,
           "env": null,
           "aliases": [],
-          "ajuda": "Opt-in P2P WebRTC DataChannel transport (disabled by default; participants see your IP)",
+          "ajuda": "Opt-in P2P WebRTC `DataChannel` transport (disabled by default; participants see your IP)",
           "obrigatorio": false,
           "valores": []
         },
@@ -830,12 +874,11 @@
           "padrao": null,
           "env": null,
           "aliases": [],
-          "ajuda": "Configurable STUN server URIs for P2P NAT traversal (repeatable or comma-separated; pass `--stun \"\"` to disable STUN)",
+          "ajuda": "Configurable STUN server URIs for P2P NAT traversal (repeatable or comma-separated; pass `--stun \"\"` to disable STUN). Defaults to Cloudflare & Google public STUN servers",
           "obrigatorio": false,
           "valores": []
         }
-      ],
-      "subcomandos": []
+      ]
     },
     {
       "nome": "serve",
@@ -845,7 +888,7 @@
         {
           "nome": "FILE",
           "obrigatorio": false,
-          "ajuda": "Path to the .dbml file or project folder (optional: defaults to the previous session target, then the current directory)"
+          "ajuda": "Path to the .dbml file or project folder (optional: defaults to the previous session's target, then the current directory)"
         }
       ],
       "opcoes": [
@@ -988,7 +1031,7 @@
           "padrao": null,
           "env": null,
           "aliases": [],
-          "ajuda": "Opt-in P2P WebRTC DataChannel transport (disabled by default; participants see your IP)",
+          "ajuda": "Opt-in P2P WebRTC `DataChannel` transport (disabled by default; participants see your IP)",
           "obrigatorio": false,
           "valores": []
         },
@@ -999,12 +1042,11 @@
           "padrao": null,
           "env": null,
           "aliases": [],
-          "ajuda": "Configurable STUN server URIs for P2P NAT traversal (repeatable or comma-separated; pass `--stun \"\"` to disable STUN)",
+          "ajuda": "Configurable STUN server URIs for P2P NAT traversal (repeatable or comma-separated; pass `--stun \"\"` to disable STUN). Defaults to Cloudflare & Google public STUN servers",
           "obrigatorio": false,
           "valores": []
         }
-      ],
-      "subcomandos": []
+      ]
     },
     {
       "nome": "relay",
@@ -1041,7 +1083,7 @@
           "padrao": null,
           "env": "DBML_RELAY_SECRET",
           "aliases": [],
-          "ajuda": "Optional Bearer secret required on POST /api/relay/rooms",
+          "ajuda": "Optional Bearer secret required on `POST /api/relay/rooms`",
           "obrigatorio": false,
           "valores": []
         },
@@ -1063,12 +1105,11 @@
           "padrao": null,
           "env": "DBML_RELAY_TRUST_PROXY",
           "aliases": [],
-          "ajuda": "Trust the last IP in X-Forwarded-For as client IP for rate limits (enable only behind a reverse proxy)",
+          "ajuda": "Trust the last IP in `X-Forwarded-For` (the one appended by the immediate proxy) as the client IP (per-IP limits). Enable only behind a reverse proxy that appends this header",
           "obrigatorio": false,
           "valores": []
         }
-      ],
-      "subcomandos": []
+      ]
     }
   ],
   "codigos_saida": [

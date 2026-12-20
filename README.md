@@ -31,6 +31,24 @@ DBML_REPO_DIR=../db_modeling npm run sync-docs
 - `DOCS_STRICT=1` transforma os avisos de conteúdo (YAML inválido, link quebrado, atalho ou exemplo inexistente) em erro. Use no CI.
 - O índice de busca (`search-index.json`) é gerado no build; nenhuma requisição externa é feita pela busca.
 
+### Acompanhar as releases do produto
+
+A documentação acompanha cada release estável do `dbmodeling/dbml`. O workflow `.github/workflows/sincronizar-release.yml` roda a cada 6 horas (e à mão ou por `repository_dispatch` `dbml-release`), confere se a documentação está na última release e, se não estiver, abre um PR que atualiza:
+
+- `src/content/docs/product-guide.json` (página Novidades), copiado de `assets/product-guide.json` da tag;
+- `src/content/docs/gerado/vscode.json`, gerado do `vscode-extension/package.json` da tag;
+- `src/content/docs/gerado/cli.json`, atualizado com a ajuda (`-h` e `--help`) da CLI `dbml` da release, mantendo apelidos e os códigos de saída já documentados.
+
+O PR sai como rascunho quando alguma página ainda cita uma configuração ou um comando que a release removeu. Para rodar à mão:
+
+```bash
+npm run sync-release -- --repo ../dbml --cli /caminho/para/dbml --expect v0.9.5
+npm run sync-release -- --check            # só confere as versões (roda no prebuild)
+npm run test:sync                          # testes do script
+```
+
+Com `DOCS_STRICT=1`, o `prebuild` falha se Novidades e as referências da CLI e do VS Code não estiverem na mesma versão (ou na de `DOCS_RELEASE_VERSION`, se definida).
+
 ### Hospedagem
 
 As rotas `/docs/*` são do cliente (React Router). O host precisa devolver `index.html` para qualquer caminho que não seja um arquivo (fallback de SPA).

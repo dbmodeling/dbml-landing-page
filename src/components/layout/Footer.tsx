@@ -52,7 +52,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="hover:text-signal underline-offset-4 hover:underline transition-colors"
           >
-            Releases (.deb / .rpm / .dmg / .exe / .vsix)
+            Releases (.deb / .rpm / .dmg / .exe)
           </a>
           <a
             href="https://dbml.dbdiagram.io/docs"

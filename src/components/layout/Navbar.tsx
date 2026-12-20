@@ -25,7 +25,7 @@ const QUICK_JUMP_ITEMS: QuickJumpItem[] = [
   { label: "What you can do: import, diagram, edit, export, live sessions", category: "Use cases", href: "#use-cases", keywords: "use cases import sql diagram export mermaid png svg live room migration diff ai agent" },
   { label: "Why DB Modeling", category: "Why", href: "#why", keywords: "why free open source private local git dbdiagram" },
   { label: "Common questions", category: "FAQ", href: "#faq", keywords: "faq questions dbml demo privacy live session" },
-  { label: "Install: desktop, VS Code, Docker", category: "Install", href: "#install", keywords: "install download curl docker vscode linux macos windows exe dmg deb rpm vsix" },
+  { label: "Install: desktop, VS Code, Docker", category: "Install", href: "#install", keywords: "install download curl docker vscode linux macos windows exe dmg deb rpm marketplace" },
   { label: "Documentation: install, guides, DBML & CLI reference", category: "Docs", href: "/docs", keywords: "docs documentation guide reference tutorial dbml cli shortcuts install" },
 ];
 

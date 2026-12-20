@@ -1,6 +1,6 @@
 ---
 titulo: Install the VS Code extension
-descricao: Install the DB Modeling extension in VS Code from the Marketplace or from a GitHub Release .vsix file.
+descricao: Install the DB Modeling extension in VS Code from the Marketplace.
 secao: comecar
 ordem: 90
 modalidades: [vscode]
@@ -10,7 +10,7 @@ modalidades: [vscode]
 
 - **VS Code 1.106 or newer** (or an editor compatible with VS Code extensions that supports the Secondary Side Bar).
 - Nothing else to edit and view the diagram: the core is embedded in the extension (Wasm).
-- For **Connect to Database**, **Compare with Database**, and **P2P Live Rooms**, the `dbml` CLI must be installed (it ships bundled with the Desktop installers on [Windows](instalacao-windows), [macOS](instalacao-macos), and [Linux](instalacao-linux-script)).
+- For **Connect to Database**, **Compare with Database**, **P2P Live Rooms**, and the [AI agent](../guias/agentes-ia-acp), the `dbml` CLI must be on your `PATH`. It ships bundled with the Desktop installers on [Windows](instalacao-windows) (the `.exe`; the Microsoft Store copy does not include the CLI), [macOS](instalacao-macos), and [Linux](instalacao-linux-script).
 
 ## Install from the Marketplace
 
@@ -26,25 +26,6 @@ Or from the terminal:
 code --install-extension dbmodeling.dbmodeling-vscode
 ```
 
-## Install from a `.vsix` file
-
-Use this path if you cannot reach the Marketplace or want a specific version.
-
-1. Download `dbmodeling-vscode-X.Y.Z.vsix` from [GitHub Releases](https://github.com/dbmodeling/dbml/releases).
-2. In VS Code, open **Extensions**, click **...** (top right) and choose **Install from VSIX...**. Or from the terminal:
-
-   ```bash
-   code --install-extension dbmodeling-vscode-X.Y.Z.vsix
-   ```
-
-To build the `.vsix` from source:
-
-```bash
-cd vscode-extension
-npm run build
-npm run package
-```
-
 ## Check that it worked
 
 1. Open **Extensions** and find **DB Modeling** under "Installed". The version shows next to the name.
@@ -55,22 +36,11 @@ By default (`dbmodeling.defaultEditor = both`), opening a `.dbml` file shows **t
 
 ## Check integrity
 
-When installed from the Marketplace, VS Code verifies the extension automatically. For a `.vsix` downloaded from [GitHub Releases](https://github.com/dbmodeling/dbml/releases), the release's `SHA256SUMS.txt` includes the checksum for `dbmodeling-vscode-X.Y.Z.vsix`:
-
-```bash
-sha256sum -c SHA256SUMS.txt --ignore-missing
-```
-
-Or compute and compare the hash directly:
-
-```bash
-sha256sum dbmodeling-vscode-X.Y.Z.vsix
-```
+The Marketplace is the only distribution channel for the extension, and VS Code verifies extensions installed from it automatically.
 
 ## Update
 
 - **Marketplace.** VS Code updates extensions by itself (default). To force it, open **Extensions**, click **...** and choose **Check for Extension Updates**.
-- **`.vsix`.** Download the new release's `.vsix` and install it over the old one.
 
 The extension has no updater of its own. See also [Updates](../ajuda/atualizacoes).
 

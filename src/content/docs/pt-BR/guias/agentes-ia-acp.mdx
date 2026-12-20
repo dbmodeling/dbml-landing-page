@@ -3,10 +3,10 @@ titulo: Agentes de IA (ACP)
 descricao: Conecte agentes de código locais compatíveis com o Agent Client Protocol (Claude Code, Gemini CLI, Codex) diretamente no workbench do DB Modeling com permissões explícitas.
 secao: guias
 ordem: 100
-modalidades: [desktop, web]
+modalidades: [desktop, web, vscode]
 ---
 
-O DB Modeling integra o **Agent Client Protocol (ACP v1)** diretamente no workbench (Desktop e Web), permitindo conversar com agentes de IA já instalados na sua máquina para modelar tabelas, revisar relações, corrigir diagnósticos e gerar refatorações em DBML — sempre com aprovação explícita e histórico de desfazer preservado.
+O DB Modeling integra o **Agent Client Protocol (ACP v1)** no Desktop, na Web e no VS Code, permitindo conversar com agentes de IA já instalados na sua máquina para modelar tabelas, revisar relações, corrigir diagnósticos e gerar refatorações em DBML — sempre com aprovação explícita e histórico de desfazer preservado.
 
 ## Abrir o painel de agentes
 
@@ -32,7 +32,17 @@ As configurações do agente ficam sempre **locais por máquina** e nunca são g
 
 - **Desktop:** `settings.txt` na pasta de configuração do sistema (`acp_command`, `acp_args`, `acp_label`).
 - **Web (`dbml run`):** `localStorage` do navegador (`dbmodeling.acp.profile`), conectado ao cliente ACP pelo WebSocket autenticado.
-- **VS Code:** configurações de escopo `machine` (`dbmodeling.acpCommand` e `dbmodeling.acpArgs`), bloqueadas em workspaces não confiáveis.
+- **VS Code:** sem configuração própria. O comando de cada agente vem da mesma lista que o Desktop e a Web descobrem; a extensão só envia o agente escolhido na view **Agente**.
+
+## No VS Code
+
+A extensão usa o mesmo núcleo do Desktop e da Web: ela inicia `dbml acp-bridge` em segundo plano e mostra a view **Agente** na barra lateral **DB Modeling**.
+
+- **Precisa da CLI `dbml` no `PATH`.** A extensão não traz o executável. Ele vem com o app Desktop ([Windows](../comecar/instalacao-windows) pelo instalador `.exe`, [macOS](../comecar/instalacao-macos) e [Linux](../comecar/instalacao-linux-script)); a cópia da Microsoft Store não traz a CLI. Sem o `dbml`, a view avisa e nenhum processo é iniciado.
+- **Comandos** (paleta do VS Code): **Agente: mostrar a view do agente**, **Agente: conectar agente**, **Agente: cancelar a resposta do agente**, **Agente: desconectar agente** e **Agente: autenticar agente**.
+- **Escritas do agente** entram como edição do arquivo aberto, então `Ctrl+Z` desfaz.
+- **Ainda não há na view do VS Code:** seletores de modo e configuração do agente, histórico de sessões salvas e respostas formatadas em Markdown (o texto aparece simples).
+- O registro da ponte fica no canal de saída **DB Modeling: Agente**.
 
 ## Contexto automático e sincronização ao vivo
 
