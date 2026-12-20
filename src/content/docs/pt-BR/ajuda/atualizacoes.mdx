@@ -68,7 +68,7 @@ O manifesto é assinado (minisign) e o app só confia nele se a assinatura bater
 
 ## Extensão do VS Code
 
-A extensão se atualiza pelo mecanismo do próprio VS Code (Marketplace, publicador `dbmodeling`). Um `.vsix` instalado à mão (gerado com `npm run package` em `vscode-extension`) não se atualiza sozinho. A extensão não verifica nem atualiza a CLI `dbml`: a conexão com banco usa a CLI instalada (versão 0.1.4 ou mais nova).
+A extensão se atualiza pelo mecanismo do próprio VS Code (Marketplace, publicador `dbmodeling`). Um `.vsix` gerado à mão a partir do código-fonte (`npm run package` em `vscode-extension`) não se atualiza sozinho. A extensão não verifica nem atualiza a CLI `dbml`: a conexão com banco e o agente de IA usam a CLI do `PATH`, que se atualiza junto com o app Desktop.
 
 ## `install.sh`
 

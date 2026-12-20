@@ -1,0 +1,139 @@
+name: Sincronizar documentação com a release
+
+# Abre (ou atualiza) um PR que traz para a documentação a última release estável do
+# dbmodeling/dbml: página Novidades (product-guide.json) e referências geradas da CLI e do
+# VS Code. Roda a cada 6 horas, à mão (com uma tag opcional) e por `repository_dispatch`
+# (`dbml-release`, payload `{"tag": "vX.Y.Z"}`), que o release do produto pode disparar.
+#
+# Requer, nas configurações do repositório: Actions > General > "Allow GitHub Actions to
+# create and approve pull requests".
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag do dbmodeling/dbml (vazio = última release estável)"
+        required: false
+  repository_dispatch:
+    types: [dbml-release]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sincronizar-release
+  cancel-in-progress: false
+
+env:
+  PRODUCT_REPO: dbmodeling/dbml
+  CLI_ARCHIVE: db-modeling-linux-x86_64.tar.gz
+  CLI_PATH_IN_ARCHIVE: db-modeling.app/bin/dbml
+
+jobs:
+  sync:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Descobrir a release
+        id: rel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ github.event.inputs.tag || github.event.client_payload.tag }}
+        run: |
+          set -euo pipefail
+          tag="${INPUT_TAG:-}"
+          if [ -z "$tag" ]; then
+            tag="$(gh api "repos/${PRODUCT_REPO}/releases/latest" --jq .tag_name)"
+          fi
+          if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Tag inválida ou pré-release: '${tag}'."
+            exit 1
+          fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          if DOCS_STRICT=1 node scripts/sync-release.mjs --check --expect "$tag"; then
+            echo "Documentação já está em ${tag}."
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Baixar o produto e a CLI da release
+        if: steps.rel.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch "$TAG" "https://github.com/${PRODUCT_REPO}.git" "$RUNNER_TEMP/dbml"
+          mkdir -p "$RUNNER_TEMP/rel/cli"
+          gh release download "$TAG" -R "$PRODUCT_REPO" -p "$CLI_ARCHIVE" -p SHA256SUMS.txt -D "$RUNNER_TEMP/rel"
+          (cd "$RUNNER_TEMP/rel" && sha256sum -c SHA256SUMS.txt --ignore-missing)
+          tar -xzf "$RUNNER_TEMP/rel/$CLI_ARCHIVE" -C "$RUNNER_TEMP/rel/cli"
+          "$RUNNER_TEMP/rel/cli/$CLI_PATH_IN_ARCHIVE" --version
+
+      - name: Sincronizar
+        id: sync
+        if: steps.rel.outputs.needed == 'true'
+        env:
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          set -uo pipefail
+          node scripts/sync-release.mjs --repo "$RUNNER_TEMP/dbml" --cli "$RUNNER_TEMP/rel/cli/$CLI_PATH_IN_ARCHIVE" --expect "$TAG" 2>&1 | tee "$RUNNER_TEMP/sync.log"
+          echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Conferir o site
+        if: steps.rel.outputs.needed == 'true'
+        run: |
+          npm ci
+          npm test
+          npm run test:sync
+          DOCS_STRICT=1 npm run build
+
+      - name: Abrir ou atualizar o PR
+        if: steps.rel.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.rel.outputs.tag }}
+          SYNC_STATUS: ${{ steps.sync.outputs.status }}
+        run: |
+          set -euo pipefail
+          branch="docs/release-${TAG}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add src/content/docs
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+            exit 0
+          fi
+          git commit -m "docs: sincronizar com a release ${TAG}"
+          git push --force origin "$branch"
+          {
+            echo "Sincroniza a documentação com a release [${TAG}](https://github.com/${PRODUCT_REPO}/releases/tag/${TAG}): Novidades, referência da CLI e referência do VS Code."
+            echo
+            if [ "$SYNC_STATUS" != "0" ]; then
+              echo "**Atenção:** a sincronia encontrou páginas que ainda citam algo que a release removeu, ou versões que não batem. Corrija antes de mergear."
+              echo
+            fi
+            echo '```'
+            cat "$RUNNER_TEMP/sync.log"
+            echo '```'
+          } > "$RUNNER_TEMP/body.md"
+          if [ -z "$(gh pr list --head "$branch" --json number --jq '.[0].number')" ]; then
+            draft=()
+            [ "$SYNC_STATUS" != "0" ] && draft=(--draft)
+            gh pr create --base main --head "$branch" --title "docs: sincronizar com a release ${TAG}" --body-file "$RUNNER_TEMP/body.md" "${draft[@]}"
+          else
+            gh pr edit "$branch" --body-file "$RUNNER_TEMP/body.md"
+          fi

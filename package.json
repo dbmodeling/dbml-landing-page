@@ -7,10 +7,12 @@
     "sync-docs": "node scripts/sync-docs.mjs",
     "predev": "npm run sync-docs",
     "dev": "vite",
-    "prebuild": "npm run sync-docs",
+    "prebuild": "npm run sync-docs && node scripts/sync-release.mjs --check",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:sync": "node --test scripts/release-sync/lib.check.mjs",
+    "sync-release": "node scripts/sync-release.mjs"
   },
   "dependencies": {
     "@mdx-js/rollup": "3.1.1",
