@@ -345,7 +345,8 @@
             }
           ]
         }
-      ]
+      ],
+      "subcomandos": []
     },
     {
       "nome": "docs",
@@ -416,7 +417,8 @@
           "obrigatorio": false,
           "valores": []
         }
-      ]
+      ],
+      "subcomandos": []
     },
     {
       "nome": "export",
@@ -527,7 +529,8 @@
           "obrigatorio": false,
           "valores": []
         }
-      ]
+      ],
+      "subcomandos": []
     },
     {
       "nome": "import",
@@ -710,7 +713,8 @@
           "obrigatorio": false,
           "valores": []
         }
-      ]
+      ],
+      "subcomandos": []
     },
     {
       "nome": "run",
@@ -878,7 +882,8 @@
           "obrigatorio": false,
           "valores": []
         }
-      ]
+      ],
+      "subcomandos": []
     },
     {
       "nome": "serve",
@@ -1046,7 +1051,8 @@
           "obrigatorio": false,
           "valores": []
         }
-      ]
+      ],
+      "subcomandos": []
     },
     {
       "nome": "relay",
@@ -1109,7 +1115,8 @@
           "obrigatorio": false,
           "valores": []
         }
-      ]
+      ],
+      "subcomandos": []
     }
   ],
   "codigos_saida": [

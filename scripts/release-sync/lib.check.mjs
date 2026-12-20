@@ -152,6 +152,13 @@ describe("mergeCliReference", () => {
     assert.deepEqual(reference.codigos_saida, existing.codigos_saida);
   });
 
+  it("mantém as mesmas chaves que o site lê em cada subcomando", () => {
+    for (const sub of reference.subcomandos) {
+      assert.deepEqual(Object.keys(sub), ["nome", "aliases", "ajuda", "posicionais", "opcoes", "subcomandos"]);
+      assert.ok(Array.isArray(sub.subcomandos));
+    }
+  });
+
   it("mantém a ordem antiga, acrescenta o que é novo e avisa o que saiu", () => {
     assert.deepEqual(reference.subcomandos.map((s) => s.nome), ["diff", "run"]);
     assert.deepEqual(reference.global.map((o) => o.nome), ["--port", "--allowed-host", "--no-open", "--version"]);

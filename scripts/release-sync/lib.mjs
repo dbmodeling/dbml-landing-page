@@ -236,6 +236,8 @@ export function mergeCliReference(existing, help, version) {
       ajuda: listed.ajuda,
       posicionais: sub.positionals,
       opcoes: mergeOptions(old.opcoes, sub.options, subValues, nome, report),
+      // A CLI não tem subcomandos aninhados hoje; o site espera a lista mesmo vazia.
+      subcomandos: old.subcomandos ?? [],
     };
   });
   return {
