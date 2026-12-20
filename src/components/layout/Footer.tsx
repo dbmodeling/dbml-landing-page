@@ -63,6 +63,22 @@ export function Footer() {
             DBML Spec
           </a>
           <a
+            href="https://github.com/dbmodeling/dbml/issues/new?template=relatar-problema.yml"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-signal underline-offset-4 hover:underline transition-colors"
+          >
+            Report a problem
+          </a>
+          <a
+            href="https://github.com/dbmodeling/dbml/discussions/categories/q-a"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-signal underline-offset-4 hover:underline transition-colors"
+          >
+            Questions (Discussions)
+          </a>
+          <a
             href="https://github.com/dbmodeling/dbml/blob/main/LICENSE"
             target="_blank"
             rel="noopener noreferrer"

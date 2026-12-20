@@ -18,6 +18,10 @@ const FAQ = [
     q: "Is a live session private?",
     a: "Yes. Live sessions are end-to-end encrypted, and you can pick a direct connection with no server in between.",
   },
+  {
+    q: "Where do I report a problem?",
+    a: "Run Report a problem from the command palette, on Desktop, in the browser or in VS Code. It opens the GitHub form with the version and system filled in, and never sends your schema. Usage questions go to GitHub Discussions.",
+  },
 ];
 
 /** Install commands, also reached from the "Install" menu. */
@@ -25,6 +29,10 @@ const INSTALL = [
   {
     label: "Desktop app, Linux and macOS",
     command: "curl -fsSL https://github.com/dbmodeling/dbml/releases/latest/download/db-modeling-install.sh | bash",
+  },
+  {
+    label: "Desktop app with Homebrew, Apple Silicon",
+    command: "brew install --cask dbmodeling/tap/db-modeling",
   },
   {
     label: "VS Code extension",
