@@ -105,7 +105,7 @@ In SQL Developer, use **Export DDL**, or `DBMS_METADATA.GET_DDL` for each table.
 4. Check the **DBML preview**. It updates as you type. The window shows how many tables and relationships were detected and lists the warnings.
 5. Choose what to do with the result:
    - **Replace** swaps the current schema (the button asks for a second click: **Replace document?** on the Desktop, **Confirm replacement?** on the Web).
-   - **Insert** adds the tables to the current schema. If a table already exists, the app warns you with `Already in the model: <names>.`
+   - **Insert** adds the tables to the current schema. If a table already exists, the app warns you with `Already in the model: <names>.` Foreign keys that point to tables already in the diagram become `Ref`s as usual, even when those tables are not in the pasted SQL (since 0.9.3).
 6. Run **Auto-layout** with <Atalho acao="Relayout" /> to arrange the new tables.
 
 ### In the CLI
@@ -117,6 +117,16 @@ dbml import loja.sql --dialect postgres -o loja.dbml
 - `--dialect` accepts `postgres`, `mysql`, `sqlite`, `sqlserver` and `oracle`. `pg`, `mariadb`, `sqlite3`, `mssql`, `tsql` and `ora` also work.
 - Without `-o`, the DBML goes to standard output. With `-o`, the command refuses to overwrite an existing file; use `--force` to allow it.
 - Warnings go to `stderr`, as `file:line:column: warning: message`.
+
+**Import against an existing document (`--into`).** When the SQL holds only part of the schema and its foreign keys point to tables that already live in a `.dbml`, pass that document in `--into`:
+
+```bash
+dbml import payments.sql --dialect postgres --into store.dbml -o payments.dbml
+```
+
+- Foreign keys to tables in `store.dbml` become `Ref`s, instead of the warning ``foreign key on `payments` references unknown table `orders`; dropped``.
+- The tables of `store.dbml` are not repeated in the output: `payments.dbml` has only what came from the SQL plus the `Ref`s. It is the same result as **Insert** in the app.
+- `--into` only reads the base document and never changes it. To merge everything into one file, paste the contents of `payments.dbml` at the end of `store.dbml`.
 
 Then open the result:
 
