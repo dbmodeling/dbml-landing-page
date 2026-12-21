@@ -134,6 +134,48 @@ In an untrusted workspace (or a virtual one, such as vscode.dev), the database c
 The extension uses the CLI path set in `dbmodeling.cliPath` (default `dbml`). It only applies in user settings; a workspace cannot set it. If the path differs from `dbml`, VS Code asks before the first use, because the CLI receives your password.
 </Modalidade>
 
+## Saved connections
+
+To avoid typing the details every time, save the connection. The app keeps the list in a `connections.json` file and the password in the system keychain, never in the file.
+
+### Save a connection
+
+1. Connect as in [In the app](#in-the-app). After connecting, the app asks **Connected to &lt;server&gt;. Save connection?** for a few seconds.
+2. Accept, or later use **Save current connection** in the palette (<Atalho acao="OpenPalette" />).
+3. Give it a **Name**, pick a group if you like, and tick **Save password in system keychain** so you don't type the password next time. The dialog also has **Save as new**, to keep a copy without changing the original.
+
+To create a connection without connecting first, use **New connection…**.
+
+### The Connections panel
+
+Open it with <Atalho acao="ShowConnections" /> (**Show connections**) or from the side bar icon. In VS Code, it is the **Connections** view in the **DB Modeling** bar.
+
+- **Search connections** filters the list.
+- **Open** connects and reads the schema; you can also use **Connect to…** in the palette.
+- In each connection's menu: **Edit**, **Rename**, **Duplicate**, **Move to group…**, **Copy masked string** (the password becomes `***`), and **Delete**.
+- **New group…** creates a folder. Deleting a group moves its connections to **Ungrouped**.
+- After you delete a connection or a group, a notice with **Undo** stays on screen for a few seconds. In VS Code, use **Undo Connections Action**.
+
+### Reimport and compare with the origin database
+
+A document that came from a saved connection remembers where it came from. With it open, the palette offers:
+
+- **Reimport from database** (on Desktop, **Reimport from saved connection**): reads the database again and offers **Replace** or **Insert**, like the first time. If you edited the connection after the import, the app tells you and uses the current details.
+- **Compare with origin database** (on Desktop, **Compare drift with saved connection**): opens Compare mode between the document and the database, to see the drift and [generate the migration](migracoes-e-drift).
+
+### Where the data lives
+
+| | Connection list | Password |
+|---|---|---|
+| Desktop and `dbml run` | `connections.json` in `~/.config/db-modeling` (Linux and macOS; or `$XDG_CONFIG_HOME/db-modeling`) or `%APPDATA%\db-modeling` (Windows). The `DBML_CONFIG_DIR` variable changes the folder. | System keychain: Keychain on macOS, Credential Manager on Windows, Secret Service (GNOME Keyring, KWallet) on Linux. |
+| VS Code | The extension's storage. | VS Code `SecretStorage`. |
+
+Desktop and `dbml run` on the same machine read the same `connections.json`.
+
+- **System keychain unavailable**: the machine has no keychain (a Docker container or a Linux without Secret Service, for example). The connection is saved without a password, and you type it when you open it.
+- **Saved password not found in keychain**: the password is gone from the keychain. The app opens the connection dialog so you can type it again and update the saved password.
+- **Weak TLS on remote host**: the saved connection goes to a host that is not local with TLS `disable` (no encryption) or `require` (no certificate check), or, on SQL Server, trusting any certificate. The password may travel unverified, so the app asks before connecting (**Connect anyway**). Prefer `verify` or `auto` (see [TLS options](#tls-options)).
+
 ## If something goes wrong
 
 The app turns the driver error into a short message. Use **Details** in the window to see the original text.

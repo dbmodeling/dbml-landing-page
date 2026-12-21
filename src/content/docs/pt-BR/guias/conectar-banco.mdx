@@ -134,6 +134,48 @@ Em um workspace não confiável (ou virtual, como vscode.dev), a conexão com o 
 A extensão usa o caminho da CLI definido em `dbmodeling.cliPath` (padrão `dbml`). Só vale nas configurações do usuário; um workspace não consegue defini-lo. Se o caminho for diferente de `dbml`, o VS Code pergunta antes do primeiro uso, porque a CLI recebe a sua senha.
 </Modalidade>
 
+## Conexões salvas
+
+Para não preencher os dados de novo a cada vez, salve a conexão. O app guarda a lista num arquivo `connections.json` e a senha no cofre de senhas do sistema, nunca no arquivo.
+
+### Salvar uma conexão
+
+1. Conecte como em [Pelo app](#pelo-app). Depois de conectar, o app pergunta **Conectado a &lt;servidor&gt;. Salvar conexão?** por alguns segundos.
+2. Aceite, ou use depois **Salvar conexão atual** na paleta (<Atalho acao="OpenPalette" />).
+3. Dê um **Nome**, escolha um grupo se quiser e marque **Salvar senha no cofre do sistema** para não digitar a senha da próxima vez. A janela também tem **Salvar como nova**, para guardar uma cópia sem mudar a original.
+
+Para criar uma conexão sem conectar antes, use **Nova conexão…**.
+
+### O painel Conexões
+
+Abra com <Atalho acao="ShowConnections" /> (**Mostrar conexões**) ou pelo ícone da barra lateral. No VS Code, é a view **Conexões** da barra **DB Modeling**.
+
+- **Buscar conexões** filtra a lista.
+- **Abrir** conecta e lê o esquema; também dá para usar **Conectar a…** na paleta.
+- No menu de cada conexão: **Editar**, **Renomear**, **Duplicar**, **Mover para grupo…**, **Copiar string mascarada** (a senha vira `***`) e **Apagar**.
+- **Novo grupo…** cria uma pasta. Apagar um grupo move as conexões dele para **Sem grupo**.
+- Depois de apagar uma conexão ou um grupo, um aviso com **Desfazer** fica alguns segundos na tela. No VS Code, use **Desfazer ação de conexões**.
+
+### Reimportar e comparar com o banco de origem
+
+Um documento que veio de uma conexão salva lembra de onde veio. Com ele aberto, a paleta oferece:
+
+- **Reimportar do banco** (no Desktop, **Reimportar da conexão salva**): lê o banco de novo e oferece **Substituir** ou **Inserir**, como na primeira vez. Se você editou a conexão depois da importação, o app avisa e usa os dados atuais.
+- **Comparar com banco de origem** (no Desktop, **Comparar drift com conexão salva**): abre o modo Comparar entre o documento e o banco, para ver o drift e [gerar a migração](migracoes-e-drift).
+
+### Onde ficam os dados
+
+| | Lista de conexões | Senha |
+|---|---|---|
+| Desktop e `dbml run` | `connections.json` em `~/.config/db-modeling` (Linux e macOS; ou `$XDG_CONFIG_HOME/db-modeling`) ou `%APPDATA%\db-modeling` (Windows). A variável `DBML_CONFIG_DIR` troca a pasta. | Cofre do sistema: Keychain no macOS, Gerenciador de Credenciais no Windows, Secret Service (GNOME Keyring, KWallet) no Linux. |
+| VS Code | Armazenamento da extensão. | `SecretStorage` do VS Code. |
+
+O Desktop e o `dbml run` da mesma máquina leem o mesmo `connections.json`.
+
+- **Cofre de senhas do sistema indisponível**: a máquina não tem cofre (um contêiner Docker ou um Linux sem Secret Service, por exemplo). A conexão é salva sem senha, e você digita a senha ao abrir.
+- **Senha salva não encontrada no cofre**: a senha sumiu do cofre. O app abre a janela de conexão para você digitar de novo e atualizar a senha salva.
+- **TLS fraco em host remoto**: a conexão salva vai para um host que não é local com TLS `disable` (sem criptografia) ou `require` (sem conferir o certificado), ou, no SQL Server, confiando em qualquer certificado. A senha pode viajar sem verificação, então o app pergunta antes de conectar (**Conectar assim mesmo**). Prefira `verify` ou `auto` (veja [Opções de TLS](#opções-de-tls)).
+
 ## Se algo der errado
 
 O app traduz o erro do driver em uma mensagem curta. Use **Detalhes** na janela para ver o texto original.
