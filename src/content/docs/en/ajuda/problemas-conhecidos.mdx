@@ -84,6 +84,26 @@ You ran `dbml` without a file and with no previous session. Pass the file or fol
 
 `export`, `docs` and `import` do not overwrite an existing file. Use another name in `-o` or `--force`.
 
+## Live rooms
+
+### Room opened on the Web with your own relay: the guest joins empty
+
+Seen in the v0.9.6 tests: with `dbml run` hosting an **E2EE Relay** or **P2P room** on a relay of your own (`dbml relay`), the guest joins (the counter shows Live 2) but gets an empty diagram. The Host screen then shows only the tables created in the room, the Host's edits do not reach the guests, and nothing is written to the file. **Save** answers `Document changed outside this editor; reload or reconcile changes`.
+
+Your file on disk is not changed. Until this is fixed in the app ([dbmodeling/dbml#259](https://github.com/dbmodeling/dbml/issues/259)):
+
+- End the room and reload the Host tab to get back to the file.
+- Host the relay room from the **Desktop app**: in the same tests, the Desktop room with your own relay worked, including with guests on the Web.
+- Or open the room from the Web without your own relay: the **P2P room** with the relay field empty and the **Direct P2P room** (no server) worked in the same tests.
+
+### "Read-only (Viewer)" when you try to edit
+
+You joined with the **Viewer** link. Ask the Host for the **Editor** link, leave the room, and join again (see [Roles](../guias/colaboracao-ao-vivo#roles-host-editor-and-viewer)).
+
+### "Could not register the room on the relay: …"
+
+The relay refused the new room. Check the relay URL and, if it was started with `--secret`, enter the same secret (see [Your own relay with a secret](../guias/colaboracao-ao-vivo#your-own-relay-with-a-secret)).
+
 ## Database connection
 
 Schema import reads only the catalog, never the data.
@@ -106,7 +126,7 @@ There is no direct connection to Oracle. The option shows as "Oracle (coming soo
 
 - **Untrusted workspace.** Message: `Database connection is disabled in untrusted workspaces. Trust this workspace to use it.` Compare mode has its own: `Compare mode is disabled in untrusted workspaces. Trust this workspace to use it.` Trust the workspace (**Manage Workspace Trust**) to use these features. The canvas and editor work without trust.
 - **Virtual workspace** (vscode.dev, remote repository). The database connection is unavailable.
-- **CLI not found.** Message: ``The dbml CLI ("dbml") was not found. Install it from https://github.com/dbmodeling/dbml/releases (or run the install script from the README) and make sure it is on PATH, or set "dbmodeling.cliPath".`` Install the CLI or point `dbmodeling.cliPath` to the binary.
+- **CLI not found.** Message: ``The dbml CLI ("dbml") was not found. The dbml CLI ships with the DB Modeling desktop app (and updates with it); get it from https://github.com/dbmodeling/dbml/releases/latest and make sure dbml is on PATH, or set "dbmodeling.cliPath".`` The extension also shows a notice with a **Download the app** button. The CLI only comes with the Desktop app: install the app (on Windows, with the `.exe`, because the Microsoft Store copy does not include the CLI) or point `dbmodeling.cliPath` at `dbml` (see [Where the `dbml` CLI lives](../comecar/instalacao#where-the-dbml-cli-lives)).
 - **Old CLI.** Message: ``dbml CLI X is too old; this extension needs 0.1.4 or newer.`` Update the CLI.
 - **Confirmation for another CLI path.** With `dbmodeling.cliPath` different from `dbml`, the extension asks once per path: ``DB Modeling will run "<path>" (dbmodeling.cliPath) and send it your database password. Allow?`` If you decline, ``Running "<path>" is not allowed. Change dbmodeling.cliPath or confirm the prompt.`` appears. It only works in user settings; a workspace cannot set this path.
 
