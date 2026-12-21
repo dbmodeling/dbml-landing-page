@@ -3,7 +3,8 @@
 //
 //   node scripts/sync-release.mjs --repo <checkout do dbml na tag> --cli <binário dbml da release>
 //     copia assets/product-guide.json (página Novidades), gera gerado/vscode.json do
-//     vscode-extension/package.json e atualiza gerado/cli.json com a ajuda da CLI.
+//     vscode-extension/package.json, gera gerado/acoes.json dos catálogos de ações do Desktop e da
+//     Web e atualiza gerado/cli.json com a ajuda da CLI.
 //     Sai com código 1 se alguma página ainda citar configuração ou comando removido.
 //
 //   node scripts/sync-release.mjs --check [--expect v0.9.5]
@@ -14,6 +15,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { ACTIONS_SOURCES, buildActionsReference } from "./release-sync/acoes.mjs";
 import {
   buildVscodeReference,
   checkVersions,
@@ -28,12 +30,14 @@ const FILES = {
   productGuide: path.join(CONTENT_DIR, "product-guide.json"),
   cli: path.join(CONTENT_DIR, "gerado/cli.json"),
   vscode: path.join(CONTENT_DIR, "gerado/vscode.json"),
+  actions: path.join(CONTENT_DIR, "gerado/acoes.json"),
 };
 const PRODUCT = {
   productGuide: "assets/product-guide.json",
   vscodePackage: "vscode-extension/package.json",
   vscodeNlsPt: "vscode-extension/package.nls.pt-br.json",
   vscodeNlsEn: "vscode-extension/package.nls.json",
+  ...ACTIONS_SOURCES,
 };
 const STRICT = process.env.DOCS_STRICT === "1";
 
@@ -80,7 +84,7 @@ function mdxPages() {
   return pages;
 }
 
-function sync() {
+async function sync() {
   const repo = arg("--repo");
   const cli = arg("--cli");
   if (!repo || !cli) throw new Error("use --repo <checkout do dbml> --cli <binário dbml>, ou --check");
@@ -101,6 +105,13 @@ function sync() {
   );
   writeJson(FILES.vscode, vscode);
 
+  // Ações e atalhos (página Atalhos e tags <Atalho>)
+  const oldActions = existsSync(FILES.actions) ? readJson(FILES.actions) : null;
+  const actions = await buildActionsReference(repo, oldActions, (w) => console.warn(`[sync-release] ${w}`));
+  writeJson(FILES.actions, actions);
+  const actionIds = new Set(actions.acoes.map((a) => a.id));
+  const removedActions = (oldActions?.acoes ?? []).map((a) => a.id).filter((id) => !actionIds.has(id));
+
   // CLI
   const version = cliVersion(cli);
   const topShort = runHelp(cli, ["-h"]);
@@ -110,7 +121,9 @@ function sync() {
   const { reference, report } = mergeCliReference(readJson(FILES.cli), help, version);
   writeJson(FILES.cli, reference);
 
-  console.log(`[sync-release] Novidades até ${guide.releases?.[0]?.version}, VS Code ${vscode.versao}, CLI ${version}`);
+  console.log(
+    `[sync-release] Novidades até ${guide.releases?.[0]?.version}, VS Code ${vscode.versao}, CLI ${version}, ${actions.acoes.length} ações`,
+  );
   for (const [kind, items] of Object.entries(report)) {
     if (items.length) console.log(`[sync-release] CLI ${kind}: ${items.join(", ")}`);
   }
@@ -119,12 +132,17 @@ function sync() {
   const stale = findStaleReferences(mdxPages(), removedVscodeKeys(oldVscode, vscode));
   for (const p of problems) console.error(`[sync-release] ${p}`);
   for (const s of stale) console.error(`[sync-release] página cita algo removido: ${s}`);
-  if (problems.length || stale.length) process.exit(1);
+  const staleActions = [];
+  for (const [page, text] of Object.entries(mdxPages())) {
+    for (const id of removedActions) if (text.includes(`acao="${id}"`)) staleActions.push(`${page}: <Atalho acao="${id}">`);
+  }
+  for (const s of staleActions) console.error(`[sync-release] página cita ação removida: ${s}`);
+  if (problems.length || stale.length || staleActions.length) process.exit(1);
 }
 
 try {
   if (process.argv.includes("--check")) check();
-  else sync();
+  else await sync();
 } catch (err) {
   console.error(`[sync-release] ${err.message}`);
   process.exit(1);
