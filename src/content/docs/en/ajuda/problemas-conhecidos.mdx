@@ -68,7 +68,7 @@ There are too many connections open to the server. Close canvas tabs or raise th
 
 ### "Disconnected from the server. Edits will not be saved." (connection refused)
 
-The canvas lost its WebSocket to `dbml run`: the server was stopped (Ctrl+C), the machine slept or the network dropped. The banner changes to "Reconnecting to the server…". Run `dbml run` again and open the new URL. Edits made during the outage were not saved.
+The canvas lost its WebSocket to `dbml run`: the server was stopped (Ctrl+C), the machine slept or the network dropped. The banner changes to "Reconnecting to the server…". Run `dbml run` again and open the new URL. Edits made during the outage were not written to the file, but they were kept in a draft in this browser: when you reopen the document, use **Restore** on the notice or **Restore local draft** in the palette (see [Local draft](../guias/editar-canvas-e-codigo#7-save)).
 
 If reconnecting fails with ``Connection lost; reconnect and save again``, reload the page.
 

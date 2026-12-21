@@ -68,7 +68,7 @@ Há conexões demais abertas ao servidor. Feche abas do canvas ou aumente o limi
 
 ### "Sem conexão com o servidor. Edições não serão salvas." (conexão recusada)
 
-Mensagem em inglês: `Disconnected from the server. Edits will not be saved.` O canvas perdeu o WebSocket com o `dbml run`: o servidor foi encerrado (Ctrl+C), a máquina dormiu ou a rede caiu. A faixa muda para "Reconectando ao servidor…". Rode `dbml run` de novo e abra a URL nova. As edições feitas durante a queda não foram salvas.
+Mensagem em inglês: `Disconnected from the server. Edits will not be saved.` O canvas perdeu o WebSocket com o `dbml run`: o servidor foi encerrado (Ctrl+C), a máquina dormiu ou a rede caiu. A faixa muda para "Reconectando ao servidor…". Rode `dbml run` de novo e abra a URL nova. As edições feitas durante a queda não foram gravadas no arquivo, mas ficaram num rascunho deste navegador: ao reabrir o documento, use **Restaurar** no aviso ou **Restaurar rascunho local** na paleta (veja [Rascunho local](../guias/editar-canvas-e-codigo#7-salve)).
 
 Se a reconexão falha com ``Connection lost; reconnect and save again`` (em pt-BR, "Conexão interrompida. Reconecte e salve novamente."), recarregue a página.
 
