@@ -40,6 +40,11 @@ Feche o app antes de editar o arquivo: ele regrava `settings.txt` quando você m
 | `onboarding_done` | `true` ou `false` | `false` | Marca o tour guiado como concluído. |
 | `last_seen_version` | texto de até 32 caracteres | ausente | Última versão cujas Novidades você viu. |
 | `auto_update` | `true` ou `false` | `true` | Checagem automática de atualização. Só o valor `false` desliga; qualquer outro texto mantém ligado. |
+| `collab_display_name` | texto | ausente | Seu nome nas [salas ao vivo](../guias/colaboracao-ao-vivo). |
+| `collab_relay_url` | URL de até 512 caracteres | ausente | Relay E2EE usado ao hospedar uma sala com relay. |
+| `collab_relay_secret` | texto de até 256 caracteres | ausente | Segredo do relay (o mesmo do `dbml relay --secret`). Vazio, a sala é registrada sem segredo. |
+| `collab.p2p.allowAsGuest` | `true` ou `false` | `true` | Tentar conexão direta (P2P) ao entrar numa sala. Só o valor `false` desliga. |
+| `collab.p2p.stunServers` | lista `stun:host:porta` separada por vírgula, ou `[]` | Cloudflare e Google | Servidores STUN do P2P. `[]` desliga o STUN e deixa o P2P só na rede local ou VPN. |
 
 Linhas desconhecidas são ignoradas.
 

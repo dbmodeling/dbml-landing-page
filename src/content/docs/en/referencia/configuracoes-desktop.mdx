@@ -40,6 +40,11 @@ Close the app before editing the file: it rewrites `settings.txt` when you chang
 | `onboarding_done` | `true` or `false` | `false` | Marks the guided tour as finished. |
 | `last_seen_version` | text up to 32 characters | absent | Last version whose What's New you saw. |
 | `auto_update` | `true` or `false` | `true` | Automatic update check. Only the value `false` turns it off; any other text keeps it on. |
+| `collab_display_name` | text | absent | Your name in [live rooms](../guias/colaboracao-ao-vivo). |
+| `collab_relay_url` | URL up to 512 characters | absent | E2EE relay used when hosting a room with a relay. |
+| `collab_relay_secret` | text up to 256 characters | absent | Relay secret (the same as `dbml relay --secret`). Empty registers the room with no secret. |
+| `collab.p2p.allowAsGuest` | `true` or `false` | `true` | Try a direct (P2P) connection when joining a room. Only the value `false` turns it off. |
+| `collab.p2p.stunServers` | comma-separated `stun:host:port` list, or `[]` | Cloudflare and Google | P2P STUN servers. `[]` turns STUN off and keeps P2P on the local network or VPN only. |
 
 Unknown lines are ignored.
 

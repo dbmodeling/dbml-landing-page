@@ -84,10 +84,40 @@ Abra um `.dbml` e execute os comandos **DB Modeling** na paleta (`Ctrl+Shift+P`)
 No VS Code desktop, o modo P2P usa a CLI `dbml` instalada (ou configurada em `dbmodeling.cliPath`). Sem a CLI — ou em `vscode.dev` — a sala funciona normalmente via relay.
 </Modalidade>
 
+## Papéis: Host, Editor e Viewer
+
+O papel vem do link que a pessoa abriu, não de um ajuste dentro da sala.
+
+| Papel | Quem é | O que pode fazer |
+| --- | --- | --- |
+| **Host** | Quem abriu a sala. | Tudo. É o único que grava o `.dbml` e o sidecar no disco, e o único que encerra a sala (**Encerrar sala**). |
+| **Editor** | Quem entrou pelo link de **Editor**. | Editar no canvas e no texto, mover tabelas, mudar cores e recolher grupos. Tudo chega aos outros e ao arquivo do Host. |
+| **Viewer** | Quem entrou pelo link de **Viewer**. | Ver o diagrama ao vivo, selecionar, buscar e **Seguir** outra pessoa. Não edita: arrastar ou mudar algo mostra **Somente leitura (Viewer)** e nada muda. |
+
+- **Trocar o papel de alguém:** não há botão para isso. Mande o outro link e peça para a pessoa sair (**Sair da sala**) e entrar de novo.
+- **Desfazer numa sala:** desfazer e refazer valem para o canvas, mas não reescrevem o texto, para não apagar o que os outros fizeram. Corrija o texto no editor.
+- **Host fora do ar:** os outros veem **Host desconectado — gravação em disco pausada**. Ninguém perde o que está na tela, mas nada é gravado até o Host voltar. Quando o Host encerra, os outros veem **A sala ao vivo foi encerrada pelo Host**.
+
 ## Sala P2P com relay vs. Sala P2P direta
 
 - **Com relay de sinalização:** o convidado entra pelo relay e negocia automaticamente um WebRTC DataChannel direto com o Host. Se a conexão direta falhar ou cair, a sala continua pelo relay sem perder edições. Você pode voltar ao relay manualmente com <Atalho acao="CollabForceRelay" />.
 - **P2P direta (sem servidor):** o Host gera um convite de uso único (texto e QR code, válido por 10 minutos) com **Convidar sem servidor** (<Atalho acao="CollabInviteDirect" />). O convidado cola o convite, recebe um código de resposta (`dbml-answer:...`) e devolve ao Host, que o cola em **Aceitar resposta** (<Atalho acao="CollabAcceptDirectAnswer" />). Se a conexão cair no Desktop, CLI ou VS Code, o app tenta reconectar automaticamente até **3 vezes** sem precisar trocar novos códigos.
+
+## Relay próprio com segredo
+
+Um `dbml relay` aberto na internet aceita sala de qualquer pessoa. Para só o seu time criar salas, suba o relay com um segredo:
+
+```bash
+dbml relay --host 0.0.0.0 --port 8080 --trust-proxy --secret "um-segredo-longo"
+# ou: DBML_RELAY_SECRET="um-segredo-longo" dbml relay ...
+```
+
+Com `--secret`, o relay só registra uma sala nova (`POST /api/relay/rooms`) quando o Host manda o mesmo segredo. Quem entra pelo link não precisa dele. Onde o Host informa o segredo:
+
+- **Web (`dbml run`):** `dbml run schema.dbml --share --relay https://relay.exemplo.com --relay-secret "um-segredo-longo"`, ou a variável `DBML_RELAY_SECRET`. Abrindo a sala pelo popover **Ao vivo**, preencha **Segredo do relay (opcional)**: ele fica só na memória da aba.
+- **Desktop:** a chave `collab_relay_secret` em `settings.txt`, junto com `collab_relay_url` (veja [Configurações do Desktop](../referencia/configuracoes-desktop)).
+
+Se o segredo faltar ou estiver errado, o painel do Host mostra **Não foi possível registrar a sala no relay: …** em vez de ficar em **Aguardando participantes…**.
 
 ## Privacidade e STUN
 
