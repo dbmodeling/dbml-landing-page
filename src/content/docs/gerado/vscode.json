@@ -1,5 +1,5 @@
 {
-  "versao": "0.9.5",
+  "versao": "0.9.6",
   "comandos": [
     {
       "id": "dbmodeling.openWorkbench",
@@ -14,6 +14,11 @@
     {
       "id": "dbmodeling.openSample",
       "titulo": "Ver exemplo",
+      "categoria": "DB Modeling"
+    },
+    {
+      "id": "dbmodeling.reportIssue",
+      "titulo": "Reportar problema",
       "categoria": "DB Modeling"
     },
     {
