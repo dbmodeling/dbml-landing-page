@@ -12,6 +12,8 @@ Você gera scripts SQL `ALTER` para levar um banco de uma versão do esquema par
 O DB Modeling **gera** o script de migração e **lê** o catálogo do banco em modo somente leitura. Ele nunca executa migrações nem escreve no seu banco de dados.
 </Aviso>
 
+<Demo nome="migracao" alt="No dbml run 0.9.6, com a tabela avaliacoes e a coluna clientes.telefone novas, Comparar com o git HEAD mostra 3 adições; Gerar migração mostra o script em PostgreSQL, depois em MySQL; Desfazer (down) lista os avisos de remoção da tabela e da coluna; Aplicar (up) e Copiar mostram o aviso Script copiado." legenda="Gravado no dbml run, versão 0.9.6, com a interface em inglês." />
+
 ## Para que serve, em poucas palavras
 
 Você mudou o modelo (acrescentou uma coluna, criou uma tabela, trocou um tipo) e agora precisa levar essa mudança para o banco de verdade. A migração é o script SQL que faz isso. O **up** aplica a mudança, e o **down** desfaz, para o caso de precisar voltar atrás. O **drift** é a pergunta contrária: o banco que está rodando ainda bate com o modelo, ou alguém mudou algo direto nele?
