@@ -12,6 +12,8 @@ Generate SQL `ALTER` scripts to move a database from one schema version to anoth
 DB Modeling **generates** migration scripts and **reads** the database catalog in read-only mode. It never runs migrations or writes to your database.
 </Aviso>
 
+<Demo nome="migracao" alt="In dbml run 0.9.6, with a new avaliacoes table and a new clientes.telefone column, Compare with git HEAD shows 3 additions; Generate migration shows the script in PostgreSQL, then MySQL; Revert (down) lists the warnings about dropping the table and the column; Apply (up) and Copy show the Script copied notice." legenda="Recorded in dbml run, version 0.9.6." />
+
 ## What it is for, in a few words
 
 You changed the model (added a column, created a table, changed a type) and now need to take that change to the real database. A migration is the SQL script that does it. **Up** applies the change, and **down** reverts it, in case you need to go back. **Drift** asks the opposite question: does the running database still match the model, or did someone change it directly?
