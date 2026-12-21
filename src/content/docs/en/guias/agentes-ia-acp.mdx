@@ -38,7 +38,7 @@ Agent settings stay **local to your machine** and are never written into `.dbml`
 
 The extension uses the same core as Desktop and Web: it starts `dbml acp-bridge` in the background and shows the **Agent** view in the **DB Modeling** side bar.
 
-- **Needs the `dbml` CLI on your `PATH`.** The extension does not ship the executable. It comes with the Desktop app ([Windows](../comecar/instalacao-windows) via the `.exe` installer, [macOS](../comecar/instalacao-macos), and [Linux](../comecar/instalacao-linux-script)); the Microsoft Store copy does not include the CLI. Without the app, use the [standalone CLI](../comecar/instalacao#the-dbml-cli-without-the-app). Without `dbml`, the view tells you so and no process is started.
+- **Needs the `dbml` CLI on your `PATH`.** The extension does not ship the executable. It comes with the Desktop app ([Windows](../comecar/instalacao-windows) via the `.exe` installer, [macOS](../comecar/instalacao-macos), and [Linux](../comecar/instalacao-linux-script)); the Microsoft Store copy does not include the CLI. The CLI is not distributed on its own (see [Where the `dbml` CLI lives](../comecar/instalacao#where-the-dbml-cli-lives)). Without `dbml`, the view tells you so and no process is started.
 - **Commands** (VS Code palette): **Agent: Show Agent View**, **Agent: Connect Agent**, **Agent: Cancel Agent Turn**, **Agent: Disconnect Agent**, and **Agent: Authenticate Agent**.
 - **Agent writes** land as edits to the open file, so `Ctrl+Z` undoes them.
 - **Not in the VS Code view yet:** agent mode and configuration pickers, saved session history, and Markdown-formatted replies (text is shown plain).

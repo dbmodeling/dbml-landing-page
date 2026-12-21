@@ -44,18 +44,12 @@ App Desktop (só Apple Silicon):
 brew install --cask dbmodeling/tap/db-modeling
 ```
 
-CLI `dbml` sozinha (macOS e Linux), sem o app:
-
-```bash
-brew install dbmodeling/tap/dbml
-```
-
 O que vale saber:
 
 - **Mac Intel.** O cask recusa a instalação, porque não há build para Intel.
 - **App sem notarização.** O app não é assinado nem notarizado pela Apple. Se o macOS disser que ele está danificado, veja [Problemas conhecidos](#problemas-conhecidos).
-- **Atualizar.** O app instalado pelo Homebrew continua se atualizando sozinho, então o `brew upgrade` não o reinstala. A CLI se atualiza com `brew upgrade dbml`.
-- **Com o `.pkg` também instalado**, pode haver dois `dbml` no `PATH`. Fique com um só.
+- **Atualizar.** O app instalado pelo Homebrew continua se atualizando sozinho, então o `brew upgrade` não o reinstala.
+- **CLI `dbml`.** O cask instala só o app: a CLI fica dentro dele, em `/Applications/DB Modeling.app/Contents/MacOS/dbml`, fora do `PATH`. Para ter o comando `dbml` no terminal, veja [Onde fica a CLI `dbml`](instalacao#onde-fica-a-cli-dbml). Não existe fórmula separada da CLI.
 
 ## Conferir o SHA-256
 
@@ -89,14 +83,14 @@ dbml X.Y.Z
 db-modeling X.Y.Z
 ```
 
-Com o `.dmg`, abra o app pelo Launchpad. O comando `dbml` só existe com o `.pkg`.
+Com o `.dmg`, abra o app pelo Launchpad. O comando `dbml` só fica no `PATH` com o `.pkg`. Com o `.dmg`, ele fica dentro do app (veja [Onde fica a CLI `dbml`](instalacao#onde-fica-a-cli-dbml)).
 
 ## Atualizar
 
 - **Pelo app.** O app Desktop checa ao abrir e a cada hora, troca os arquivos e mostra **Reiniciar para atualizar**. Para checar na hora, use **Verificar atualizações** na paleta de comandos (<Atalho acao="OpenPalette" />).
 - **Manual.** Baixe o `.pkg` ou o `.dmg` novo e instale por cima.
 - **CLI `dbml`.** Não se atualiza sozinha. Reinstale com o `.pkg` novo ou rode o `install.sh` de novo.
-- **Homebrew.** O app se atualiza sozinho, como nos outros formatos. A CLI da fórmula se atualiza com `brew upgrade dbml`.
+- **Homebrew.** O app se atualiza sozinho, como nos outros formatos, e a CLI de dentro dele vai junto.
 
 Veja também [Atualizações](../ajuda/atualizacoes).
 
@@ -106,7 +100,7 @@ Veja também [Atualizações](../ajuda/atualizacoes).
 bash install.sh --uninstall
 ```
 
-Pelo Homebrew: `brew uninstall --cask db-modeling` e `brew uninstall dbml`.
+Pelo Homebrew: `brew uninstall --cask db-modeling`.
 
 O `install.sh --uninstall` remove `/Applications/DB Modeling.app`, `/usr/local/bin/dbml` e `/usr/local/bin/db-modeling` (pede `sudo`). Sem o script, apague esses três itens à mão. Suas preferências ficam em `~/.config/db-modeling/settings.txt`.
 
