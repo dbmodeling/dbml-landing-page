@@ -38,8 +38,17 @@ Feche o app antes de editar o arquivo: ele regrava `settings.txt` quando você m
 | `sidebar_open` | `true` ou `false` | `false` | Barra lateral aberta. |
 | `inspector_open` | `true` ou `false` | `true` | Inspector aberto. |
 | `onboarding_done` | `true` ou `false` | `false` | Marca o tour guiado como concluído. |
+| `sample_shown` | `true` ou `false` | `false` | Marca que o exemplo (`example.dbml`) já abriu sozinho uma vez. |
 | `last_seen_version` | texto de até 32 caracteres | ausente | Última versão cujas Novidades você viu. |
 | `auto_update` | `true` ou `false` | `true` | Checagem automática de atualização. Só o valor `false` desliga; qualquer outro texto mantém ligado. |
+| `export_sql_records` | `true` ou `false` | `false` | Exportar SQL inclui os `INSERT` dos blocos `Records`. Só o valor `true` liga. |
+| `acp_command` | texto de até 512 caracteres | ausente | Comando do [agente ACP](../guias/agentes-ia-acp). |
+| `acp_args` | texto de até 512 caracteres | ausente | Argumentos do agente ACP, separados por espaço. |
+| `acp_label` | texto de até 512 caracteres | ausente | Nome do agente ACP mostrado no painel. |
+| `rail_side` | `left` ou `right` | `left` | Lado da barra de ícones e do painel lateral. O Inspector fica do outro lado. |
+| `tools_dock` | `left`, `right`, `top` ou `bottom` | `left` | Borda do canvas onde fica a ilha de ferramentas. |
+| `tools_collapsed` | `true` ou `false` | `false` | Ilha de ferramentas recolhida a um botão. |
+| `rail_hidden` | lista separada por vírgula | vazia | Botões ocultos da barra de ícones: `files`, `schema`, `problems`, `editor`, `connect`, `import`, `export-dbml`, `export-code`, `export-image`, `agent`, `theme` e `shortcuts`. A paleta e a aparência nunca ficam ocultas. |
 | `collab_display_name` | texto | ausente | Seu nome nas [salas ao vivo](../guias/colaboracao-ao-vivo). |
 | `collab_relay_url` | URL de até 512 caracteres | ausente | Relay E2EE usado ao hospedar uma sala com relay. |
 | `collab_relay_secret` | texto de até 256 caracteres | ausente | Segredo do relay (o mesmo do `dbml relay --secret`). Vazio, a sala é registrada sem segredo. |

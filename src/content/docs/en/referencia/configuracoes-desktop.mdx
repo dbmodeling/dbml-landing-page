@@ -38,8 +38,17 @@ Close the app before editing the file: it rewrites `settings.txt` when you chang
 | `sidebar_open` | `true` or `false` | `false` | Sidebar open. |
 | `inspector_open` | `true` or `false` | `true` | Inspector open. |
 | `onboarding_done` | `true` or `false` | `false` | Marks the guided tour as finished. |
+| `sample_shown` | `true` or `false` | `false` | Marks that the example (`example.dbml`) already opened on its own once. |
 | `last_seen_version` | text up to 32 characters | absent | Last version whose What's New you saw. |
 | `auto_update` | `true` or `false` | `true` | Automatic update check. Only the value `false` turns it off; any other text keeps it on. |
+| `export_sql_records` | `true` or `false` | `false` | SQL export includes the `INSERT`s of `Records` blocks. Only the value `true` turns it on. |
+| `acp_command` | text up to 512 characters | absent | Command of the [ACP agent](../guias/agentes-ia-acp). |
+| `acp_args` | text up to 512 characters | absent | ACP agent arguments, separated by spaces. |
+| `acp_label` | text up to 512 characters | absent | ACP agent name shown in the panel. |
+| `rail_side` | `left` or `right` | `left` | Side of the icon bar and the side panel. The Inspector goes on the other side. |
+| `tools_dock` | `left`, `right`, `top`, or `bottom` | `left` | Canvas edge where the tools island sits. |
+| `tools_collapsed` | `true` or `false` | `false` | Tools island collapsed to a single button. |
+| `rail_hidden` | comma-separated list | empty | Hidden icon bar buttons: `files`, `schema`, `problems`, `editor`, `connect`, `import`, `export-dbml`, `export-code`, `export-image`, `agent`, `theme`, and `shortcuts`. The palette and appearance buttons are never hidden. |
 | `collab_display_name` | text | absent | Your name in [live rooms](../guias/colaboracao-ao-vivo). |
 | `collab_relay_url` | URL up to 512 characters | absent | E2EE relay used when hosting a room with a relay. |
 | `collab_relay_secret` | text up to 256 characters | absent | Relay secret (the same as `dbml relay --secret`). Empty registers the room with no secret. |
