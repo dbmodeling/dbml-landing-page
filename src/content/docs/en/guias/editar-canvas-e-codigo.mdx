@@ -64,10 +64,25 @@ In VS Code, opening a `.dbml` file shows **two tabs: the text and the diagram** 
 1. Create a table with <Atalho acao="NewTable" /> (**New table**) and an enum with <Atalho acao="NewEnum" /> (**New enum**).
 2. Click a table to open the inspector. Toggle the panel with <Atalho acao="ToggleInspector" /> (**Toggle inspector**).
 3. In the inspector, edit the table name, color, group and note. Under **COLUMNS**, open a column to change its type, flags (PK, FK, not null, unique), default value, check and note — or reorder columns directly in the list. Under **INDEXES**, add indexes and pick the type.
-4. Create a relationship by dragging from a column to another table. To delete it, select the relationship and press `Del`: this removes the line and the FK column.
+4. Create a relationship in one of the two ways in [Relationships and foreign keys](#relationships-and-foreign-keys), just below. To delete it, select the relationship and press `Del`: this removes the line and the FK column.
 5. Rename the selected table with <Atalho acao="RenameSelected" /> (**Rename table**) and delete it with <Atalho acao="DeleteSelection" /> (**Delete selected tables**).
 6. Copy (<Atalho acao="CopyTables" />), cut (<Atalho acao="CutTables" />), paste (<Atalho acao="PasteTables" />), duplicate (<Atalho acao="DuplicateTables" />) and select all tables (<Atalho acao="SelectAllTables" />) across all targets. Copying puts pure DBML on the clipboard, and pasting cascades copies so they do not overlap.
 7. Right-click a table or the canvas background — or press <Atalho acao="OpenContextMenu" /> — to open the context menu with quick actions.
+
+#### Relationships and foreign keys
+
+**By dragging.** Drag from a column to the other table. Since 0.9.6, where you drop decides the target:
+
+- **On a column:** the relationship links exactly those two columns.
+- **On the table header:** the relationship links to its primary key.
+
+**By ticking FK in the inspector.** Open the column under **COLUMNS** and turn on the **FK** flag. The app picks the target like this:
+
+- **From the column name**, when only one table fits: `customer_id` or `id_customer` goes to `customer` or `customers`; `category_id` goes to `categories`. The relationship links to that table's primary key (or to `id` if it has no PK). The app never guesses the first table on the list.
+- **With the target picker**, when the name is not enough: the inspector shows **Target table**, with a field to filter and one button per table. Pick one, or click **Cancel**. On Desktop, the notice **Pick the FK target table · Esc cancels** appears, and `Esc` cancels.
+- **With no possible target**, when there is no other table or the column is the table's own primary key: the app shows **Drag from the column to the target table to create the FK** and creates nothing.
+
+In every case the text gets a `Ref: table.column > target.pk`. To change the target, turn the **FK** flag off (this deletes the relationship) and on again, or edit the `Ref` in the text. It works the same on Desktop, Web, and VS Code.
 
 ### 3. Use column presets
 
