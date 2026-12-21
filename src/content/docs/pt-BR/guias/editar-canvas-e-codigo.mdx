@@ -64,10 +64,25 @@ No VS Code, abrir um arquivo `.dbml` mostra **duas abas: o texto e o diagrama** 
 1. Crie uma tabela com <Atalho acao="NewTable" /> (**Nova tabela**) e um enum com <Atalho acao="NewEnum" /> (**Novo enum**).
 2. Clique em uma tabela para abrir o inspector. Alterne o painel com <Atalho acao="ToggleInspector" /> (**Alternar inspector**).
 3. No inspector, edite o nome, a cor, o grupo e a nota da tabela. Em **COLUNAS**, abra uma coluna para mudar tipo, flags (PK, FK, not null, unique), valor padrão, check e nota — ou reordene as colunas diretamente pela lista. Em **ÍNDICES**, adicione índices e escolha o tipo.
-4. Crie uma relação arrastando de uma coluna até outra tabela. Para apagar, selecione a relação e use `Del`: isso remove a linha e a coluna FK.
+4. Crie uma relação de um dos dois jeitos de [Relações e chaves estrangeiras](#relações-e-chaves-estrangeiras), logo abaixo. Para apagar, selecione a relação e use `Del`: isso remove a linha e a coluna FK.
 5. Renomeie a tabela selecionada com <Atalho acao="RenameSelected" /> (**Renomear tabela**) e exclua com <Atalho acao="DeleteSelection" /> (**Excluir tabelas selecionadas**).
 6. Copie (<Atalho acao="CopyTables" />), recorte (<Atalho acao="CutTables" />), cole (<Atalho acao="PasteTables" />), duplique (<Atalho acao="DuplicateTables" />) e selecione todas as tabelas (<Atalho acao="SelectAllTables" />) em qualquer modalidade. Copiar coloca DBML puro na área de transferência e colar posiciona as cópias em cascata sem sobrepor.
 7. Clique com o botão direito em uma tabela ou no fundo do canvas — ou pressione <Atalho acao="OpenContextMenu" /> — para abrir o menu de contexto com as ações principais.
+
+#### Relações e chaves estrangeiras
+
+**Arrastando.** Arraste de uma coluna até a outra tabela. Desde a 0.9.6, onde você solta decide o destino:
+
+- **Sobre uma coluna:** a relação liga exatamente essas duas colunas.
+- **No cabeçalho da tabela:** a relação liga à chave primária dela.
+
+**Marcando FK no inspector.** Abra a coluna em **COLUNAS** e ligue a flag **FK**. O app escolhe o destino assim:
+
+- **Pelo nome da coluna**, quando só uma tabela serve: `cliente_id` ou `id_cliente` vai para `cliente` ou `clientes`; `category_id` vai para `categories`. A relação liga à chave primária dessa tabela (ou a `id`, se ela não tiver PK). O app nunca chuta a primeira tabela da lista.
+- **Com o seletor de destino**, quando o nome não basta: o inspector mostra **Tabela de destino**, com um campo para filtrar e um botão por tabela. Escolha uma, ou clique em **Cancelar**. No Desktop, o aviso **Escolha a tabela de destino da FK · Esc cancela** aparece, e `Esc` cancela.
+- **Sem destino possível**, quando não há outra tabela ou a coluna é a chave primária da própria tabela: o app mostra **Arraste da coluna até a tabela de destino para criar a FK** e não cria nada.
+
+Em todos os casos o texto ganha um `Ref: tabela.coluna > destino.pk`. Para trocar o destino, desligue a flag **FK** (isso apaga a relação) e ligue de novo, ou edite o `Ref` no texto. Funciona igual no Desktop, na Web e no VS Code.
 
 ### 3. Use os presets de coluna
 
