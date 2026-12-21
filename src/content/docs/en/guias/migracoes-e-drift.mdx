@@ -42,6 +42,26 @@ The public demo does no migrations and can't compare with git, because it runs w
 - **Pull to model** edits the `.dbml` file with minimal patches preserving comments and formatting, and counts as a single undo step (<Atalho acao="Undo" />).
 - The comparison uses the catalog read at connection time; after changing the database, run the comparison again.
 
+### After generating the migration
+
+<Modalidade so="desktop,web">
+The Compare mode panel now shows the script:
+
+1. In **SQL dialect**, pick PostgreSQL, MySQL, SQLite, SQL Server, or Oracle. The script changes right away.
+2. In **Migration direction**, pick **Apply (up)** to bring the database to the model, or **Revert (down)** to go back.
+3. Read **Migration warnings**. Each destructive warning says what is lost, such as **Drops column customers.email and its data.**. When the app suspects a rename (**Looks like a rename: …**), tick **It was renamed** to generate a `RENAME` instead of drop and create; **Undo rename** takes it back.
+4. Use **Copy** to put the script on the clipboard (notice **Script copied**), or **Save .sql** to write a `migration.<dialect>.<up|down>.sql` file. In the palette, Desktop has the same commands: **Migration: copy script** and **Migration: save .sql script**.
+5. **Back to the differences** returns to the Compare mode list.
+
+If the model and the database already match, the panel says **Nothing changes in the database: there is nothing to migrate.**
+</Modalidade>
+
+<Modalidade so="vscode">
+**DB Modeling: Generate SQL Migration...** asks for the base `.dbml` file and the dialect. If there are possible renames, a list asks which ones really were renamed. The script opens in a new untitled SQL editor: first the `up` and then the `down`, commented out. Save it with `Ctrl+S` wherever you like. When there are destructive changes, a notice says how many.
+</Modalidade>
+
+DB Modeling never runs the script on the database. Review it and run it with your usual tool (see [Review before running](#review-before-running)).
+
 ## In the CLI and CI
 
 ```bash

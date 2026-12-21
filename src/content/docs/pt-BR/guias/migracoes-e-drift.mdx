@@ -42,6 +42,26 @@ A demo pública não faz migração nem compara com o git, porque roda sem proje
 - **Trazer para o modelo** aplica patches mínimos no `.dbml` preservando comentários e formatação, e conta como um único passo de desfazer (<Atalho acao="Undo" />).
 - A comparação usa o catálogo lido no momento da conexão; após alterar o banco, compare novamente.
 
+### Depois de gerar a migração
+
+<Modalidade so="desktop,web">
+O painel do modo Comparar passa a mostrar o script:
+
+1. Em **Dialeto SQL**, escolha PostgreSQL, MySQL, SQLite, SQL Server ou Oracle. O script muda na hora.
+2. Em **Sentido da migração**, escolha **Aplicar (up)** para levar o banco ao modelo, ou **Desfazer (down)** para voltar.
+3. Leia **Avisos da migração**. Cada aviso destrutivo diz o que se perde, como **Remove a coluna clientes.email com os dados dela.**. Quando o app desconfia de uma renomeação (**Parece uma renomeação: …**), marque **Foi renomeado** para gerar um `RENAME` em vez de apagar e criar; **Desfazer renomeação** volta atrás.
+4. Use **Copiar** para mandar o script para a área de transferência (aviso **Script copiado**), ou **Salvar .sql** para gravar um arquivo `migration.<dialeto>.<up|down>.sql`. Na paleta, o Desktop tem os mesmos comandos: **Migração: copiar o script** e **Migração: salvar o script .sql**.
+5. **Voltar às diferenças** volta para a lista do modo Comparar.
+
+Se o modelo e o banco já batem, o painel diz **Nada muda no banco: não há o que migrar.**
+</Modalidade>
+
+<Modalidade so="vscode">
+**DB Modeling: Gerar migração SQL...** pede o arquivo `.dbml` de base e o dialeto. Se houver possíveis renomeações, uma lista pergunta quais foram renomeadas de fato. O script abre num editor SQL novo, sem título: primeiro o `up` e depois o `down`, comentado. Salve com `Ctrl+S` onde quiser. Quando há mudanças destrutivas, um aviso diz quantas são.
+</Modalidade>
+
+O DB Modeling nunca executa o script no banco. Revise e rode com a sua ferramenta de costume (veja [Revisão antes de executar](#revisão-antes-de-executar)).
+
 ## Na linha de comando e em CI
 
 ```bash
