@@ -84,6 +84,26 @@ Rodou `dbml` sem arquivo e sem sessão anterior. Passe o arquivo ou a pasta: `db
 
 `export`, `docs` e `import` não sobrescrevem um arquivo existente. Use outro nome em `-o` ou `--force`.
 
+## Salas ao vivo
+
+### Sala aberta pela Web com um relay próprio: o convidado entra vazio
+
+Visto nos testes da v0.9.6: com `dbml run` hospedando uma sala **Relay E2EE** ou **Sala P2P** num relay seu (`dbml relay`), o convidado entra (o contador mostra Live 2), mas recebe o diagrama vazio. A tela do Host passa a mostrar só as tabelas criadas na sala, as edições do Host não chegam aos convidados e nada é gravado no arquivo. **Salvar** responde `Document changed outside this editor; reload or reconcile changes`.
+
+O seu arquivo no disco não é alterado. Enquanto isso não é corrigido no app ([dbmodeling/dbml#259](https://github.com/dbmodeling/dbml/issues/259)):
+
+- Encerre a sala e recarregue a aba do Host para voltar ao arquivo.
+- Hospede a sala com relay pelo **app Desktop**: nos mesmos testes, a sala do Desktop com relay próprio funcionou, inclusive com convidados na Web.
+- Ou abra a sala pela Web sem relay próprio: a **Sala P2P** com o campo de relay vazio e a **Sala P2P direta** (sem servidor) funcionaram nos mesmos testes.
+
+### "Somente leitura (Viewer)" ao tentar editar
+
+Você entrou pelo link de **Viewer**. Peça o link de **Editor** ao Host, saia da sala e entre de novo (veja [Papéis](../guias/colaboracao-ao-vivo#papéis-host-editor-e-viewer)).
+
+### "Não foi possível registrar a sala no relay: …"
+
+O relay recusou a sala nova. Confira a URL do relay e, se ele foi iniciado com `--secret`, informe o mesmo segredo (veja [Relay próprio com segredo](../guias/colaboracao-ao-vivo#relay-próprio-com-segredo)).
+
 ## Conexão com o banco
 
 A importação de esquema só lê o catálogo, nunca os dados.
@@ -106,7 +126,7 @@ Não há conexão direta com o Oracle. A opção aparece como "Oracle (em breve)
 
 - **Workspace não confiável.** Mensagem: `Database connection is disabled in untrusted workspaces. Trust this workspace to use it.` O modo Comparar tem a sua: `Compare mode is disabled in untrusted workspaces. Trust this workspace to use it.` Confie no workspace (**Gerenciar Confiança do Workspace**) para usar esses recursos. O canvas e o editor funcionam sem confiança.
 - **Workspace virtual** (vscode.dev, repositório remoto). A conexão com o banco não está disponível.
-- **CLI não encontrada.** Mensagem: ``The dbml CLI ("dbml") was not found. Install it from https://github.com/dbmodeling/dbml/releases (or run the install script from the README) and make sure it is on PATH, or set "dbmodeling.cliPath".`` Instale a CLI ou aponte `dbmodeling.cliPath` para o binário.
+- **CLI não encontrada.** Mensagem: ``The dbml CLI ("dbml") was not found. The dbml CLI ships with the DB Modeling desktop app (and updates with it); get it from https://github.com/dbmodeling/dbml/releases/latest and make sure dbml is on PATH, or set "dbmodeling.cliPath".`` A extensão também mostra um aviso com o botão **Baixar o app**. A CLI só vem com o app Desktop: instale o app (no Windows, pelo `.exe`, porque a cópia da Microsoft Store não traz a CLI) ou aponte `dbmodeling.cliPath` para o `dbml` (veja [Onde fica a CLI `dbml`](../comecar/instalacao#onde-fica-a-cli-dbml)).
 - **CLI antiga.** Mensagem: ``dbml CLI X is too old; this extension needs 0.1.4 or newer.`` Atualize a CLI.
 - **Pedido de confirmação para outro caminho de CLI.** Com `dbmodeling.cliPath` diferente de `dbml`, a extensão pergunta, uma vez por caminho: ``DB Modeling will run "<caminho>" (dbmodeling.cliPath) and send it your database password. Allow?`` Se você recusar, aparece ``Running "<caminho>" is not allowed. Change dbmodeling.cliPath or confirm the prompt.`` Só funciona nas configurações do usuário; um workspace não pode definir esse caminho.
 
