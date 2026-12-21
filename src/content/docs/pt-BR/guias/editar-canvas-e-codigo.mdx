@@ -107,6 +107,21 @@ Para ir do diagrama ao texto, selecione uma tabela e use <Atalho acao="RevealInD
 
 <Modalidade so="web">
 Na Web, o servidor `dbml run` grava o arquivo no disco. Se outro programa alterar o arquivo, o servidor detecta a mudança (a menos que você use `--no-watch`).
+
+**Rascunho local.** Quando o navegador perde a conexão com o `dbml run`, e sempre na [demo pública](https://dbml-sandbox.onrender.com/), o que você edita fica guardado neste navegador (`localStorage`), com o DBML e o layout. Assim, um recarregamento ou uma aba fechada não levam o trabalho embora.
+
+1. Ao abrir o mesmo documento de novo, aparece o aviso **Há um rascunho deste documento guardado neste navegador.**
+2. Clique em **Restaurar** para aplicar o rascunho como uma edição normal (desfaz com <Atalho acao="Undo" />). Com o servidor no ar, ela é gravada no arquivo.
+3. Ou clique em **Descartar** para apagar o rascunho. `Esc` só fecha o aviso.
+
+Os dois também estão na paleta: **Restaurar rascunho local** e **Descartar rascunho local**. Use a paleta se você fechou o aviso ou se ele não apareceu. Se a paleta disser **Não há rascunho local para este documento.**, nada foi guardado.
+
+O que vale saber:
+
+- O rascunho é deste navegador e deste documento: outro navegador, outra máquina ou uma janela anônima não o veem, e limpar os dados do site o apaga.
+- Fora da demo, ele só é guardado enquanto o servidor está fora do ar. Quando o servidor volta a gravar, o rascunho é apagado.
+- Documentos com mais de 1 milhão de caracteres não ganham rascunho.
+- Na demo, nada vai para um servidor: use **Exportar DBML** para guardar uma cópia.
 </Modalidade>
 
 <Aviso tipo="dica">

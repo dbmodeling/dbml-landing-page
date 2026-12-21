@@ -107,6 +107,21 @@ To jump from the diagram to the text, select a table and use <Atalho acao="Revea
 
 <Modalidade so="web">
 On the Web, the `dbml run` server writes the file to disk. If another program changes the file, the server notices the change (unless you use `--no-watch`).
+
+**Local draft.** When the browser loses its connection to `dbml run`, and always on the [public demo](https://dbml-sandbox.onrender.com/), what you edit is kept in this browser (`localStorage`), with the DBML and the layout. That way a reload or a closed tab does not take your work with it.
+
+1. When you open the same document again, the notice **A draft of this document is saved in this browser.** appears.
+2. Click **Restore** to apply the draft as a normal edit (undo it with <Atalho acao="Undo" />). With the server up, it is written to the file.
+3. Or click **Discard** to delete the draft. `Esc` only closes the notice.
+
+Both are also in the palette: **Restore local draft** and **Discard local draft**. Use the palette if you closed the notice or it did not show up. If the palette says **No local draft for this document.**, nothing was kept.
+
+Good to know:
+
+- The draft belongs to this browser and this document: another browser, another machine or a private window do not see it, and clearing the site's data deletes it.
+- Outside the demo, it is only kept while the server is down. When the server saves again, the draft is deleted.
+- Documents over 1 million characters get no draft.
+- On the demo, nothing goes to a server: use **Export DBML** to keep a copy.
 </Modalidade>
 
 <Aviso tipo="dica">
