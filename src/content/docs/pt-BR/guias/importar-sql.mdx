@@ -105,7 +105,7 @@ No SQL Developer, use **Export DDL**, ou `DBMS_METADATA.GET_DDL` para cada tabel
 4. Confira a **Prévia DBML**. Ela atualiza enquanto você digita. A janela mostra quantas tabelas e relações foram detectadas e lista os avisos.
 5. Escolha o que fazer com o resultado:
    - **Substituir** troca o esquema atual (o botão pede um segundo clique: **Confirmar substituição?**).
-   - **Inserir** acrescenta as tabelas ao esquema atual. Se uma tabela já existe, o app avisa com `Já existem no modelo: <nomes>.`
+   - **Inserir** acrescenta as tabelas ao esquema atual. Se uma tabela já existe, o app avisa com `Já existem no modelo: <nomes>.` As chaves estrangeiras que apontam para tabelas que já estão no diagrama viram `Ref` normalmente, mesmo que essas tabelas não estejam no SQL colado (desde a 0.9.3).
 6. Rode **Auto-layout** com <Atalho acao="Relayout" /> para organizar as tabelas novas.
 
 ### Pela CLI
@@ -117,6 +117,16 @@ dbml import loja.sql --dialect postgres -o loja.dbml
 - `--dialect` aceita `postgres`, `mysql`, `sqlite`, `sqlserver` e `oracle`. Também vale `pg`, `mariadb`, `sqlite3`, `mssql`, `tsql` e `ora`.
 - Sem `-o`, o DBML vai para a saída padrão. Com `-o`, o comando recusa sobrescrever um arquivo existente; use `--force` para permitir.
 - Os avisos saem em `stderr`, no formato `arquivo:linha:coluna: warning: mensagem`.
+
+**Importar contra um documento que já existe (`--into`).** Quando o SQL tem só uma parte do esquema e as chaves estrangeiras apontam para tabelas que já estão num `.dbml`, passe esse documento em `--into`:
+
+```bash
+dbml import pagamentos.sql --dialect postgres --into loja.dbml -o pagamentos.dbml
+```
+
+- As FKs para tabelas de `loja.dbml` viram `Ref`, em vez do aviso ``foreign key on `pagamentos` references unknown table `pedidos`; dropped``.
+- As tabelas de `loja.dbml` não se repetem na saída: `pagamentos.dbml` traz só o que veio do SQL e os `Ref`. É o mesmo resultado do **Inserir** no app.
+- O `--into` só lê o documento base, nunca o altera. Para juntar tudo num arquivo, cole o conteúdo de `pagamentos.dbml` no fim de `loja.dbml`.
 
 Depois, abra o resultado:
 
