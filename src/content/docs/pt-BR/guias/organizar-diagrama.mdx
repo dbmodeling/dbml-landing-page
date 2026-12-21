@@ -60,6 +60,15 @@ TableGroup acervo [color: #9f85e5] {
 }
 ```
 
+**Recolha um grupo** para ver o esquema por partes. O grupo vira um bloco só, com o nome, a cor e quantas tabelas tem:
+
+- Recolha ou expanda pelo botão na etiqueta do grupo, pelo menu de contexto ou com <Atalho acao="ToggleGroupCollapse" /> (**Grupo: recolher/expandir**), que vale para o grupo das tabelas selecionadas.
+- **Grupos: recolher todos** e **Grupos: expandir todos**, na paleta, valem para o diagrama inteiro.
+- No bloco recolhido, `Enter` ou clique duplo expande, e arrastar move juntas as tabelas escondidas.
+- As relações que saem do grupo viram uma linha só, com um contador. As de dentro do grupo ficam escondidas.
+
+O estado fica no sidecar (`groups.<nome>.collapsed`). O DBML não muda. O modo Comparar mostra sempre os grupos abertos, e a exportação em PNG, JPEG e SVG sai como está na tela. Numa sala ao vivo, quem recolhe um grupo recolhe para todos.
+
 ### 2. Dê cor às tabelas
 
 1. Selecione a tabela.
@@ -84,6 +93,8 @@ No DBML, a nota é `note: '...'` na tabela ou na coluna.
 1. Use <Atalho acao="Relayout" /> (**Auto-layout**).
 2. As tabelas se distribuem em camadas conforme as relações, e as de um mesmo grupo ficam juntas.
 3. Ajuste na mão o que não ficou bom: arraste a tabela ou mova a seleção com as setas do teclado (`8 px` por toque; `Shift+seta` move `1 px`). No VS Code, use `Alt+seta` (`Alt+Shift+seta` para `1 px`).
+   - **Guias de alinhamento:** enquanto você arrasta, o cartão encosta nas bordas e no centro das tabelas vizinhas quando chega a `6 px` delas, e uma linha temporária mostra o alinhamento. Segure `Alt` para arrastar sem encostar.
+   - **Grade:** ligue **Alinhar à grade** (<Atalho acao="ToggleGridSnap" />) para as tabelas pararem numa grade de `16 px`. O botão **Grade** fica ao lado do nível de detalhe, embaixo à direita. A grade vale no Desktop e na Web, não é salva e começa desligada a cada vez que você abre o app.
 4. Com duas ou mais tabelas selecionadas, use o menu de contexto ou a paleta para **alinhar** (esquerda, centro horizontal, direita, topo, centro vertical, base) ou **distribuir** (horizontal e vertical, com 3 ou mais tabelas).
 5. Use <Atalho acao="CycleCardDetail" /> (**Alternar detalhe do cartão**) para recolher ou expandir tabelas entre 3 níveis: **todas as colunas**, **só chaves** (PK/FK) e **só cabeçalho**. Para aplicar em todas as tabelas de uma vez, use **Alternar detalhe de todas as tabelas** (<Atalho acao="CycleAllCardDetail" />). O estado é salvo no sidecar (`"detail"`).
 6. Use <Atalho acao="FitView" /> (**Ajustar à tela**) para enquadrar tudo.

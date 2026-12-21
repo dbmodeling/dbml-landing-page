@@ -60,6 +60,15 @@ TableGroup acervo [color: #9f85e5] {
 }
 ```
 
+**Collapse a group** to look at the schema one part at a time. The group becomes a single block with its name, color, and number of tables:
+
+- Collapse or expand it with the button on the group's label, from the context menu, or with <Atalho acao="ToggleGroupCollapse" /> (**Group: collapse/expand**), which applies to the group of the selected tables.
+- **Groups: collapse all** and **Groups: expand all**, in the palette, apply to the whole diagram.
+- On a collapsed block, `Enter` or a double-click expands it, and dragging moves the hidden tables together.
+- Relationships that leave the group merge into one line with a counter. Relationships inside the group are hidden.
+
+The state lives in the sidecar (`groups.<name>.collapsed`). The DBML does not change. Compare mode always shows groups expanded, and PNG, JPEG, and SVG export comes out as shown on screen. In a live room, collapsing a group collapses it for everyone.
+
 ### 2. Color the tables
 
 1. Select the table.
@@ -84,6 +93,8 @@ In DBML, a note is `note: '...'` on the table or the column.
 1. Use <Atalho acao="Relayout" /> (**Auto-layout**).
 2. The tables spread into layers following the relationships, and the tables of one group stay together.
 3. Fine-tune by hand: drag a table or nudge the selection with the arrow keys (`8 px` per press; `Shift+arrow` moves `1 px`). In VS Code, use `Alt+arrow` (`Alt+Shift+arrow` for `1 px`).
+   - **Alignment guides:** while you drag, the card snaps to the edges and center of nearby tables once it gets within `6 px` of them, and a temporary line shows the alignment. Hold `Alt` to drag without snapping.
+   - **Grid:** turn on **Snap to grid** (<Atalho acao="ToggleGridSnap" />) so tables stop on a `16 px` grid. The **Grid** button sits next to the detail level, bottom right. The grid works on Desktop and Web, is not saved, and starts off every time you open the app.
 4. With two or more tables selected, use the context menu or Command Palette to **align** (left, center X, right, top, center Y, bottom) or **distribute** (horizontally or vertically, with 3+ tables).
 5. Press <Atalho acao="CycleCardDetail" /> (**Cycle card detail level**) to switch tables across 3 levels: **all columns**, **keys only** (PK/FK), and **header only**. Use **Cycle detail level for all tables** (<Atalho acao="CycleAllCardDetail" />) to toggle the entire diagram. The choice is saved in the sidecar (`"detail"`).
 6. Use <Atalho acao="FitView" /> (**Fit to screen**) to frame everything.
