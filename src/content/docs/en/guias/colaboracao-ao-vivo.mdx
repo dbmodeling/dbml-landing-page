@@ -84,10 +84,40 @@ Open a `.dbml` file and run the **DB Modeling** commands from the Command Palett
 In VS Code desktop, P2P requires the `dbml` CLI installed (or set in `dbmodeling.cliPath`). Without the CLI — or on `vscode.dev` — rooms still work seamlessly over the relay.
 </Modalidade>
 
+## Roles: Host, Editor, and Viewer
+
+The role comes from the link the person opened, not from a setting inside the room.
+
+| Role | Who | What they can do |
+| --- | --- | --- |
+| **Host** | Whoever opened the room. | Everything. The only one who writes the `.dbml` and the sidecar to disk, and the only one who ends the room (**End room**). |
+| **Editor** | Whoever joined with the **Editor** link. | Edit on the canvas and in the text, move tables, change colors, and collapse groups. Everything reaches the others and the Host's file. |
+| **Viewer** | Whoever joined with the **Viewer** link. | Watch the diagram live, select, search, and **Follow** someone. Cannot edit: dragging or changing anything shows **Read-only (Viewer)** and nothing changes. |
+
+- **Changing someone's role:** there is no button for it. Send the other link and ask the person to leave (**Leave room**) and join again.
+- **Undo in a room:** undo and redo work on the canvas but do not rewrite the text, so they don't erase what the others did. Fix the text in the editor.
+- **Host offline:** the others see **Host disconnected — disk writing paused**. Nobody loses what is on screen, but nothing is saved until the Host comes back. When the Host ends the room, the others see **The live room was closed by the Host**.
+
 ## P2P with relay vs. Direct serverless P2P
 
 - **With signaling relay:** guests join over the relay and automatically negotiate a direct WebRTC DataChannel to the Host. If the direct connection fails or drops, the room continues over the relay without losing edits. You can switch back manually with <Atalho acao="CollabForceRelay" />.
 - **Direct P2P (serverless):** the Host creates a single-use invite (text and QR code, valid for 10 minutes) via **Invite Without Server** (<Atalho acao="CollabInviteDirect" />). The guest pastes the invite, gets an answer code (`dbml-answer:...`), and sends it back to the Host, who pastes it in **Accept Guest Answer** (<Atalho acao="CollabAcceptDirectAnswer" />). If the link drops on Desktop, CLI, or VS Code, the app automatically retries up to **3 times** without exchanging new codes.
+
+## Your own relay with a secret
+
+A `dbml relay` open on the internet accepts rooms from anyone. To let only your team create rooms, start the relay with a secret:
+
+```bash
+dbml relay --host 0.0.0.0 --port 8080 --trust-proxy --secret "a-long-secret"
+# or: DBML_RELAY_SECRET="a-long-secret" dbml relay ...
+```
+
+With `--secret`, the relay only registers a new room (`POST /api/relay/rooms`) when the Host sends the same secret. People joining with the link don't need it. Where the Host enters the secret:
+
+- **Web (`dbml run`):** `dbml run schema.dbml --share --relay https://relay.example.com --relay-secret "a-long-secret"`, or the `DBML_RELAY_SECRET` variable. When you open the room from the **Live** popover, fill in **Relay secret (optional)**: it stays only in the tab's memory.
+- **Desktop:** the `collab_relay_secret` key in `settings.txt`, together with `collab_relay_url` (see [Desktop settings](../referencia/configuracoes-desktop)).
+
+If the secret is missing or wrong, the Host panel shows **Could not register the room on the relay: …** instead of staying on **Waiting for participants…**.
 
 ## Privacy and STUN
 
